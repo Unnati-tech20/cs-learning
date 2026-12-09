@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="package/dist/katex.min.css">
+<link rel="stylesheet" href="notes.css">
+<script defer src="package/dist/katex.min.js"></script>
+<script defer src="package/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+{{CONTENT}}
+<script>
+window.addEventListener('DOMContentLoaded', function(){
+  renderMathInElement(document.body,{
+    delimiters:[
+      {left:"\\[",right:"\\]",display:true},
+      {left:"\\(",right:"\\)",display:false}
+    ],
+    throwOnError:false,
+    strict:false
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function(){ window.__katexDone = true; });
+  } else { window.__katexDone = true; }
+});
+</script>
+</body>
+</html>

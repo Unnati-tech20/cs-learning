@@ -1,0 +1,25 @@
+# Compiled binaries
+*.exe
+*.o
+*.obj
+
+# Python
+__pycache__/
+*.pyc
+
+# Generated / large assets
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.tgz
+
+# Dependencies
+work/package/
+
+# Editor settings
+.vscode/
+
+# Personal files
+account-setup-kit.md
