@@ -1,0 +1,113 @@
+<h2 id="s8">8. Formula Sheet, Traps and Last-Minute Revision</h2>
+
+<p>This section is designed to be read in the last hour before the examination. Every formula here has been used somewhere in the unit; the page reference tells you where to find the derivation.</p>
+
+<h3>8.1 Matrices and determinants</h3>
+
+<div class="formula">
+\[
+(A+B)^{T}=A^{T}+B^{T},\quad (AB)^{T}=B^{T}A^{T},\quad (AB)^{-1}=B^{-1}A^{-1},\quad (A^{T})^{-1}=(A^{-1})^{T}.
+\]
+\[
+A(\operatorname{adj}A)=(\operatorname{adj}A)A=|A|I,\qquad
+A^{-1}=\frac{1}{|A|}\operatorname{adj}A\quad(|A|\ne0).
+\]
+\[
+|\operatorname{adj}A|=|A|^{n-1},\qquad |AB|=|A||B|,\qquad |kA|=k^{n}|A|,\qquad |A^{-1}|=\frac{1}{|A|}.
+\]
+\[
+\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}.
+\]
+</div>
+
+<h3>8.2 Rank and normal form</h3>
+
+<div class="formula">
+\[
+\operatorname{rank}(A)=\text{order of the largest non-zero minor}
+=\text{number of pivots in any echelon form}.
+\]
+\[
+\operatorname{rank}(A)=\operatorname{rank}(A^{T}),\qquad
+\operatorname{rank}(AB)\le\min\{\operatorname{rank}A,\operatorname{rank}B\},\qquad
+\operatorname{rank}(A+B)\le\operatorname{rank}A+\operatorname{rank}B.
+\]
+\[
+PAQ=\begin{bmatrix}I_r&0\\0&0\end{bmatrix},\qquad r=\operatorname{rank}(A).
+\]
+<p style="margin-bottom:0;">Row space basis: non-zero rows of an echelon form. Column space basis: pivot columns of the <b>original</b> matrix. Nullity: \(n-\operatorname{rank}(A)\).</p>
+</div>
+
+<h3>8.3 Complex matrices</h3>
+
+<div class="formula">
+\[
+A^{\theta}=(\overline{A})^{T},\qquad (AB)^{\theta}=B^{\theta}A^{\theta},\qquad (A^{\theta})^{\theta}=A.
+\]
+\[
+\text{Hermitian: }A^{\theta}=A;\qquad
+\text{skew-Hermitian: }A^{\theta}=-A;\qquad
+\text{unitary: }U^{\theta}U=I.
+\]
+\[
+A=P+iQ,\qquad P=\frac{A+A^{\theta}}{2},\quad Q=\frac{A-A^{\theta}}{2i}.
+\]
+<p style="margin-bottom:0;">Hermitian: real diagonal, real eigenvalues. Skew-Hermitian: pure imaginary diagonal, pure imaginary eigenvalues. Unitary: orthonormal columns, \(|\det U|=1\), eigenvalues of modulus \(1\).</p>
+</div>
+
+<h3>8.4 Vector spaces</h3>
+
+<div class="formula">
+<p><b>Subspace test:</b> \(0\in W\), \(u,v\in W\Rightarrow u+v\in W\), \(u\in W\Rightarrow cu\in W\).</p>
+<p><b>Independence:</b> \(c_1v_1+\cdots+c_kv_k=0\Rightarrow c_i=0\). Matrix test: rank of \([v_1\ \cdots\ v_k]\) equals \(k\).</p>
+<p><b>Basis:</b> independent and spanning. Every vector has unique coordinates.</p>
+<p style="margin-bottom:0;"><b>Dimension facts:</b> \(\dim\mathbb{R}^n=n\); any independent set has \(\le n\) vectors; any spanning set has \(\ge n\) vectors; \(n\) independent vectors in \(\mathbb{R}^n\) form a basis; any independent set extends to a basis.</p>
+</div>
+
+<h3>8.5 Systems of equations</h3>
+
+<div class="formula">
+\[
+AX=b\text{ is consistent}\iff \operatorname{rank}(A)=\operatorname{rank}([A\mid b]).
+\]
+\[
+\text{Consistent and }\operatorname{rank}(A)=n\iff\text{unique solution};\qquad
+\text{consistent and }\operatorname{rank}(A)\lt n\iff n-\operatorname{rank}(A)\text{ free parameters}.
+\]
+\[
+AX=0\text{ always consistent};\qquad
+\text{non-trivial solution}\iff \operatorname{rank}(A)\lt n.
+\]
+\[
+\text{Cramer: }x_i=\frac{|A_i|}{|A|}\quad(|A|\ne0).
+\]
+</div>
+
+<h3>8.6 The ten traps that cost the most marks</h3>
+
+<table class="tight">
+<tr><th style="width:44%;">Trap</th><th>Correct statement</th></tr>
+<tr><td>\((A+B)^{-1}=A^{-1}+B^{-1}\)</td><td>False. \((AB)^{-1}=B^{-1}A^{-1}\); there is no simple rule for a sum.</td></tr>
+<tr><td>\(|A+B|=|A|+|B|\)</td><td>False. Determinants are not linear in the matrix.</td></tr>
+<tr><td>\(\operatorname{adj}A\) is the cofactor matrix</td><td>It is the <b>transpose</b> of the cofactor matrix.</td></tr>
+<tr><td>Column space basis from the RREF</td><td>Use pivot columns of the <b>original</b> matrix.</td></tr>
+<tr><td>Hermitian means \(A^{T}=A\)</td><td>Hermitian means \(A^{\theta}=A\); complex symmetric is not enough.</td></tr>
+<tr><td>Unitary means \(U^{T}U=I\)</td><td>Unitary means \(U^{\theta}U=I\).</td></tr>
+<tr><td>Zero determinant means rank \(n-1\)</td><td>It only means rank \(\lt n\); the rank can be much smaller.</td></tr>
+<tr><td>Homogeneous system can be inconsistent</td><td>It always has \(x=0\). Ask only whether a non-trivial solution exists.</td></tr>
+<tr><td>\(\operatorname{rank}(A)=n\) for an \(m\times n\) matrix</td><td>Only if \(m\ge n\); in general \(\operatorname{rank}(A)\le\min(m,n)\).</td></tr>
+<tr><td>Dividing by a parameter without cases</td><td>State the exceptional values separately; they usually produce the interesting answer.</td></tr>
+</table>
+
+<h3>8.7 A 60-second checklist for any Unit 1 question</h3>
+
+<div class="box method">
+<ol style="margin-bottom:0;">
+<li><b>Rank question:</b> row-reduce; count pivots. If a parameter is present, find when the determinant vanishes, then examine each exceptional value.</li>
+<li><b>Inverse question:</b> try \([A\mid I]\to[I\mid A^{-1}]\); if a zero row appears, say “singular”. Check by multiplication.</li>
+<li><b>Complex matrix question:</b> compute \(A^{\theta}\) explicitly; compare entries. For unitary, compute \(U^{\theta}U\).</li>
+<li><b>Dependence question:</b> columns as vectors, solve \(Ac=0\); rank \(=k\) means independent.</li>
+<li><b>Basis question:</b> independent + spanning. For a span, row-reduce and keep non-zero rows.</li>
+<li><b>System question:</b> compare \(\operatorname{rank}(A)\) and \(\operatorname{rank}([A\mid b])\) first; then RREF and parameterize.</li>
+</ol>
+</div>

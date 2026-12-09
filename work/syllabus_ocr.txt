@@ -1,0 +1,609 @@
+
+
+===== PDF PAGE 1 =====
+CE Scanned with OKEN Scanner
+
+
+===== PDF PAGE 2 =====
+3003 —
+
+Engineering Physics |
+2 hrs
+
+Course Code-100110
+tem, centripetal and Coriolis j
+
+Unit- 1.0
+1. Frame of Reference: . hs ee
+Non-Inertial frame of reference, rotating coordi y
+leration and its application in weather system. pe
+acceler é S é
+itically Damped and
+
+2. Oscillations:
+
+Harmonic Oscillator, D '
+lightly damped oscillators, Force Oscillators
+
+Unit- 2.0
+uaa d interference of Light by wave front-
+lit experiment, Michelson interferometer,
+
+Huygens’s Principle, Superposition of Waves an
+splitting and amplitude-splitting; Young’s double s Hei OT aeeba Genes ad ee
+
+i ed, cr
+amped Harmonic motion ~ overdamped,
+
+and Resonance.
+4 hrs
+
+Fraunhofer diffraction from single slit and circular a
+
+resolving power vee
+
+2. LASER: of Pas d B)
+iati i i i nts (A an >
+
+Sinstein’s z or-ré teraction, Einstein’s Coefficie ;
+
+Einstein’s theory of matter-radiations in ! Gas Lasée, Helin ee
+
+Amplification by population inversion, Different types of lasers —
+
+Laser, Solid State Laser (Ruby, Neodymium), Semiconductor Laser.
+5 hrs
+
+Unit- 3.0
+
+1. Quantum Mechanics: k os ;
+Compton Effect, Photoelectric Effect, Wave Particle duality, de Broglie’s hypothesis,
+Heisenberg’s Uncertainty Principle, Wave function and wave packets, phase and group
+velocities, Schrodinger’s Wave Equation, Normalization, Expectation values, Eigenvalues
+
+2 hrs
+
+and Eigenfunction.
+
+2. Applications in One dimensions: : ‘
+Application of Schrodinger Wave Equation for particle in one dimensional box — its
+
+wavefunction and eigenvalue of energy and momentum.
+
+Unit- 4.0
+2 hrs
+
+1. Vector Calculus:
+Gradient, Divergence and Curl, Line, Surface and Volume integrals, Gauss’s Divergence
+
+theorem and Stokes’ theorem in Cartesian Coordinate.
+4 hrs
+
+2. Electrostatics:
+Gauss’s Law and its applications, Divergence and Curl of Electrostatic fields, Electrostatic
+Potential, Boundary Conditions, Poisson’s and Laplace’s equations, Dielectrics,
+
+Polarization, Bound Charges, Electric displacement, Boundary Conditions in dielectrics.
+
+Unit- 5.0
+1. Magnetostatics: 4 hrs
+
+dipole, Magnetic Materials Magnetization, B
+i \ ; , Bound currents, Bounda iti
+2. Electrodynamics and Electromagnetic Waves: ie 4h
+%a J. 1 © ‘ a E
+Habe a hehe ey cane s Law, Lenz’s law, Self and mutual inductance Bec
+l¢ held, Maxwell’s equations in vacuum a i
+ORG Al nd noncondu
+Continuity Equation, Poynting Theorem, Wave Equations: plain ele tr ce eae
+vacuum and their transverse nature and Polarization ae a
+Unit- 6.0 .
+: ; pee to Solids and Semi-Conductors:
+ree electron theory of metal fermi vi
+; > termi level, Bloch? ‘ele =
+eV ch’s theorem for Particle in a periodic
+
+Bs Electronic Materials:
+3 hrs
+
+© Scanned with OKEN Scanner
+
+
+===== PDF PAGE 3 =====
+3104
+
+Course Code-100102 | Engineering Mathematics—I
+
+7 hrs
+
+Unit- 1.0: Linear Algebra-I
+Elementary Row operations, Gauss -Jordan Method for finding the inverse of Matrix, Complex
+
+Matrix : Hermitian , Skew Hermitian and Unitary Matrix, Vector space, Sub Spaces, Linear
+dependence and Independences of Vectors, Linear Span, Basis, Dimension, Extension of basis
+of subspace, The rank of a matrix, Row and column space, Solvability of system of linear
+equations.
+
+Unit- 2.0: Linear Algebra-II7 hrs
+Linear Transformations, Kernel and Range of linear transformation, Matrix Representation of a
+
+linear transformation, Rank-Nullity Theorem, Eigen Value and Eigen Vectors, Properties of
+Eigen vectors, Eigen Bases, Orthogonal Transformation, Similarity Transformation, Matrix
+
+Diagonalization, Cayley- Hamilton Theorem.
+
+Unit- 3.0: Calculus for single variable
+Sum, Improper Integrals, Beta and Gamma function and their properties.
+Thrs
+
+Unit- 4.0 : Multivariable Calculus (Differentiation)
+Function with two or more variable, Limit, continuity and Partial differentiation, Total
+
+Differentiation Taylor’s series and Maclaurin’s series for function with two variable, Jacobian,
+
+Maxima and Minima, Method of Lagrange’s multiplier.
+Thrs
+
+Unit-5.0: Multivariable Calculus (Integration)
+Double Integral, change of order of integration, Triple integral, Change of Variable in a
+
+Double and Triple Integrals, Change to polar coordinate, Change to cylindrical coordinate,
+Change to spherical polar coordinate, Application to area and volume using double and
+
+triple integral
+7 hrs
+
+Unit- 6.0: Vector Calculus
+Scalar and vector fields, Gradient, Directional derivative, Divergence, Curl and their properties,
+oke’s theorem
+
+Line integral, Green’s theorem in plane (without proof), Surface integral, St
+(without proof), Volume Integral, Gauss-Divergence’ theorem (without proof).
+
+Test/ Reference:-
+1. AICTE’s Prescribed Textbook: Mathematics-I (Calculus & Linear Algebra), Reena Garg,
+Khanna Book Publishing Co. ISBN-10 9391505171
+2. Advanced Engineering Mathematics, Chandrika Prasad & Reena Garg, Khanna Book
+SBN 13: 9789386173522.
+
+Publishing Co., 2021. ISBN 10: 9386173522 / I
+
+3. Higher Engineering Mathematics, B.V. Ramana, Tata McGraw Hill New Delhi,
+11th Reprint, 2010,ISBN-10 007063419X ISBN-13978- 0070634190.
+
+Advanced Engineering Mathematics, Srklyengar Rk Jain,Narosa, 5thEdition,ISBN- 10
+81848756061 SBN-13978-8184875607
+
+Advanced Engineering Mathematics, Erwin Kreyszig,
+
+2006.
+
+9th Edition, John Wiley & Sons,
+
+© Scanned with OKEN Scanner
+
+
+===== PDF PAGE 4 =====
+for Problem Solving
+6hrs —
+‘ekg : , processor, where a
+- system (disks, memory, PFS : u
+
+yonents of a computer dept etc.). Idea of ates
+Introduction to comp« : om 0) shat ;
+sae le, variables (with data types) —
+
+ary x system, CO
+program is stored and executed, ulate Reoresbita
+. ‘ srical problems. Ike + source COC fie) :
+to solve logical and numc i rams; at eaneeD in compilation, object and
+a a; f. ea A
+
+Programming
+
+Course Code-100111
+
+Unit- 1.0 Ae
+Introduction to Programming
+
+" “4 ; to prog
+code with examples. From algorithms he Ned Logic
+variables and memory locations, Syntax %
+
+executable code. a
+Unit- 2.0 rs
+Operators, Conditional Branching and hed iadial Gpebte logical operators, b
+Arithmetic expressions/arithmetic operators, relationé ditionals and consequent branching,
+openiibrs and precedence. Writing and evaluation of condi
+
+Iteration and loops.
+
+Unit- 3.0 6h i
+
+er arrays an
+, bound checking arrays (1-d, 2-d), charact y
+
+Arrays and String
+Array declaration & initialization
+
+strings.
+Unit- 4.0 He
+i i Pointers
+nates Geran ea Parameter passing in functions, call by value,
+different way of solving problems. Example
+
+Functions (including using built in libraries),
+assing arrays to functions: Recursion, as a ;
+noite acci series, Ackerman function etc. Idea of
+
+programs, such as Finding Factorial, Fibon ,
+pointers, Defining pointers, Use of Pointers in self. referential structures, idea of call by
+
+reference.
+
+Unit- 5.0
+
+User defined Data Types and File handling 8 hrs
+Structure- defining, declaring, initializing:
+structure, array of Structures, structures withi
+definition; Union— definition, declaration, accessing union members, ini
+Introduction, file declaration, Opening and closing a file, working with text and binary files,
+
+YO operations on file, error handling, random access to files
+Unit- 6.0
+
+Searching, Basic Sorting Algorithms
+equations, notion of order of complexity through example programs (no formal definition
+required)
+Test/ Reference:-
+
+E Balagurusamy, McGraw Hill Education India
+
+I, Programming in ANSIC 4th Ed,
+Private Limited, ISBN -978-93392 19666, 7th Edition
+2. TheC Programming Language 2e,W. Kernighan / Dennis Ritchie,Pearson Education
+
+India, 978-9332549449, 2nd Edition
+3. Computer Fundamentals and Programming in C,ReemaThareja Oxford University
+
+Press, ISBN- 978-9354977893, 3rd Edition
+
+© Scanned with OKEN Scanner
+
+
+===== PDF PAGE 5 =====
+Course Code-100214P Swatch Bharat Mission 0021
+
+Objectives:
+1. Understanding the importance of cleanliness and sanitation: The course could aim to
+
+create awareness about the significance of cleanliness and sanitation in maintaining personal
+health, environmental sustainability, and community well-being. It could cover topics such as
+waste management, sanitation practices, and the impact of poor sanitation on public health.
+
+2. Developing skills for effective waste management: The course could provide training on
+gement techniques, such as waste segregation, composting, recycling,
+of hazardous waste. It could also emphasize the importance of reducing
+
+d promoting sustainable waste management practices.
+
+various waste mana
+and proper disposal
+waste generation an
+
+3. Promoting behavioural change towards cleanliness: The course could focus on
+influencing positive behavioural change among individuals and communities towards
+cleanliness. It could include modules on promoting good hygiene practices, creating
+awareness about the harmful effects of littering and open defecation, and encouraging
+
+responsible waste disposal habits.
+
+4. Creating awareness about Swachh Bharat Mission initiatives: The course could provide
+information about the Swachh Bharat Mission initiatives and campaigns launched by the
+Government of India to promote cleanliness and sanitation, such as Swachh Survekshan,
+Swachh Bharat Abhiyan, and Clean India Campaign. It could also discuss the progress
+made,challenges faced, and future prospects of the Swachh Bharat Mission.
+
+5. Engaging in community participation and advocacy: The course could emphasize the
+importance of community participation in the Swachh Bharat Mission and provide tools and
+strategies for engaging with local communities to promote cleanliness and sanitation. It
+could also encourage advocacy for policy changes and innovations to address sanitation-
+
+related issues at the community, regional, and national levels.
+6. Pre-requisite: Nil
+
+7. Course Outcome:
+
+8. Increased awareness and knowledge about cleanliness and sanitation: Participants of the
+course may gain a deeper understanding of the importance of cleanliness and sanitation,
+including the impact on personal health, environmental sustainability, and community well-
+being. They may learn about various waste management techniques, hygiene practices, and
+
+the initiatives of the Swachh Bharat Mission.
+
+9. Enhanced skills for effective waste management: Participants may acquire practical skills
+related to waste management, such as waste segregation, composting, recycling, and proper
+disposal of hazardous waste. They may also develop skills in reducing waste generation and
+promoting sustainable waste management practices in their communities or workplaces.
+
+10. Positive behavioral change towards cleanliness: The course may influence participants
+to adopt positive behavioral changes towards cleanliness, such as avoiding littering,
+
+practicing good hygiene habits, and promoting responsible waste disposal. Participants may
+develop a sense of responsibility towards maintaining cleanliness in their surroundings and
+
+actively contribute towards creating a cleaner environment.
+
+© Scanned with OKEN Scanner
+
+
+===== PDF PAGE 6 =====
+: blem Solving
+Code-100111P Programming for Pro 5
+Course Code-
+
+Perform any 10 Experiments
+
+, ing computers:
+I. Tutorial 1: Problem solving using ing environment
+
+Lab1; Familiarization with an dena = a
+2. Tutorial 2: Variable types #00 1 ems using aritaenent =a ns
+Lab 2: Simple computational proble a
+3. Tutorial 3: Branching and logical express! oy pak
+Lab 3: Problems involving if-then-else stru
+4. Tutorial 4: Loops, while and for loops:
+Lab 4: Iterative problems e.g., sum of series
+5. Tutorial 5: 1D Arrays: searching, sorting:
+Lab 5: 1D Array manipulation
+6. Tutorial 6: 2D arrays and Strings
+Lab 6: Matrix problems, String operations
+7. Tutorial 7: Functions, call by value:
+Lab 7: Simple functions
+8. Tutorial 8 &9: Numerical methods (Root finding, numerical
+numerical integration):
+Lab 8 and 9: Programming for solving Numerical methods prob!
+9. Tutorial 10: Recursion, structure of recursive calls
+Lab 10: Recursive functions |
+10. Tutorial 11: Pointers, structures and dynamic memory allocation
+
+Lab 11: Pointers and structures
+11. Tutorial 12: File handling:
+
+Lab 12: File Operations
+
+f
+a
+
+Cc Scanned with OKEN Scanner
+
+
+===== PDF PAGE 7 =====
+Course Code-]
+Unit- 1.0 me
+PC HARDWARE (6 lectures):
+
+IT Workshop 2002
+
+Identification of th i
+e
+Block diagram of Hie ae of a computer, components in a CPU and its functions.
+along with the configuration of each peripheral. Functions of
+
+Motherboard Assemb];
+: mb + ,
+connie ling and Disassembling of PC. Installation of OS. Basic Linux
+
+Unit- 2.0
+2 bee ET(4 lectures)
+
+e Towse ‘
+web brows os PE one eee ay the Web, Search Engines, Customization of
+Protection from various threats Arks, search toolbars, pop-up blockers. Antivirus types,
+Unit- 3.0 :
+MIC ROSOFT WORD(4 lectures)
+ee Conan Y Sed sinabal ie of Hyperlink, Symbols, Spell Check, Track Changes.
+Wor A Pots m St ‘ umns, Images from files and clipart, Drawing toolbar and
+ea a g Images, ‘extboxes, Paragraphs and Mail Merge in word. Using Word
+
+i ject Certificate, Project Abstract, News Letter, Resume.
+
+Unit- 4.0
+LaTeX(6 lectures)
+Word Orientation: Overview of LaTeX and tool word: Importance of LaTeX and MS office
+or equivalent (FOSS) tool Word as word Processors, Details of the four tasks and features
+that would be covered in each, Using LaTeX and word — Accessing, overview of toolbars,
+saving files, Using help and resources, rulers, format painter in word.
+Using LaTeX and Word to create a project certificate. Features to be covered:- Formatting
+Fonts in word, Drop Cap in word, Applying Text effects, Using Character Spacing, Borders
+and Colors, Inserting Header and Footer, Using Date and Time option in both LaTeX.
+Creating project abstract Features to be covered:-Formatting Styles, Inserting table, Bullets
+and Numbering, Changing Text Direction, Cell alignment, Footnote, Hyperlink, Symbols,
+Spell Check, Track Changes.
+Creating a Newsletter: Features to be covered:- Table of Content, Newspaper columns,
+Images from files and clipart, Drawing toolbar and Word Art, Formatting Images,
+
+Textboxes, Paragraphs and Mail Merge in word.
+
+Unit- 5.0
+
+MICROSOFT EXCEL/( 4 lectures)
+Overview of Excel Features Excel formulae & Functions, conditional formatting, Charts,
+
+Hyper linking, Renaming and Inserting worksheets, Data Analysis functions. Creating a
+
+Scheduler (Features: - Gridlines, Format Cells, Summation, auto fill, Formatting)
+Calculating GPA (Features: - Cell Referencing, Formulae and functions in excel.
+Unit- 6.0
+
+MICROSOFT POWER POINT( 4 lectures)
+Overview of PowerPoint features, Insertion of images, slide transition, Custom animation,
+
+Hyperlinks.
+
+Test/ Reference:-
+I. The Complete Computer upgrade and repair book, Cheryl A Schmidt, 3rd edition,
+
+WILEY Dream tech
+2. Introduction to Information Technology,
+
+Pearson Education.
+3. PC Hardware—A, Handbook — Kate J., Chase PHI
+
+LaTeX Beginner's Guide, Stefan Kottwitz, Packt Publishing
+
+ITL Education Solutions limited,
+
+© Scanned with OKEN Scanner
+
+
+===== PDF PAGE 8 =====
+© Scanned with OKEN Scanner
+
+
+
+===== PDF PAGE 9 =====
+© Scanned with OKEN Scanner
+
+
+
+===== PDF PAGE 10 =====
+Course Code-100114P Basic Electronics Engineering Lab
+Perform any 10 Experiments f .
+I. Study of Cathode Ray Oscilloscope (CRO) (a) Measurement 0 hk
+
+amplitude, time period and frequency of unknown continuous teal
+
+2. Identification of active and passive component.
+Study the characteristics of P-N junction diode under (a) Forward bas,
+Reverse bias. my
+Study of clipping circuits and clamping circuits.
+To recognize a half -wave rectifier and full-wave rectifier using sinus
+Study of Full wave rectifier using Capacitor filter.
+To recognize voltage regulator using Zener diode. —
+Study of the input and output characterization of common base
+(CB) bipolar junction transistor,
+9. Study the input and output characterization of common emitter
+(CE) bipolar junction transistor.
+10. Study the output and transfer characteristics of JFET Gunotion fi eld effect
+11. Study of operational amplifier as (i) Inverting (ii) Non-inverting a ampli
+12. Study of operational amplifier as (i) Integrator (ii) Differentiator,
+13. Construction and verification of all other gate (AND, OR, NOT <(
+using only a) NOR gate b) only NAND gate.
+
+a
+
+re ON te
+
+[ez Scanned with OKEN Scanner
+
+
+===== PDF PAGE 11 =====
+ud
+Ry”
+
+© Scanned with OKEN Scanner
+
+
+
+===== PDF PAGE 12 =====
+© Scanned with OKEN Scanner
+
+
+
+===== PDF PAGE 13 =====
+Course Code-109
+Unit- 1: PC Hania Bi
+Ditlerent types of cena
+
+oly tale ent should di
+Lab instruc uld disasse ‘
+20 thi Site Should verify the aig and assemble the PC back to working condition.
+aa un gh the video which and follow it up with a Viva. Also students need to
+as part of the shows the process of : ‘ ‘ :
+Unit 2 course content, 88 of assembling a PC. A video would be given
+Task 1; Eve
+
+Py Ty student eee
+Lab instructor Should on individually install MS windows on the personal computer.
+Task 2: Every saddle, the installation and follow it up with a Viva.
+wind ows installed. The y ould install Linux on the computer. This computer should have
+Linux. Lab instiietibhe’ sh ystem should be configured as dual boot with both Windows and
+
+should verify the installation and follow it up with a Viva.
+
+IT Workshop Lab 0021
+
+Pherals of
+4 computer, components in a CPU and its functions.
+
+One Different commands of DOS and Linux.
+
+1 emanate World Wide Web
+
+i. ie ee & Connectivity Boot Camp: Students should get connected to their Local
+
+Maly cae is the Internet. In the process they configure the TCP/IP setting.
+
+alg shou demonstrate, to the instructor, how to access the websites and email.
+is no internet connectivity preparations need to be made by the instructors to
+
+simulate the WWW on the LAN.
+Task 2: Web Browsers, Surfing the Web: Students customize their web browsers with the
+
+LAN proxy settings, bookmarks, search toolbars and pop up blockers. Also, plug-ins like
+Macromedia Flash and JRE for applets should be configured.
+
+Task 3: Search Engines & Netiquette: Students should know what search engines are and
+how to use the search engines. A few topics would be given to the students for which they
+need to search on Google. This should be demonstrated to the instructors by the student.
+Task 4: Cyber Hygiene: Students would be exposed to the various threats on the internet and
+
+would be asked to configure their computer to be safe on the internet. They need to
+
+customize their browsers to block pop ups, block active x downloads to avoid viruses and/or
+
+worms.
+
+Unit- 4.0: LaTeX
+
+Task 1 — Word Orientation: The mentor needs to give an overview of LaTeX and tool word:
+
+Importance of LaTeX and MS office or equivalent (FOSS) tool Word as word Processors,
+that would be covered in each, Using LaTeX and word
+
+Details of the four tasks and features
+— Accessing, overview of toolbars, saving files, Using help and resources, rulers, format
+
+painter in word.
+Task 2: Using LaTeX and Word to create a project certificate. Features to be covered:-
+Cap in word, Applying Text effects, Using Character
+
+Formatting Fonts in word, Drop
+Spacing, Borders and Colors, Inserting Header and Footer, Using Date and Time option in
+
+both LaTeX.
+
+Task 3: Creating project abstract Features to be covered:-Formatting Styles, Inserting table,
+
+Bullets and Numbering, Changing Text Direction, Cell alignment, Footnote, Hyperlink,
+
+Symbols, Spell Check, Track Changes.
+
+Task 4: Creating a Newsletter: Features to be covered:- Table of Content, Newspaper
+columns, Images from files and clipart, Drawing toolbar and Word Art, Formatting Images,
+Textboxes, Paragraphs and Mail Merge in word.
+
+Unit- 5.0:
+Excel Orientation: The mentor needs to tell the importance of MS office or equivalent
+|, give the details of the four tasks and features that
+
+(FOSS) tool Excel as a Spreadsheet too
+would be covered in each. Using Excel — Accessing, overview of toolbars, saving excel
+
+© Scanned with OKEN Scanner
+
+
+===== PDF PAGE 14 =====
+[ez Scanned with OKEN Scanner
+

@@ -1,0 +1,200 @@
+<h2 id="s7">7. Solvability of Systems of Linear Equations</h2>
+
+<p>A system of linear equations is the most common place where rank is used in engineering. The whole theory fits into one comparison of two ranks, and the whole computation fits into one row reduction of the augmented matrix.</p>
+
+<h3>7.1 Matrix form and the augmented matrix</h3>
+
+<p>The system</p>
+\[
+\begin{aligned}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n&=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n&=b_2,\\
+&\ \vdots\\
+a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n&=b_m
+\end{aligned}
+\]
+<p>is written compactly as \(AX=b\), where \(A=(a_{ij})\) is the \(m\times n\) coefficient matrix, \(X=(x_1,\dots,x_n)^{T}\) and \(b=(b_1,\dots,b_m)^{T}\). The <b>augmented matrix</b> is</p>
+\[
+[A\mid b]=\left[\begin{array}{cccc|c}
+a_{11}&a_{12}&\cdots&a_{1n}&b_1\\
+\vdots&\vdots&&\vdots&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}&b_m
+\end{array}\right].
+\]
+<p>Row operations on \([A\mid b]\) are exactly the operations that preserve the solution set, because they amount to multiplying both sides of \(AX=b\) by an invertible matrix.</p>
+
+<h3>7.2 The consistency theorem</h3>
+
+<div class="box thm">
+<div class="boxtitle">Rouché–Capelli theorem (the only consistency test)</div>
+<p>The system \(AX=b\) is <b>consistent</b> (has at least one solution) if and only if</p>
+\[
+\operatorname{rank}(A)=\operatorname{rank}([A\mid b]).
+\]
+<p style="margin-bottom:0;">If it is consistent and \(n\) is the number of unknowns, then:</p>
+<ul style="margin-bottom:0;">
+<li>the solution is <b>unique</b> if \(\operatorname{rank}(A)=n\);</li>
+<li>there are <b>infinitely many</b> solutions if \(\operatorname{rank}(A)\lt n\), with exactly \(n-\operatorname{rank}(A)\) free parameters.</li>
+</ul>
+</div>
+
+<p><b>Why.</b> The system \(AX=b\) asks whether \(b\) is a linear combination of the columns of \(A\), i.e. whether \(b\in\operatorname{Col}(A)\). Appending \(b\) to \(A\) does not change the column space if \(b\) is already in it, so \(\operatorname{rank}([A\mid b])=\operatorname{rank}(A)\). Conversely, if the two ranks are equal, the extra column adds no new dimension, so it lies in the column space of \(A\), which means a solution exists.</p>
+
+<p>For uniqueness, suppose \(x_0\) is one solution. Every other solution has the form \(x=x_0+h\), where \(Ah=0\): indeed \(A(x_0+h)=b+0=b\). Thus the solution set is the translate</p>
+\[
+x_0+\operatorname{Null}(A).
+\]
+<p>It is a single point exactly when \(\operatorname{Null}(A)=\{0\}\), i.e. when the columns of \(A\) are independent, i.e. \(\operatorname{rank}(A)=n\). Otherwise the null space has dimension \(n-\operatorname{rank}(A)\), giving that many free parameters.</p>
+
+<div class="box thm">
+<div class="boxtitle">Homogeneous systems</div>
+<p style="margin-bottom:0;">For \(AX=0\):</p>
+<ul style="margin-bottom:0;">
+<li>it is always consistent (the trivial solution \(x=0\) always works);</li>
+<li>it has a <b>non-trivial</b> solution if and only if \(\operatorname{rank}(A)\lt n\);</li>
+<li>the solution set \(\operatorname{Null}(A)\) is a subspace of dimension \(n-\operatorname{rank}(A)\);</li>
+<li>if \(m\lt n\) (fewer equations than unknowns), non-trivial solutions always exist.</li>
+</ul>
+</div>
+
+<h3>7.3 Gauss–Jordan solution method</h3>
+
+<div class="box method">
+<div class="boxtitle">Solving a system completely</div>
+<ol style="margin-bottom:0;">
+<li>Write the augmented matrix \([A\mid b]\).</li>
+<li>Reduce it to <b>reduced row echelon form</b> (RREF).</li>
+<li>If a row of the form \([0\ 0\ \cdots\ 0\mid c]\) with \(c\ne0\) appears, the system is inconsistent. Stop.</li>
+<li>The pivot columns correspond to <b>basic variables</b>; the remaining columns correspond to <b>free variables</b>.</li>
+<li>Solve each pivot row for its basic variable in terms of the free variables.</li>
+<li>Write the general solution as a particular solution plus a linear combination of the null-space basis vectors.</li>
+</ol>
+</div>
+
+<div class="box method">
+<div class="boxtitle">Cramer's rule (only for a square non-singular system)</div>
+<p>If \(A\) is \(n\times n\) and \(|A|\ne0\), the unique solution is</p>
+\[
+x_i=\frac{|A_i|}{|A|},\qquad i=1,\dots,n,
+\]
+<p style="margin-bottom:0;">where \(A_i\) is obtained from \(A\) by replacing the \(i\)-th column with \(b\). Cramer's rule is elegant for \(2\times2\) and \(3\times3\) systems with nice numbers, but it is inefficient for larger systems and useless when \(|A|=0\).</p>
+</div>
+
+<div class="example">
+<div class="exhead">Example 7.1 — A unique solution</div>
+<div class="exbody">
+<p>Solve \(x+y+z=6,\quad 2x-y+z=3,\quad x+2y-z=2\).</p>
+<p class="sol-label">Solution</p>
+\[
+\left[\begin{array}{ccc|c}1&1&1&6\\2&-1&1&3\\1&2&-1&2\end{array}\right]
+\sim
+\left[\begin{array}{ccc|c}1&1&1&6\\0&-3&-1&-9\\0&1&-2&-4\end{array}\right]
+\sim
+\left[\begin{array}{ccc|c}1&1&1&6\\0&1&-2&-4\\0&0&-7&-21\end{array}\right].
+\]
+<p>Back-substitute: \(z=3\), \(y-6=-4\Rightarrow y=2\), \(x+2+3=6\Rightarrow x=1\). The ranks are both \(3\), equal to the number of unknowns, so the solution is unique:</p>
+\[
+\boxed{(x,y,z)=(1,2,3).}
+\]
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 7.2 — Infinitely many solutions</div>
+<div class="exbody">
+<p>Solve \(x+y+2z=4,\quad 2x+2y+4z=8,\quad x-y=0\).</p>
+<p class="sol-label">Solution</p>
+\[
+\left[\begin{array}{ccc|c}1&1&2&4\\2&2&4&8\\1&-1&0&0\end{array}\right]
+\sim
+\left[\begin{array}{ccc|c}1&1&2&4\\0&-2&-2&-4\\0&0&0&0\end{array}\right]
+\sim
+\left[\begin{array}{ccc|c}1&0&1&2\\0&1&1&2\\0&0&0&0\end{array}\right].
+\]
+<p>\(\operatorname{rank}(A)=\operatorname{rank}([A\mid b])=2\lt3\), so there are infinitely many solutions with \(3-2=1\) free parameter. Taking \(z=t\):</p>
+\[
+\boxed{x=2-t,\qquad y=2-t,\qquad z=t,\qquad t\in\mathbb{R}.}
+\]
+<p style="margin-bottom:0;">In vector form, \((x,y,z)=(2,2,0)+t(-1,-1,1)\). The first vector is a particular solution; the second spans the null space.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 7.3 — An inconsistent system</div>
+<div class="exbody">
+<p>Solve \(x+y=2,\quad 2x+2y=5\).</p>
+<p class="sol-label">Solution</p>
+\[
+\left[\begin{array}{cc|c}1&1&2\\2&2&5\end{array}\right]
+\sim
+\left[\begin{array}{cc|c}1&1&2\\0&0&1\end{array}\right].
+\]
+<p style="margin-bottom:0;">The second row reads \(0=1\), which is impossible. Hence \(\operatorname{rank}(A)=1\) but \(\operatorname{rank}([A\mid b])=2\), and the system has <b>no solution</b>.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 7.4 — A parameter in the right-hand side</div>
+<div class="exbody">
+<p>Discuss the system \(x+y+z=3,\quad x+2y+3z=6,\quad x+3y+5z=k\) for all values of \(k\).</p>
+<p class="sol-label">Solution</p>
+\[
+\left[\begin{array}{ccc|c}1&1&1&3\\1&2&3&6\\1&3&5&k\end{array}\right]
+\sim
+\left[\begin{array}{ccc|c}1&1&1&3\\0&1&2&3\\0&2&4&k-3\end{array}\right]
+\sim
+\left[\begin{array}{ccc|c}1&1&1&3\\0&1&2&3\\0&0&0&k-9\end{array}\right].
+\]
+<p>The coefficient matrix has rank \(2\). If \(k\ne9\), the last row is \(0=k-9\ne0\), so the augmented rank is \(3\) and the system is inconsistent. If \(k=9\), the last row vanishes and the ranks are both \(2\lt3\):</p>
+\[
+\boxed{x=t,\qquad y=3-2t,\qquad z=t,\qquad t\in\mathbb{R}\quad(k=9).}
+\]
+<p style="margin-bottom:0;">This example shows the general pattern: a single parameter in the constant column either creates a contradiction (inconsistent) or a free variable (infinitely many solutions).</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 7.5 — A homogeneous system with non-trivial solutions</div>
+<div class="exbody">
+<p>Solve \(x+2y+3z=0,\quad 2x+4y+6z=0,\quad x-y+z=0\).</p>
+<p class="sol-label">Solution</p>
+<p>The second equation is twice the first, so it adds nothing. The remaining coefficient matrix \(\begin{bmatrix}1&2&3\\1&-1&1\end{bmatrix}\) has rank \(2\lt3\), so there is a one-parameter family of non-trivial solutions. From \(x-y+z=0\), \(x=y-z\). Substituting into \(x+2y+3z=0\):</p>
+\[
+(y-z)+2y+3z=3y+2z=0\ \Rightarrow\ y=-\frac{2z}{3},\qquad x=-\frac{5z}{3}.
+\]
+<p style="margin-bottom:0;">Taking \(z=3t\) to clear fractions,</p>
+\[
+\boxed{(x,y,z)=t(-5,-2,3),\qquad t\in\mathbb{R}.}
+\]
+<p style="margin-bottom:0;">The null space is spanned by \((-5,-2,3)^{T}\), and its dimension is \(3-2=1\).</p>
+</div>
+</div>
+
+<div class="box exam">
+<div class="boxtitle">Systems — exam traps</div>
+<ul style="margin-bottom:0;">
+<li>Compare the ranks <b>before</b> solving. If they differ, write “inconsistent” and stop; do not manufacture a solution.</li>
+<li>\(\operatorname{rank}(A)=\operatorname{rank}([A\mid b])=n\) gives a unique solution; equal but less than \(n\) gives infinitely many; unequal gives none.</li>
+<li>For a homogeneous system, never say “inconsistent” — the zero solution always exists. The question is whether there are <i>non-trivial</i> solutions.</li>
+<li>When a parameter multiplies a variable, do not divide by it without discussing the case where it is zero.</li>
+<li>In an augmented matrix, the constant column participates in every row operation. A common error is to leave it unchanged.</li>
+<li>If the question asks “solve completely”, give the general solution with explicit free parameters, not just one particular solution.</li>
+</ul>
+</div>
+
+<div class="qbank">
+<div class="qhead">Practice Questions — Set 7 (solvability of linear systems)</div>
+<div class="q"><span class="qn">Q31.</span> Investigate for consistency and, if possible, solve: \(4x-2y+6z=8,\quad x+y-3z=-1,\quad 15x-3y+9z=21\). <span class="src">Grewal, 42e, p. 50, Problems 2.7, Q1</span></div>
+<div class="q"><span class="qn">Q32.</span> For what values of \(k\) do the equations \(x+y+z=1,\quad 2x+y+4z=k,\quad 4x+y+10z=k^2\) have a solution? Solve them completely in each case. <span class="src">Grewal, p. 50, Problems 2.7, Q2</span></div>
+<div class="q"><span class="qn">Q33.</span> Test for consistency and solve: \(2x-3y+7z=5,\quad 3x+y-3z=13,\quad 2x+19y-47z=32\). <span class="src">Grewal, p. 50, Problems 2.7, Q4(i)</span></div>
+<div class="q"><span class="qn">Q34.</span> Test for consistency and solve: \(x+2y+z=3,\quad 2x+3y+2z=5,\quad 3x-5y+5z=2,\quad 3x+9y-z=4\). <span class="src">Grewal, p. 50, Problems 2.7, Q4(ii)</span></div>
+<div class="q"><span class="qn">Q35.</span> Test for consistency and solve: \(2x+6y=-11,\quad 6x+20y-6z=-3,\quad 6y-18z=-1\). <span class="src">Grewal, p. 50, Problems 2.7, Q4(iii)</span></div>
+<div class="q"><span class="qn">Q36.</span> Test for consistency and solve: \(3x+3y+2z=1,\quad x+2y=4,\quad 10y+3z=-2,\quad 2x-3y-z=5\). <span class="src">Grewal, p. 50, Problems 2.7, Q4(iv)</span></div>
+<div class="q"><span class="qn">Q37.</span> Find the values of \(a\) and \(b\) for which the equations \(x+ay+z=3,\quad x+2y+2z=b,\quad x+5y+3z=9\) are consistent. When will these equations have a unique solution? <span class="src">Grewal, p. 51, Problems 2.7, Q5</span></div>
+<div class="q"><span class="qn">Q38.</span> Show that if \(\lambda\ne-5\), the system \(3x-y+4z=3,\quad x+2y-3z=-2,\quad 6x+5y+\lambda z=-3\) has a unique solution. If \(\lambda=-5\), show that the equations are consistent and determine the solutions in each case. <span class="src">Grewal, p. 51, Problems 2.7, Q6</span></div>
+<div class="q"><span class="qn">Q39.</span> Show that the equations \(3x+4y+5z=a,\quad 4x+5y+6z=b,\quad 5x+6y+7z=c\) do not have a solution unless \(a+c=2b\). <span class="src">Grewal, p. 51, Problems 2.7, Q7</span></div>
+<div class="q"><span class="qn">Q40.</span> Determine the values of \(k\) for which the system \((k-1)x+(4k-2)y+(k+3)z=0,\quad (k-1)x+(3k+1)y+2kz=0,\quad 2x+(3k+1)y+3(k-1)z=0\) has non-trivial solutions, and find them. <span class="src">Grewal, p. 51, Problems 2.7, Q11</span></div>
+<div class="q"><span class="qn">Q41.</span> Show that the system \(2x_1-2x_2+x_3=\lambda x_1,\quad 2x_1-3x_2+2x_3=\lambda x_2,\quad -x_1+2x_2=\lambda x_3\) can possess a non-trivial solution only if \(\lambda=1\) or \(\lambda=-3\). Obtain the general solution in each case. <span class="src">Grewal, p. 51, Problems 2.7, Q12</span></div>
+<div class="q"><span class="qn">Q42.</span> Determine the values of \(\lambda\) for which the system \(3x_1+x_2-\lambda x_3=0,\quad 4x_1-2x_2-3x_3=0,\quad 2\lambda x_1+4x_2+\lambda x_3=0\) has a non-trivial solution. For each such value, determine the general solution. <span class="src">Grewal, p. 51, Problems 2.7, Q13</span></div>
+<div class="q"><span class="qn">Q43.</span> Solve completely: \(x+y-2z+3w=0,\quad x-2y+z-w=0,\quad 4x+y-5z+8w=0,\quad 5x-7y+2z-w=0\). <span class="src">Grewal, p. 51, Problems 2.7, Q14(i)</span></div>
+</div>

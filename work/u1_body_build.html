@@ -1,0 +1,2831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Engineering Mathematics-I — Unit 1: Linear Algebra-I</title>
+<link rel="stylesheet" href="package/dist/katex.min.css">
+<link rel="stylesheet" href="notes.css">
+<script defer src="package/dist/katex.min.js"></script>
+<script defer src="package/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+<!-- ===================== FRONT MATTER ===================== -->
+<div style="height:2mm;"></div>
+<div class="pagebreak"></div>
+
+<h1 style="margin-top:0;">How to use these notes</h1>
+
+<div class="box note">
+<div class="boxtitle">What this unit is really about</div>
+<p style="margin-bottom:0;">Every question in this unit is a variation of four skills: reduce a matrix, find a rank, invert a matrix, and decide whether a linear system has 0, 1 or infinitely many solutions. The abstract definitions (vector space, basis, dimension) are the language in which those skills are justified. Master the four skills and the definitions become easy marks.</p>
+</div>
+
+<p>This booklet is written for one purpose: that you can attempt <i>any</i> question from Unit 1 of the 100102 syllabus without hesitation. The order is deliberate — theory first, then a solved example of every standard type, then a set of questions to attempt on your own, and finally the full solutions at the end of the booklet.</p>
+
+<div class="box method">
+<div class="boxtitle">The four-step study loop</div>
+<ol style="margin-bottom:0;">
+<li><b>Read the theory</b> of one section, including the small proofs. They are short and are frequently asked as “prove that…”.</li>
+<li><b>Cover the solution</b> of each worked example and redo it on paper. If you get stuck, uncover only the next line.</li>
+<li><b>Attempt the practice questions</b> at the end of that section with a time limit (about 1.5 minutes per mark). Do not look at the solutions.</li>
+<li><b>Check the solution</b>, mark the exact step where you slipped, and write that step in your own “mistake list”. Revise only the mistake list before the exam.</li>
+</ol>
+</div>
+
+<h2 id="syllabus-map">Syllabus map — what is examinable</h2>
+
+<table class="tight">
+<tr><th style="width:34%;">Syllabus item (Unit 1.0)</th><th style="width:16%;">Section here</th><th>Where it comes from</th></tr>
+<tr><td>Elementary row operations</td><td>§2</td><td>Grewal, §2.7, p. 35</td></tr>
+<tr><td>Gauss–Jordan method for the inverse of a matrix</td><td>§4</td><td>Grewal, §2.7(6), p. 37</td></tr>
+<tr><td>Complex matrices: Hermitian, skew-Hermitian, unitary</td><td>§5</td><td>Grewal, §2.19, pp. 68–71</td></tr>
+<tr><td>Vector space, subspaces</td><td>§6.1–6.2</td><td>Standard theory (not developed in Grewal, Ch. 2)</td></tr>
+<tr><td>Linear dependence and independence of vectors</td><td>§6.3</td><td>Grewal, §2.13, p. 53</td></tr>
+<tr><td>Linear span, basis, dimension, extension of a basis</td><td>§6.4–6.7</td><td>Standard theory, using Grewal's rank criterion</td></tr>
+<tr><td>The rank of a matrix; row and column space</td><td>§3</td><td>Grewal, §2.7, p. 35</td></tr>
+<tr><td>Solvability of a system of linear equations</td><td>§7</td><td>Grewal, §2.10, p. 46</td></tr>
+</table>
+
+<div class="box warn">
+<div class="boxtitle">An honest note about the textbook</div>
+<p style="margin-bottom:0;">B.S. Grewal's Chapter 2 develops determinants, matrices, rank, inverse, systems, linear transformations, eigenvalues, diagonalisation and complex matrices. It does <b>not</b> develop the formal theory of vector spaces, subspaces, span, basis, dimension, extension of a basis, kernel/range or the rank–nullity theorem. Those are genuine syllabus items, so they are explained here from standard definitions, with complete proofs and worked examples. Every <b>question</b> taken from the book is labelled with its problem number and page; the few questions written to cover the missing theory are explicitly marked <span class="tag">Concept Check</span> so that you always know the source.</p>
+</div>
+
+<h2>Contents</h2>
+
+<div class="toc-row"><span><span class="num">1</span>Matrices and Determinants — Toolkit</span><span class="pg">4</span></div>
+<div class="toc-row"><span><span class="num">2</span>Elementary Row Operations and Echelon Form</span><span class="pg">7</span></div>
+<div class="toc-row"><span><span class="num">3</span>Rank of a Matrix; Row Space and Column Space</span><span class="pg">10</span></div>
+<div class="toc-row"><span><span class="num">4</span>Gauss–Jordan Method for the Inverse</span><span class="pg">2</span></div>
+<div class="toc-row"><span><span class="num">5</span>Complex Matrices: Hermitian, Skew-Hermitian, Unitary</span><span class="pg">17</span></div>
+<div class="toc-row"><span><span class="num">6</span>Vector Spaces, Basis, Dimension and Linear Dependence</span><span class="pg">20</span></div>
+<div class="toc-row"><span><span class="num">7</span>Solvability of Systems of Linear Equations</span><span class="pg">25</span></div>
+<div class="toc-row"><span><span class="num">8</span>Formula Sheet, Traps and Last-Minute Revision</span><span class="pg">29</span></div>
+<div class="toc-row"><span><span class="num">9</span>Question Map and Answer Key</span><span class="pg">31</span></div>
+<div class="toc-row"><span><span class="num">10</span>Complete Step-by-Step Solutions</span><span class="pg">32</span></div>
+
+<div class="box exam" style="margin-top:14px;">
+<div class="boxtitle">How this unit is examined</div>
+<p style="margin-bottom:0;">Unit 1 questions are almost always <b>computational with a short justification</b>. The recurring task types are: (i) reduce a matrix to echelon/normal form and read off its rank; (ii) invert a matrix by Gauss–Jordan; (iii) test a system for consistency and solve it completely; (iv) verify that a complex matrix is Hermitian/unitary, or decompose it; (v) a short proof on vector spaces, linear independence or basis. The theory sections below are written so that the “justification” part costs you nothing.</p>
+</div>
+
+<div class="pagebreak"></div>
+
+<h2 id="s1">1. Matrices and Determinants — Toolkit</h2>
+
+<p>Everything in this unit is built from a small set of definitions. Learn them once, precisely, and the rest of the unit becomes arithmetic.</p>
+
+<h3>1.1 Matrices and special types</h3>
+
+<div class="box def">
+<div class="boxtitle">Definition — matrix</div>
+<p>A matrix of order \(m\times n\) is a rectangular array of \(mn\) numbers arranged in \(m\) rows and \(n\) columns:</p>
+\[
+A=\begin{bmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&\ddots&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}
+\end{bmatrix}=(a_{ij})_{m\times n}.
+\]
+<p style="margin-bottom:0;">The entry \(a_{ij}\) lies in row \(i\), column \(j\). If \(m=n\), \(A\) is <b>square</b> of order \(n\).</p>
+</div>
+
+<table class="tight">
+<tr><th style="width:27%;">Type</th><th>Defining property</th><th style="width:30%;">Example</th></tr>
+<tr><td>Diagonal</td><td>\(a_{ij}=0\) for \(i\ne j\)</td><td>\(\operatorname{diag}(2,-1,5)\)</td></tr>
+<tr><td>Scalar</td><td>Diagonal with all diagonal entries equal</td><td>\(3I_3\)</td></tr>
+<tr><td>Identity \(I_n\)</td><td>\(a_{ii}=1,\ a_{ij}=0\ (i\ne j)\)</td><td>\(I_3\)</td></tr>
+<tr><td>Upper triangular</td><td>\(a_{ij}=0\) for \(i>j\)</td><td>\(\begin{bmatrix}1&2\\0&3\end{bmatrix}\)</td></tr>
+<tr><td>Lower triangular</td><td>\(a_{ij}=0\) for \(i<j\)</td><td>\(\begin{bmatrix}1&0\\4&3\end{bmatrix}\)</td></tr>
+<tr><td>Symmetric</td><td>\(A^{T}=A\)</td><td>\(\begin{bmatrix}1&2\\2&3\end{bmatrix}\)</td></tr>
+<tr><td>Skew-symmetric</td><td>\(A^{T}=-A\) (so \(a_{ii}=0\))</td><td>\(\begin{bmatrix}0&2\\-2&0\end{bmatrix}\)</td></tr>
+<tr><td>Orthogonal</td><td>\(AA^{T}=A^{T}A=I\)</td><td>\(\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}\)</td></tr>
+<tr><td>Idempotent</td><td>\(A^{2}=A\)</td><td>\(\begin{bmatrix}1&0\\0&0\end{bmatrix}\)</td></tr>
+<tr><td>Nilpotent</td><td>\(A^{k}=0\) for some \(k\ge1\)</td><td>\(\begin{bmatrix}0&1\\0&0\end{bmatrix}\)</td></tr>
+<tr><td>Involutory</td><td>\(A^{2}=I\)</td><td>\(\begin{bmatrix}0&1\\1&0\end{bmatrix}\)</td></tr>
+</table>
+
+<div class="box def">
+<div class="boxtitle">Transpose, conjugate, conjugate transpose</div>
+<p>For \(A=(a_{ij})\):</p>
+<ul style="margin-bottom:0;">
+<li><b>Transpose</b> \(A^{T}=(a_{ji})\): interchange rows and columns.</li>
+<li><b>Conjugate</b> \(\overline{A}=(\overline{a_{ij}})\): replace every entry by its complex conjugate.</li>
+<li><b>Conjugate transpose</b> \(A^{\theta}=(\overline{A})^{T}=\overline{A^{T}}\), also written \(A^{*}\) or \(A^{H}\).</li>
+</ul>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">Algebra of transposes</div>
+\[
+(A+B)^{T}=A^{T}+B^{T},\qquad (kA)^{T}=kA^{T},\qquad (AB)^{T}=B^{T}A^{T},\qquad (A^{T})^{T}=A.
+\]
+<p style="margin-bottom:0;">The reversal in \((AB)^{T}=B^{T}A^{T}\) is the single most common source of lost marks. The same reversal holds for the conjugate transpose: \((AB)^{\theta}=B^{\theta}A^{\theta}\), and for inverses: \((AB)^{-1}=B^{-1}A^{-1}\).</p>
+</div>
+
+<h3>1.2 Determinants</h3>
+
+<div class="box def">
+<div class="boxtitle">Determinant and cofactor</div>
+<p>For a square matrix \(A=(a_{ij})\), the determinant is written \(|A|\) or \(\det A\). For \(2\times2\),</p>
+\[
+\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc.
+\]
+<p>For \(n\ge3\), the <b>cofactor</b> of \(a_{ij}\) is</p>
+\[
+A_{ij}=(-1)^{i+j}M_{ij},
+\]
+<p style="margin-bottom:0;">where \(M_{ij}\) is the determinant of the \((n-1)\times(n-1)\) matrix obtained by deleting row \(i\) and column \(j\). Laplace expansion along row \(i\) gives \(|A|=\sum_{j=1}^{n}a_{ij}A_{ij}\).</p>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">Properties of determinants (used constantly)</div>
+<ol style="margin-bottom:0;">
+<li>\(|A^{T}|=|A|\); a determinant is unchanged if rows and columns are interchanged.</li>
+<li>Interchanging two rows (or columns) changes the sign: \(|A'|=-|A|\).</li>
+<li>If two rows (or columns) are identical or proportional, \(|A|=0\).</li>
+<li>Multiplying one row by \(k\) multiplies the determinant by \(k\); hence \(|kA|=k^{n}|A|\) for an \(n\times n\) matrix.</li>
+<li>Adding a multiple of one row to another does not change the determinant.</li>
+<li>\(|AB|=|A|\,|B|\). In particular \(|A^{m}|=|A|^{m}\) and \(|A^{-1}|=1/|A|\).</li>
+<li>If a row (or column) is entirely zero, \(|A|=0\).</li>
+<li>For a triangular or diagonal matrix, \(|A|=a_{11}a_{22}\cdots a_{nn}\).</li>
+</ol>
+</div>
+
+<h3>1.3 Adjoint and inverse</h3>
+
+<div class="box def">
+<div class="boxtitle">Adjoint</div>
+<p style="margin-bottom:0;">The adjoint of a square matrix \(A\) is the transpose of the matrix of cofactors:</p>
+\[
+\operatorname{adj}A=
+\begin{bmatrix}
+A_{11}&A_{21}&\cdots&A_{n1}\\
+A_{12}&A_{22}&\cdots&A_{n2}\\
+\vdots&\vdots&\ddots&\vdots\\
+A_{1n}&A_{2n}&\cdots&A_{nn}
+\end{bmatrix}.
+\]
+</div>
+
+<div class="box thm">
+<div class="boxtitle">The fundamental identity and the inverse formula</div>
+\[
+A\,(\operatorname{adj}A)=(\operatorname{adj}A)\,A=|A|\,I_n.
+\]
+<p>Therefore, if \(|A|\ne0\),</p>
+\[
+\boxed{\,A^{-1}=\frac{1}{|A|}\operatorname{adj}A\,}
+\]
+<p style="margin-bottom:0;">and \(A\) is called <b>non-singular</b>. If \(|A|=0\), \(A\) is <b>singular</b> and has no inverse. Also useful: \(|\operatorname{adj}A|=|A|^{\,n-1}\) and \(\operatorname{adj}(AB)=(\operatorname{adj}B)(\operatorname{adj}A)\).</p>
+</div>
+
+<div class="box method">
+<div class="boxtitle">The \(2\times2\) shortcut (memorise)</div>
+\[
+\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix},\qquad ad-bc\ne0.
+\]
+<p style="margin-bottom:0;">Swap the diagonal entries, change the signs of the off-diagonal entries, divide by the determinant.</p>
+</div>
+
+<div class="example">
+<div class="exhead">Example 1.1 — Determinant, adjoint and inverse of a \(3\times3\) matrix</div>
+<div class="exbody">
+<p>For \(A=\begin{bmatrix}1&2&3\\2&3&1\\3&1&2\end{bmatrix}\), find \(|A|\), \(\operatorname{adj}A\) and \(A^{-1}\). Verify \(A(\operatorname{adj}A)=|A|I\).</p>
+<p class="sol-label">Solution</p>
+<p>Expand along the first row:</p>
+\[
+|A|=1\begin{vmatrix}3&1\\1&2\end{vmatrix}-2\begin{vmatrix}2&1\\3&2\end{vmatrix}+3\begin{vmatrix}2&3\\3&1\end{vmatrix}
+=1(6-1)-2(4-3)+3(2-9)=5-2-21=-18.
+\]
+<p>The nine cofactors are</p>
+\[
+\begin{aligned}
+A_{11}&=5,& A_{12}&=-1,& A_{13}&=-7,\\
+A_{21}&=-1,& A_{22}&=-7,& A_{23}&=5,\\
+A_{31}&=-7,& A_{32}&=5,& A_{33}&=-1.
+\end{aligned}
+\]
+<p>Transposing the cofactor matrix,</p>
+\[
+\operatorname{adj}A=\begin{bmatrix}5&-1&-7\\-1&-7&5\\-7&5&-1\end{bmatrix},
+\qquad
+A^{-1}=-\frac{1}{18}\begin{bmatrix}5&-1&-7\\-1&-7&5\\-7&5&-1\end{bmatrix}.
+\]
+<p><b>Check.</b> The first row of \(A(\operatorname{adj}A)\) is</p>
+\[
+\big(1(5)+2(-1)+3(-7),\ \ 1(-1)+2(-7)+3(5),\ \ 1(-7)+2(5)+3(-1)\big)=(-18,0,0).
+\]
+<p>Similarly the second row is \((0,-18,0)\) and the third is \((0,0,-18)\). Hence</p>
+\[
+A(\operatorname{adj}A)=-18I=|A|I,
+\]
+<p style="margin-bottom:0;">which confirms both the adjoint and the determinant.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 1.2 — Using determinant properties without expanding</div>
+<div class="exbody">
+<p>Evaluate \(\Delta=\begin{vmatrix}1&a&b+c\\1&b&c+a\\1&c&a+b\end{vmatrix}\).</p>
+<p class="sol-label">Solution</p>
+<p>Add column 2 to column 3. The new third column is \(a+b+c\) in every row:</p>
+\[
+\Delta=\begin{vmatrix}1&a&a+b+c\\1&b&a+b+c\\1&c&a+b+c\end{vmatrix}
+=(a+b+c)\begin{vmatrix}1&a&1\\1&b&1\\1&c&1\end{vmatrix}=0,
+\]
+<p style="margin-bottom:0;">because the first and third columns are identical. This is the standard “column-sum” trick: when every row has the same sum, add all columns into one and factor it out.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 1.3 — Symmetric + skew-symmetric decomposition</div>
+<div class="exbody">
+<p>Write \(A=\begin{bmatrix}3&-2&6\\2&7&-1\\5&4&0\end{bmatrix}\) as the sum of a symmetric and a skew-symmetric matrix.</p>
+<p class="sol-label">Solution</p>
+<p>Every square matrix splits uniquely as</p>
+\[
+A=\underbrace{\tfrac12(A+A^{T})}_{\text{symmetric}}+\underbrace{\tfrac12(A-A^{T})}_{\text{skew-symmetric}}.
+\]
+<p>Here</p>
+\[
+A+A^{T}=\begin{bmatrix}6&0&11\\0&14&3\\11&3&0\end{bmatrix},\qquad
+A-A^{T}=\begin{bmatrix}0&-4&1\\4&0&-5\\-1&5&0\end{bmatrix}.
+\]
+<p style="margin-bottom:0;">Hence \(A=\begin{bmatrix}3&0&11/2\\0&7&3/2\\11/2&3/2&0\end{bmatrix}+\begin{bmatrix}0&-2&1/2\\2&0&-5/2\\-1/2&5/2&0\end{bmatrix}\). Check: the first is symmetric, the second is skew-symmetric, and their sum is \(A\).</p>
+</div>
+</div>
+
+<div class="box exam">
+<div class="boxtitle">Exam traps in this section</div>
+<ul style="margin-bottom:0;">
+<li>\(|A+B|\ne|A|+|B|\). Never split a determinant across a sum of matrices.</li>
+<li>\((A+B)^{-1}\ne A^{-1}+B^{-1}\), and \((AB)^{-1}=B^{-1}A^{-1}\), not \(A^{-1}B^{-1}\).</li>
+<li>\(\operatorname{adj}A\) is the <b>transpose</b> of the cofactor matrix. Forgetting the transpose is the most common error in inverse questions.</li>
+<li>For \(n\times n\), \(|\operatorname{adj}A|=|A|^{n-1}\), not \(|A|^{n}\). For \(3\times3\): \(|\operatorname{adj}A|=|A|^{2}\).</li>
+</ul>
+</div>
+
+<h2 id="s2">2. Elementary Row Operations and Echelon Form</h2>
+
+<p>This is the engine room of the unit. Almost every numerical question — rank, inverse, consistency, basis — is solved by the same three moves.</p>
+
+<h3>2.1 The three elementary operations</h3>
+
+<div class="box def">
+<div class="boxtitle">Definition — elementary row operations</div>
+<p>On a matrix \(A\) we may perform any of the following:</p>
+<ol style="margin-bottom:0;">
+<li><b>Interchange</b> two rows: \(R_i\leftrightarrow R_j\).</li>
+<li><b>Scale</b> a row by a non-zero number: \(R_i\to kR_i\), \(k\ne0\).</li>
+<li><b>Replace</b> a row by itself plus a multiple of another row: \(R_i\to R_i+kR_j\).</li>
+</ol>
+</div>
+
+<p>The same operations performed on columns are called elementary column operations. A matrix obtained from \(A\) by a sequence of elementary operations is said to be <b>equivalent</b> to \(A\), written \(A\sim B\).</p>
+
+<div class="box thm">
+<div class="boxtitle">Why the operations are legitimate</div>
+<p>Each operation is reversible, and its inverse is an operation of the same type:</p>
+\[
+(R_i\leftrightarrow R_j)^{-1}=(R_i\leftrightarrow R_j),\qquad
+(kR_i)^{-1}=\tfrac1k R_i,\qquad
+(R_i+kR_j)^{-1}=R_i-kR_j.
+\]
+<p style="margin-bottom:0;">Hence the set of solutions of \(AX=b\) is unchanged. Equivalently, every elementary row operation is left-multiplication by an invertible <b>elementary matrix</b> \(E\); since \(E\) is invertible, \(AX=b\) and \(EAX=Eb\) have exactly the same solutions.</p>
+</div>
+
+<div class="box def">
+<div class="boxtitle">Row echelon form (REF)</div>
+<p>A matrix is in row echelon form if:</p>
+<ol style="margin-bottom:0;">
+<li>all zero rows (if any) are at the bottom;</li>
+<li>the first non-zero entry of each non-zero row (its <b>pivot</b> or leading entry) lies strictly to the right of the pivot of the row above it;</li>
+<li>all entries below a pivot are zero.</li>
+</ol>
+</div>
+
+<div class="box def">
+<div class="boxtitle">Reduced row echelon form (RREF)</div>
+<p style="margin-bottom:0;">A REF is in <b>reduced</b> row echelon form if, in addition, every pivot equals \(1\) and every pivot column has zeros everywhere else (above as well as below the pivot). The RREF of a matrix is unique.</p>
+</div>
+
+<div class="box method">
+<div class="boxtitle">Gaussian elimination vs Gauss–Jordan</div>
+<ul style="margin-bottom:0;">
+<li><b>Gaussian elimination</b> stops at REF; then use back-substitution.</li>
+<li><b>Gauss–Jordan elimination</b> continues to RREF; the solution is then read off directly.</li>
+<li>Both are valid exam methods. Gauss–Jordan is safer for systems with parameters and is the method behind the inverse algorithm of §4.</li>
+</ul>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">Rank from echelon form</div>
+<p style="margin-bottom:0;">The <b>rank</b> of a matrix is the number of non-zero rows in any row echelon form, equivalently the number of pivots. Elementary operations do not change the rank. (The full definition and proof are in §3.)</p>
+</div>
+
+<div class="example">
+<div class="exhead">Example 2.1 — Gaussian elimination with back-substitution</div>
+<div class="exbody">
+<p>Solve</p>
+\[
+x+y+z=6,\qquad 2x-y+z=3,\qquad x+2y-z=2.
+\]
+<p class="sol-label">Solution</p>
+<p>Form the augmented matrix and eliminate downwards:</p>
+\[
+\left[\begin{array}{ccc|c}1&1&1&6\\2&-1&1&3\\1&2&-1&2\end{array}\right]
+\xrightarrow[\;R_3\to R_3-R_1\;]{R_2\to R_2-2R_1}
+\left[\begin{array}{ccc|c}1&1&1&6\\0&-3&-1&-9\\0&1&-2&-4\end{array}\right]
+\]
+\[
+\xrightarrow{R_2\leftrightarrow R_3}
+\left[\begin{array}{ccc|c}1&1&1&6\\0&1&-2&-4\\0&-3&-1&-9\end{array}\right]
+\xrightarrow{R_3\to R_3+3R_2}
+\left[\begin{array}{ccc|c}1&1&1&6\\0&1&-2&-4\\0&0&-7&-21\end{array}\right].
+\]
+<p>Back-substitute:</p>
+\[
+-7z=-21\Rightarrow z=3;\qquad y-2(3)=-4\Rightarrow y=2;\qquad x+2+3=6\Rightarrow x=1.
+\]
+<p style="margin-bottom:0;">The unique solution is \((x,y,z)=(1,2,3)\). Substitution into the original equations confirms all three.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 2.2 — Reducing a \(4\times4\) matrix to RREF</div>
+<div class="exbody">
+<p>Reduce \(A=\begin{bmatrix}1&2&3&4\\2&5&7&9\\3&7&10&13\\1&1&1&1\end{bmatrix}\) to reduced row echelon form and state its rank.</p>
+<p class="sol-label">Solution</p>
+\[
+A\xrightarrow[R_3\to R_3-3R_1]{R_2\to R_2-2R_1,\ R_4\to R_4-R_1}
+\begin{bmatrix}1&2&3&4\\0&1&1&1\\0&1&1&1\\0&-1&-2&-3\end{bmatrix}
+\xrightarrow[R_3\to R_3-R_2]{R_4\to R_4+R_2}
+\begin{bmatrix}1&2&3&4\\0&1&1&1\\0&0&0&0\\0&0&-1&-2\end{bmatrix}.
+\]
+<p>Interchange \(R_3\leftrightarrow R_4\), multiply the new \(R_3\) by \(-1\), then clear above the pivots:</p>
+\[
+\sim\begin{bmatrix}1&2&3&4\\0&1&1&1\\0&0&1&2\\0&0&0&0\end{bmatrix}
+\xrightarrow[R_2\to R_2-R_3]{R_1\to R_1-3R_3}
+\begin{bmatrix}1&2&0&-2\\0&1&0&-1\\0&0&1&2\\0&0&0&0\end{bmatrix}
+\xrightarrow{R_1\to R_1-2R_2}
+\begin{bmatrix}1&0&0&0\\0&1&0&-1\\0&0&1&2\\0&0&0&0\end{bmatrix}.
+\]
+<p style="margin-bottom:0;">There are three pivots (columns 1, 2, 3), so \(\operatorname{rank}(A)=3\). The fourth column is non-pivot, which means the fourth variable is free; the RREF also tells us that column 4 equals \(-1\) times column 2 plus \(2\) times column 3.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 2.3 — The three possible outcomes in one glance</div>
+<div class="exbody">
+<p>(a) Solve \(x+y+2z=4,\ 2x+2y+4z=8,\ x-y=0\). &nbsp;(b) Solve \(x+y=2,\ 2x+2y=5\).</p>
+<p class="sol-label">Solution</p>
+<p><b>(a)</b> The augmented matrix is</p>
+\[
+\left[\begin{array}{ccc|c}1&1&2&4\\2&2&4&8\\1&-1&0&0\end{array}\right]
+\sim
+\left[\begin{array}{ccc|c}1&1&2&4\\0&-2&-2&-4\\0&0&0&0\end{array}\right]
+\sim
+\left[\begin{array}{ccc|c}1&0&1&2\\0&1&1&2\\0&0&0&0\end{array}\right].
+\]
+<p>Rank \(=2<3\), so there are infinitely many solutions. With \(z=t\),</p>
+\[
+x=2-t,\qquad y=2-t,\qquad z=t\quad(t\in\mathbb{R}).
+\]
+<p><b>(b)</b></p>
+\[
+\left[\begin{array}{cc|c}1&1&2\\2&2&5\end{array}\right]
+\xrightarrow{R_2\to R_2-2R_1}
+\left[\begin{array}{cc|c}1&1&2\\0&0&1\end{array}\right].
+\]
+<p style="margin-bottom:0;">The second row says \(0=1\), which is impossible. Hence there is <b>no solution</b>. In (a) the last row was \(0=0\) (a free variable); in (b) it is \(0=1\) (a contradiction). This single contrast is the whole consistency test of §7.</p>
+</div>
+</div>
+
+<div class="box exam">
+<div class="boxtitle">Practical rules that save time</div>
+<ul style="margin-bottom:0;">
+<li>Choose a pivot of \(1\) if one is available; otherwise scale the row.</li>
+<li>Work column by column. Do not try to “see” the final answer before eliminating.</li>
+<li>In an augmented matrix, the vertical bar is only a separator; row operations act on the whole row, including the constant column.</li>
+<li>Never multiply a row by \(0\); never divide by a symbol unless you state the case where it is zero.</li>
+<li>With a parameter (say \(k\)), eliminate numerically first and postpone the division by expressions containing \(k\); then treat the exceptional values separately.</li>
+</ul>
+</div>
+
+<div class="qbank">
+<div class="qhead">Practice Questions — Set 2 (elementary operations and rank by reduction)</div>
+<div class="q"><span class="qn">Q1.</span> Determine the rank of \(\begin{bmatrix}1&4&5\\2&6&8\\3&7&22\end{bmatrix}\). <span class="src">Grewal, 42e, p. 40, Problems 2.4, Q1</span></div>
+<div class="q"><span class="qn">Q2.</span> Determine the rank of \(\begin{bmatrix}1&3&4&3\\3&9&12&3\\1&3&4&1\end{bmatrix}\). <span class="src">Grewal, p. 40, Problems 2.4, Q2</span></div>
+<div class="q"><span class="qn">Q3.</span> Determine the rank of \(\begin{bmatrix}1&2&3&0\\2&4&3&2\\3&2&1&3\\6&8&7&5\end{bmatrix}\). <span class="src">Grewal, p. 40, Problems 2.4, Q3</span></div>
+<div class="q"><span class="qn">Q4.</span> Determine the rank of \(\begin{bmatrix}5&6&7&8\\6&7&8&9\\11&12&13&14\\16&17&18&19\end{bmatrix}\). <span class="src">Grewal, p. 40, Problems 2.4, Q4</span></div>
+</div>
+
+<h2 id="s3">3. Rank of a Matrix; Row Space and Column Space</h2>
+
+<p>The <b>rank</b> is the single number that measures how much independent information a matrix carries. It decides whether a system has a unique solution, how many free parameters a solution has, and how many vectors are needed in a basis. There are three equivalent ways to think of it, and each is useful in a different type of question.</p>
+
+<h3>3.1 Rank through minors (the textbook definition)</h3>
+
+<div class="box def">
+<div class="boxtitle">Definition — minor and rank</div>
+<p>A <b>minor of order \(r\)</b> of a matrix \(A\) is the determinant of any \(r\times r\) submatrix obtained by deleting rows and columns of \(A\). The matrix \(A\) has <b>rank \(r\)</b> if</p>
+<ol style="margin-bottom:0;">
+<li>at least one minor of order \(r\) is non-zero, and</li>
+<li>every minor of order \(r+1\) (and hence every higher-order minor) is zero.</li>
+</ol>
+</div>
+
+<p>In words: the rank is the order of the largest non-vanishing minor. This definition is the one used in B.S. Grewal (p. 35) and is the quickest way to justify a rank when the matrix is small or contains a parameter.</p>
+
+<div class="box method">
+<div class="boxtitle">How to use the minor definition</div>
+<ol style="margin-bottom:0;">
+<li>If the matrix is \(m\times n\), its rank cannot exceed \(\min(m,n)\).</li>
+<li>Find any non-zero minor of order \(r\). That proves \(\text{rank}\ge r\).</li>
+<li>Show that <i>all</i> minors of order \(r+1\) vanish (or that the whole matrix has only \(r\) independent rows). That proves \(\text{rank}\le r\).</li>
+<li>For a square matrix, a non-zero determinant immediately gives full rank. A zero determinant only says the rank is less than \(n\); you must then look at \((n-1)\times(n-1)\) minors.</li>
+</ol>
+</div>
+
+<h3>3.2 Rank through row reduction</h3>
+
+<div class="box thm">
+<div class="boxtitle">Theorem — elementary operations preserve rank</div>
+<p style="margin-bottom:0;">If \(B\) is obtained from \(A\) by elementary row or column operations, then \(\operatorname{rank}(B)=\operatorname{rank}(A)\). Consequently the rank equals the number of non-zero rows (equivalently, the number of pivots) in any row echelon form of \(A\).</p>
+</div>
+
+<p><b>Why.</b> Each elementary row operation is multiplication on the left by an invertible elementary matrix \(E\). The row space of \(EA\) equals the row space of \(A\), because the rows of \(EA\) are invertible linear combinations of the rows of \(A\), and the process can be reversed. The column space changes as a set, but the <i>number</i> of independent columns does not, because \(E\) is invertible: a relation \(\sum c_j\,\text{col}_j(A)=0\) holds exactly when \(\sum c_j\,\text{col}_j(EA)=0\). Column operations have the analogous effect with the roles of rows and columns exchanged. Hence both the row rank and the column rank are unchanged.</p>
+
+<div class="box thm">
+<div class="boxtitle">Row rank = column rank</div>
+<p>For every matrix \(A\), the dimension of its row space equals the dimension of its column space. This common number is the rank.</p>
+<p style="margin-bottom:0;"><b>Proof.</b> Reduce \(A\) to its reduced row echelon form \(R\). The non-zero rows of \(R\) are linearly independent and span the row space, so the row rank equals the number of pivots. In \(R\), every non-pivot column is a linear combination of the pivot columns, and the pivot columns are visibly independent. The same linear relations hold among the columns of \(A\), because row operations only apply the same invertible transformation to every column. Hence the column rank is also the number of pivots. Therefore the two dimensions are equal.</p>
+</div>
+
+<h3>3.3 Row space and column space</h3>
+
+<div class="box def">
+<div class="boxtitle">Definitions</div>
+<p>Let \(A\) be an \(m\times n\) matrix with rows \(r_1,\dots,r_m\in\mathbb{R}^n\) and columns \(c_1,\dots,c_n\in\mathbb{R}^m\).</p>
+<ul style="margin-bottom:0;">
+<li>The <b>row space</b> of \(A\) is \(\operatorname{Row}(A)=\operatorname{span}\{r_1,\dots,r_m\}\subseteq\mathbb{R}^n\).</li>
+<li>The <b>column space</b> (or image) of \(A\) is \(\operatorname{Col}(A)=\operatorname{span}\{c_1,\dots,c_n\}\subseteq\mathbb{R}^m\).</li>
+<li>The <b>null space</b> of \(A\) is \(\operatorname{Null}(A)=\{x\in\mathbb{R}^n: Ax=0\}\subseteq\mathbb{R}^n\).</li>
+</ul>
+</div>
+
+<div class="box method">
+<div class="boxtitle">How to write down bases (exam method)</div>
+<ol style="margin-bottom:0;">
+<li>Row-reduce \(A\) to a row echelon form. The <b>non-zero rows</b> of that echelon form are a basis of \(\operatorname{Row}(A)\).</li>
+<li>Mark the <b>pivot columns</b> in the echelon form. The corresponding columns of the <b>original</b> matrix \(A\) are a basis of \(\operatorname{Col}(A)\).</li>
+<li>The <b>null space</b> is found by solving \(Ax=0\): the number of free variables is \(n-\operatorname{rank}(A)\).</li>
+</ol>
+</div>
+
+<div class="box warn">
+<div class="boxtitle">The classic mistake</div>
+<p style="margin-bottom:0;">Do <b>not</b> take the pivot columns of the row-reduced matrix as a basis of the column space of \(A\). Row operations change the columns. The correct basis uses the pivot <i>positions</i> but the entries from the <i>original</i> matrix. For example, \(A=\begin{bmatrix}1&2\\2&4\end{bmatrix}\) has RREF \(\begin{bmatrix}1&2\\0&0\end{bmatrix}\); the column space of \(A\) is spanned by \((1,2)\), not by \((1,0)\).</p>
+</div>
+
+<h3>3.4 Normal form</h3>
+
+<div class="box def">
+<div class="boxtitle">Normal form of a matrix</div>
+<p style="margin-bottom:0;">Every \(m\times n\) matrix \(A\) of rank \(r\) is equivalent to the block matrix</p>
+\[
+\begin{bmatrix}I_r&0\\0&0\end{bmatrix}_{m\times n},
+\]
+<p style="margin-bottom:0;">called its <b>normal form</b>. Equivalently, there exist non-singular matrices \(P\) (product of row operations) and \(Q\) (product of column operations) such that \(PAQ=\begin{bmatrix}I_r&0\\0&0\end{bmatrix}\).</p>
+</div>
+
+<div class="box method">
+<div class="boxtitle">Reducing to normal form</div>
+<ol style="margin-bottom:0;">
+<li>Use elementary row operations to bring \(A\) to echelon form, then continue to reduced row echelon form.</li>
+<li>Use elementary column operations to clear every non-pivot entry and to move the pivot columns to the left. The result is \(\begin{bmatrix}I_r&0\\0&0\end{bmatrix}\).</li>
+<li>The number of 1's is the rank. Normal form is only a rank-revealing device; it is not unique as a sequence of operations, but the final block form is unique.</li>
+</ol>
+</div>
+
+<div class="example">
+<div class="exhead">Example 3.1 — Rank by minors, including a parameter-free justification</div>
+<div class="exbody">
+<p>Find the rank of \(A=\begin{bmatrix}1&2&3\\2&4&6\\1&1&1\end{bmatrix}\).</p>
+<p class="sol-label">Solution</p>
+<p>Expand the determinant along the first row:</p>
+\[
+|A|=1(4-6)-2(2-6)+3(2-4)=-2+8-6=0.
+\]
+<p>So the rank is less than \(3\). Now look at the \(2\times2\) minor formed by rows 1, 3 and columns 1, 2:</p>
+\[
+\begin{vmatrix}1&2\\1&1\end{vmatrix}=1-2=-1\ne0.
+\]
+<p style="margin-bottom:0;">Hence the rank is at least \(2\), and since it is less than \(3\),</p>
+\[
+\boxed{\operatorname{rank}(A)=2.}
+\]
+<p style="margin-bottom:0;">Notice the structure: row 2 is exactly twice row 1, so only two independent rows exist. The non-zero minor certifies that those two rows really are independent.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 3.2 — Bases for the row space and the column space</div>
+<div class="exbody">
+<p>For \(A=\begin{bmatrix}1&2&3&4\\2&5&7&9\\3&7&10&13\\1&1&1&1\end{bmatrix}\), find \(\operatorname{rank}(A)\) and bases for \(\operatorname{Row}(A)\) and \(\operatorname{Col}(A)\).</p>
+<p class="sol-label">Solution</p>
+<p>Row-reduce:</p>
+\[
+A\sim
+\begin{bmatrix}1&2&3&4\\0&1&1&1\\0&1&1&1\\0&-1&-2&-3\end{bmatrix}
+\sim
+\begin{bmatrix}1&2&3&4\\0&1&1&1\\0&0&0&0\\0&0&-1&-2\end{bmatrix}
+\sim
+\begin{bmatrix}1&2&3&4\\0&1&1&1\\0&0&1&2\\0&0&0&0\end{bmatrix}.
+\]
+<p>There are three pivots, so \(\operatorname{rank}(A)=3\). A basis of the row space is given by the three non-zero rows of the echelon form:</p>
+\[
+\{(1,2,3,4),\ (0,1,1,1),\ (0,0,1,2)\}.
+\]
+<p>The pivots occur in columns \(1,2,3\). Therefore a basis of the column space is formed by columns \(1,2,3\) of the <b>original</b> matrix:</p>
+\[
+\left\{\begin{bmatrix}1\\2\\3\\1\end{bmatrix},\ \begin{bmatrix}2\\5\\7\\1\end{bmatrix},\ \begin{bmatrix}3\\7\\10\\1\end{bmatrix}\right\}.
+\]
+<p style="margin-bottom:0;"><b>Check.</b> Column 4 of \(A\) is \((4,9,13,1)^T\). Is it a combination of the three basis columns? The RREF gives column 4 \(=0\cdot c_1-1\cdot c_2+2\cdot c_3\) (from the entries \(-1\) and \(2\) in the last column of the RREF). Indeed \(-c_2+2c_3=(-2+6,-5+14,-7+20,-1+2)=(4,9,13,1)\). Good.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 3.3 — Reducing a matrix to normal form</div>
+<div class="exbody">
+<p>Reduce \(A=\begin{bmatrix}1&2&3\\2&4&7\\3&6&10\end{bmatrix}\) to normal form and hence find its rank.</p>
+<p class="sol-label">Solution</p>
+<p>Row operations first:</p>
+\[
+A\xrightarrow[R_3\to R_3-3R_1]{R_2\to R_2-2R_1}
+\begin{bmatrix}1&2&3\\0&0&1\\0&0&1\end{bmatrix}
+\xrightarrow{R_3\to R_3-R_2}
+\begin{bmatrix}1&2&3\\0&0&1\\0&0&0\end{bmatrix}.
+\]
+<p>Now use column operations. Clear the entries to the right of the first pivot and to the left of the second:</p>
+\[
+\xrightarrow[C_3\to C_3-3C_1]{C_2\to C_2-2C_1}
+\begin{bmatrix}1&0&0\\0&0&1\\0&0&0\end{bmatrix}
+\xrightarrow{C_2\leftrightarrow C_3}
+\begin{bmatrix}1&0&0\\0&1&0\\0&0&0\end{bmatrix}.
+\]
+<p style="margin-bottom:0;">This is \(\begin{bmatrix}I_2&0\\0&0\end{bmatrix}\), so</p>
+\[
+\boxed{\operatorname{rank}(A)=2.}
+\]
+<p style="margin-bottom:0;">The two non-zero rows of the echelon form, \((1,2,3)\) and \((0,0,1)\), are independent; the original third row is the sum of the first two.</p>
+</div>
+</div>
+
+<div class="box exam">
+<div class="boxtitle">Rank — the facts that are actually examined</div>
+<ul style="margin-bottom:0;">
+<li>\(\operatorname{rank}(A)=0\) if and only if \(A\) is the zero matrix.</li>
+<li>For an \(n\times n\) matrix, \(\operatorname{rank}(A)=n\) if and only if \(|A|\ne0\).</li>
+<li>\(\operatorname{rank}(A)=\operatorname{rank}(A^{T})\).</li>
+<li>\(\operatorname{rank}(AB)\le\min\{\operatorname{rank}(A),\operatorname{rank}(B)\}\).</li>
+<li>\(\operatorname{rank}(A+B)\le\operatorname{rank}(A)+\operatorname{rank}(B)\).</li>
+<li>Appending a column to a matrix can increase the rank by at most \(1\). This is why the consistency test compares \(\operatorname{rank}(A)\) and \(\operatorname{rank}([A|b])\): the augmented rank is either the same or exactly one larger.</li>
+<li>For an \(m\times n\) matrix, \(\operatorname{rank}(A)\le\min(m,n)\), and the nullity is \(n-\operatorname{rank}(A)\).</li>
+</ul>
+</div>
+
+<div class="qbank">
+<div class="qhead">Practice Questions — Set 3 (rank, row/column space, normal form)</div>
+<div class="q"><span class="qn">Q5.</span> Determine the rank of \(\begin{bmatrix}1^2&2^2&3^2&4^2\\2^2&3^2&4^2&5^2\\3^2&4^2&5^2&6^2\\4^2&5^2&6^2&7^2\end{bmatrix}\). <span class="src">Grewal, 42e, p. 40, Problems 2.4, Q5</span></div>
+<div class="q"><span class="qn">Q6.</span> Determine the values of \(p\) such that the rank of \(A=\begin{bmatrix}1&1&-1&0\\4&4&-3&1\\p&2&2&2\\9&9&p&3\end{bmatrix}\) is \(3\). <span class="src">Grewal, p. 40, Problems 2.4, Q6</span></div>
+<div class="q"><span class="qn">Q7.</span> Reduce \(\begin{bmatrix}8&1&3&6\\0&3&2&2\\-8&-1&-3&4\end{bmatrix}\) to normal form and hence find its rank. <span class="src">Grewal, p. 40, Problems 2.4, Q11(i)</span></div>
+<div class="q"><span class="qn">Q8.</span> Reduce \(\begin{bmatrix}2&1&-3&-6\\3&-3&1&2\\1&1&1&2\end{bmatrix}\) to normal form and hence find its rank. <span class="src">Grewal, p. 40, Problems 2.4, Q11(ii)</span></div>
+<div class="q"><span class="qn">Q9.</span> Reduce \(\begin{bmatrix}1&2&3&2\\2&3&5&1\\1&3&4&5\end{bmatrix}\) to normal form and hence find its rank. <span class="src">Grewal, p. 40, Problems 2.4, Q11(iii)</span></div>
+<div class="q"><span class="qn">Q10.</span> Reduce \(\begin{bmatrix}1&2&-1&4\\2&4&3&4\\1&2&3&4\\-1&-2&6&-7\end{bmatrix}\) to normal form and hence find its rank. <span class="src">Grewal, p. 40, Problems 2.4, Q11(iv)</span></div>
+</div>
+
+<h2 id="s4">4. Gauss–Jordan Method for the Inverse</h2>
+
+<p>The adjoint formula \(A^{-1}=\frac{1}{|A|}\operatorname{adj}A\) is excellent for \(2\times2\) and \(3\times3\) matrices, but it becomes brutal for \(4\times4\) and useless when a parameter is present. The Gauss–Jordan method avoids determinants altogether and produces the inverse (or proves that none exists) in one systematic sweep.</p>
+
+<h3>4.1 The algorithm</h3>
+
+<div class="box method">
+<div class="boxtitle">Gauss–Jordan inverse algorithm</div>
+<ol style="margin-bottom:0;">
+<li>Write the augmented matrix \([A\mid I]\) of order \(n\times 2n\).</li>
+<li>Apply elementary <b>row</b> operations to the whole matrix, aiming to turn the left block into \(I\).</li>
+<li>If the left block becomes \(I\), the right block is \(A^{-1}\): \([A\mid I]\sim[I\mid A^{-1}]\).</li>
+<li>If a row of the left block becomes entirely zero before \(I\) is reached, then \(A\) is singular and \(A^{-1}\) does not exist.</li>
+</ol>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">Why the method works</div>
+<p>Every elementary row operation is left-multiplication by an invertible elementary matrix \(E_i\). A sequence of operations that reduces \(A\) to \(I\) therefore corresponds to a product \(E=E_k\cdots E_1\) with</p>
+\[
+EA=I.
+\]
+<p>Multiplying on the right by \(A^{-1}\) gives \(E=A^{-1}\). Applying the <i>same</i> sequence to the identity block produces</p>
+\[
+E\,I=E=A^{-1}.
+\]
+<p style="margin-bottom:0;">This is exactly why the right-hand block turns into the inverse. It also shows that the method fails precisely when no such \(E\) exists, i.e. when \(A\) is singular.</p>
+</div>
+
+<div class="box method">
+<div class="boxtitle">The \(2\times2\) shortcut (for comparison)</div>
+\[
+\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix},\qquad ad-bc\ne0.
+\]
+<p style="margin-bottom:0;">Use this when \(n=2\); use Gauss–Jordan for \(n\ge3\), especially when the entries are large or symbolic.</p>
+</div>
+
+<div class="example">
+<div class="exhead">Example 4.1 — A complete Gauss–Jordan inversion</div>
+<div class="exbody">
+<p>Find the inverse of \(A=\begin{bmatrix}2&1&-1\\0&2&1\\5&2&-3\end{bmatrix}\) by the Gauss–Jordan method.</p>
+<p class="sol-label">Solution</p>
+<p>Form \([A\mid I]\) and reduce:</p>
+\[
+\left[\begin{array}{ccc|ccc}
+2&1&-1&1&0&0\\
+0&2&1&0&1&0\\
+5&2&-3&0&0&1
+\end{array}\right]
+\xrightarrow{R_1\to\frac12R_1}
+\left[\begin{array}{ccc|ccc}
+1&\tfrac12&-\tfrac12&\tfrac12&0&0\\
+0&2&1&0&1&0\\
+5&2&-3&0&0&1
+\end{array}\right]
+\]
+\[
+\xrightarrow{R_3\to R_3-5R_1}
+\left[\begin{array}{ccc|ccc}
+1&\tfrac12&-\tfrac12&\tfrac12&0&0\\
+0&2&1&0&1&0\\
+0&-\tfrac12&-\tfrac12&-\tfrac52&0&1
+\end{array}\right]
+\xrightarrow{R_2\to\frac12R_2}
+\left[\begin{array}{ccc|ccc}
+1&\tfrac12&-\tfrac12&\tfrac12&0&0\\
+0&1&\tfrac12&0&\tfrac12&0\\
+0&-\tfrac12&-\tfrac12&-\tfrac52&0&1
+\end{array}\right]
+\]
+\[
+\xrightarrow{R_3\to R_3+\frac12R_2}
+\left[\begin{array}{ccc|ccc}
+1&\tfrac12&-\tfrac12&\tfrac12&0&0\\
+0&1&\tfrac12&0&\tfrac12&0\\
+0&0&-\tfrac14&-\tfrac52&\tfrac14&1
+\end{array}\right]
+\xrightarrow{R_3\to-4R_3}
+\left[\begin{array}{ccc|ccc}
+1&\tfrac12&-\tfrac12&\tfrac12&0&0\\
+0&1&\tfrac12&0&\tfrac12&0\\
+0&0&1&10&-1&-4
+\end{array}\right].
+\]
+<p>Now clear upwards:</p>
+\[
+\xrightarrow[R_1\to R_1+\frac12R_3]{R_2\to R_2-\frac12R_3}
+\left[\begin{array}{ccc|ccc}
+1&\tfrac12&0&\tfrac{11}{2}&-\tfrac12&-2\\[2pt]
+0&1&0&-5&1&2\\[2pt]
+0&0&1&10&-1&-4
+\end{array}\right]
+\xrightarrow{R_1\to R_1-\frac12R_2}
+\left[\begin{array}{ccc|ccc}
+1&0&0&8&-1&-3\\
+0&1&0&-5&1&2\\
+0&0&1&10&-1&-4
+\end{array}\right].
+\]
+<p style="margin-bottom:0;">Hence</p>
+\[
+\boxed{A^{-1}=\begin{bmatrix}8&-1&-3\\-5&1&2\\10&-1&-4\end{bmatrix}.}
+\]
+<p style="margin-bottom:0;"><b>Check.</b> The first row of \(AA^{-1}\) is \((16-5-10,\ -2+1+1,\ -6+2+4)=(1,0,0)\); the other rows similarly give \((0,1,0)\) and \((0,0,1)\).</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 4.2 — Recognising a singular matrix</div>
+<div class="exbody">
+<p>Try to invert \(A=\begin{bmatrix}1&2&3\\2&4&6\\1&1&1\end{bmatrix}\).</p>
+<p class="sol-label">Solution</p>
+\[
+\left[\begin{array}{ccc|ccc}
+1&2&3&1&0&0\\
+2&4&6&0&1&0\\
+1&1&1&0&0&1
+\end{array}\right]
+\xrightarrow[R_3\to R_3-R_1]{R_2\to R_2-2R_1}
+\left[\begin{array}{ccc|ccc}
+1&2&3&1&0&0\\
+0&0&0&-2&1&0\\
+0&-1&-2&-1&0&1
+\end{array}\right].
+\]
+<p style="margin-bottom:0;">The second row of the left block is entirely zero, and no row operation can restore a pivot there. The matrix is singular (\(|A|=0\)), so \(A^{-1}\) does not exist. In an exam, stop and state this explicitly — do not continue manipulating the augmented columns.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 4.3 — Inverse with a parameter</div>
+<div class="exbody">
+<p>For which \(k\) is \(A=\begin{bmatrix}1&1&1\\1&k&1\\1&1&k\end{bmatrix}\) invertible? Find \(A^{-1}\) when it exists.</p>
+<p class="sol-label">Solution</p>
+<p>Compute \(|A|=(k-1)^2\) (expand, or subtract row 1 from rows 2 and 3). Thus \(A\) is invertible exactly when \(k\ne1\). For \(k\ne1\), reduce \([A\mid I]\):</p>
+\[
+\left[\begin{array}{ccc|ccc}
+1&1&1&1&0&0\\
+1&k&1&0&1&0\\
+1&1&k&0&0&1
+\end{array}\right]
+\sim
+\left[\begin{array}{ccc|ccc}
+1&1&1&1&0&0\\
+0&k-1&0&-1&1&0\\
+0&0&k-1&-1&0&1
+\end{array}\right].
+\]
+<p>Divide row 2 by \(k-1\) and row 3 by \(k-1\), then subtract both from row 1:</p>
+\[
+\sim
+\left[\begin{array}{ccc|ccc}
+1&0&0&1+\frac{2}{k-1}&-\frac{1}{k-1}&-\frac{1}{k-1}\\[2pt]
+0&1&0&-\frac{1}{k-1}&\frac{1}{k-1}&0\\[2pt]
+0&0&1&-\frac{1}{k-1}&0&\frac{1}{k-1}
+\end{array}\right].
+\]
+<p style="margin-bottom:0;">Therefore, for \(k\ne1\),</p>
+\[
+A^{-1}=\frac{1}{k-1}
+\begin{bmatrix}k+1&-1&-1\\-1&1&0\\-1&0&1\end{bmatrix}.
+\]
+<p style="margin-bottom:0;">At \(k=1\), all three rows of \(A\) are \((1,1,1)\), so the rank is \(1\) and the matrix is singular. This example shows the practical rule for parameters: reduce first, and only divide by \(k-1\) after stating \(k\ne1\).</p>
+</div>
+</div>
+
+<div class="box exam">
+<div class="boxtitle">Inverse — exam traps</div>
+<ul style="margin-bottom:0;">
+<li>Row operations only. Column operations on \([A\mid I]\) do <b>not</b> produce the inverse.</li>
+<li>Do not stop at an upper-triangular left block; you must reach \(I\) (or use back-substitution deliberately, which is a different method).</li>
+<li>A zero row on the left means singular — but a zero <i>column</i> is not the same test; keep reducing.</li>
+<li>Always multiply \(AA^{-1}\) once at the end. One wrong sign in a row operation is invisible otherwise.</li>
+<li>If the question says “find the inverse, if it exists”, the phrase is a hint that the matrix may be singular. Check the determinant first when it is cheap.</li>
+</ul>
+</div>
+
+<div class="qbank">
+<div class="qhead">Practice Questions — Set 4 (Gauss–Jordan inverse)</div>
+<div class="q"><span class="qn">Q11.</span> Use the Gauss–Jordan method to find the inverse of \(\begin{bmatrix}2&1&-1\\0&2&1\\5&2&-3\end{bmatrix}\). <span class="src">Grewal, 42e, p. 40, Problems 2.4, Q7(i)</span></div>
+<div class="q"><span class="qn">Q12.</span> Use the Gauss–Jordan method to find the inverse of \(\begin{bmatrix}8&4&3\\2&1&1\\1&2&1\end{bmatrix}\). <span class="src">Grewal, p. 40, Problems 2.4, Q7(ii)</span></div>
+<div class="q"><span class="qn">Q13.</span> Use the Gauss–Jordan method to find the inverse of \(\begin{bmatrix}-1&2&2\\2&-1&2\\2&2&-1\end{bmatrix}\). <span class="src">Grewal, p. 40, Problems 2.4, Q7(iii)</span></div>
+<div class="q"><span class="qn">Q14.</span> Use the Gauss–Jordan method to find the inverse of \(\begin{bmatrix}0&1&2\\1&2&3\\3&1&1\end{bmatrix}\). <span class="src">Grewal, p. 40, Problems 2.4, Q7(iv)</span></div>
+<div class="q"><span class="qn">Q15.</span> If \(A=\begin{bmatrix}3&2&2\\1&3&1\\5&3&4\end{bmatrix}\), find \(\operatorname{adj}A\) and \(A^{-1}\). Hence find the matrix \(B\) such that \(AB=\begin{bmatrix}3&4&2\\1&6&1\\5&6&4\end{bmatrix}\). <span class="src">Grewal, p. 35, Problems 2.3, Q5</span></div>
+</div>
+
+<h2 id="s5">5. Complex Matrices: Hermitian, Skew-Hermitian, Unitary</h2>
+
+<p>When the entries of a matrix are complex numbers, the transpose alone is no longer the right symmetry operation. The correct operation is the <b>conjugate transpose</b>, because it is the one that behaves well with the complex inner product \(\langle x,y\rangle=x^{\theta}y=\sum_i \bar x_i y_i\).</p>
+
+<h3>5.1 Conjugate transpose</h3>
+
+<div class="box def">
+<div class="boxtitle">Definitions</div>
+<p>For \(A=(a_{ij})\in\mathbb{C}^{m\times n}\):</p>
+<ul style="margin-bottom:0;">
+<li>the <b>conjugate</b> is \(\overline{A}=(\overline{a_{ij}})\);</li>
+<li>the <b>conjugate transpose</b> is \(A^{\theta}=(\overline{A})^{T}=\overline{A^{T}}\), so \((A^{\theta})_{ij}=\overline{a_{ji}}\);</li>
+<li>the <b>inner product</b> of \(x,y\in\mathbb{C}^n\) is \(\langle x,y\rangle=x^{\theta}y=\sum_{i=1}^n \bar x_i y_i\), and \(\|x\|^2=\langle x,x\rangle=\sum |x_i|^2\).</li>
+</ul>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">Rules for the conjugate transpose</div>
+\[
+(A+B)^{\theta}=A^{\theta}+B^{\theta},\qquad
+(\lambda A)^{\theta}=\bar\lambda\,A^{\theta},\qquad
+(AB)^{\theta}=B^{\theta}A^{\theta},\qquad
+(A^{\theta})^{\theta}=A.
+\]
+<p style="margin-bottom:0;">Compare with the transpose rules: the only new feature is that scalars are conjugated. The reversal in \((AB)^{\theta}=B^{\theta}A^{\theta}\) is essential.</p>
+</div>
+
+<h3>5.2 Hermitian and skew-Hermitian matrices</h3>
+
+<div class="box def">
+<div class="boxtitle">Hermitian and skew-Hermitian</div>
+<p style="margin-bottom:0;">A square matrix \(A\) is</p>
+<ul style="margin-bottom:0;">
+<li><b>Hermitian</b> if \(A^{\theta}=A\);</li>
+<li><b>skew-Hermitian</b> if \(A^{\theta}=-A\).</li>
+</ul>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">Immediate consequences</div>
+<ol style="margin-bottom:0;">
+<li>In a Hermitian matrix, every diagonal entry is real: \(a_{ii}=\overline{a_{ii}}\).</li>
+<li>In a skew-Hermitian matrix, every diagonal entry is purely imaginary (or zero): \(a_{ii}=-\overline{a_{ii}}\), so \(\operatorname{Re}a_{ii}=0\).</li>
+<li>If \(A\) is Hermitian, then \(iA\) is skew-Hermitian; if \(A\) is skew-Hermitian, then \(iA\) is Hermitian.</li>
+<li>Every real symmetric matrix is Hermitian, and every real skew-symmetric matrix is skew-Hermitian.</li>
+<li>A real matrix is Hermitian exactly when it is symmetric.</li>
+</ol>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">The decomposition \(A=P+iQ\)</div>
+<p>Every square complex matrix \(A\) can be written <b>uniquely</b> as</p>
+\[
+A=P+iQ,\qquad P=\frac{A+A^{\theta}}{2},\quad Q=\frac{A-A^{\theta}}{2i},
+\]
+<p style="margin-bottom:0;">where \(P\) and \(Q\) are Hermitian. If \(A\) is real, then \(P\) is real symmetric and \(Q\) is real skew-symmetric (times \(i\)). This is the matrix analogue of writing a complex number as \(x+iy\).</p>
+</div>
+
+<p><b>Proof of the decomposition.</b> \(P^{\theta}=\frac{A^{\theta}+A}{2}=P\) and \(Q^{\theta}=\frac{A^{\theta}-A}{\overline{2i}}=\frac{A^{\theta}-A}{-2i}=\frac{A-A^{\theta}}{2i}=Q\), so both are Hermitian. Also \(P+iQ=\frac{A+A^{\theta}}{2}+\frac{A-A^{\theta}}{2}=A\). For uniqueness, if \(A=P+iQ\) with \(P,Q\) Hermitian, then \(A^{\theta}=P^{\theta}+\overline{i}Q^{\theta}=P-iQ\); adding and subtracting gives the displayed formulas.</p>
+
+<h3>5.3 Unitary matrices</h3>
+
+<div class="box def">
+<div class="boxtitle">Unitary matrix</div>
+<p style="margin-bottom:0;">A square matrix \(U\in\mathbb{C}^{n\times n}\) is <b>unitary</b> if</p>
+\[
+U^{\theta}U=I_n\qquad\text{equivalently}\qquad UU^{\theta}=I_n.
+\]
+<p style="margin-bottom:0;">Thus \(U^{-1}=U^{\theta}\). A real unitary matrix is exactly an orthogonal matrix.</p>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">Characterisations and properties of unitary matrices</div>
+<ol style="margin-bottom:0;">
+<li>The columns of \(U\) form an orthonormal basis of \(\mathbb{C}^n\) under the complex inner product; so do the rows.</li>
+<li>\(U\) preserves the inner product: \(\langle Ux,Uy\rangle=\langle x,y\rangle\), and hence preserves lengths: \(\|Ux\|=\|x\|\).</li>
+<li>\(|\det U|=1\).</li>
+<li>The product of unitary matrices is unitary; the inverse of a unitary matrix is unitary.</li>
+<li>The eigenvalues of a unitary matrix have modulus \(1\).</li>
+<li>The eigenvalues of a Hermitian matrix are real; the eigenvalues of a skew-Hermitian matrix are purely imaginary.</li>
+</ol>
+</div>
+
+<p><b>Why the columns are orthonormal.</b> Write \(U=[u_1\ \cdots\ u_n]\). The \((i,j)\) entry of \(U^{\theta}U\) is \(u_i^{\theta}u_j=\langle u_i,u_j\rangle\). Thus \(U^{\theta}U=I\) says exactly that \(\langle u_i,u_j\rangle=\delta_{ij}\).</p>
+
+<p><b>Why \(|\det U|=1\).</b> Taking determinants in \(U^{\theta}U=I\) gives \(\det(U^{\theta})\det U=1\). But \(\det(U^{\theta})=\overline{\det U}\), so \(|\det U|^2=1\).</p>
+
+<p><b>Why Hermitian eigenvalues are real.</b> Let \(Ax=\lambda x\) with \(x\ne0\). Then</p>
+\[
+\lambda\,x^{\theta}x=x^{\theta}Ax=(x^{\theta}Ax)^{\theta}=x^{\theta}A^{\theta}x=x^{\theta}Ax=\bar\lambda\,x^{\theta}x,
+\]
+<p style="margin-bottom:0;">because \(x^{\theta}Ax\) is a \(1\times1\) matrix equal to its own conjugate transpose. Since \(x^{\theta}x=\|x\|^2\ne0\), \(\lambda=\bar\lambda\).</p>
+
+<div class="example">
+<div class="exhead">Example 5.1 — Verifying that a matrix is Hermitian</div>
+<div class="exbody">
+<p>Show that \(A=\begin{bmatrix}3&7-4i&-2+5i\\7+4i&-2&3+i\\-2-5i&3-i&4\end{bmatrix}\) is Hermitian.</p>
+<p class="sol-label">Solution</p>
+<p>The diagonal entries \(3,-2,4\) are real. For the off-diagonal entries, compare each \(a_{ij}\) with \(\overline{a_{ji}}\):</p>
+\[
+a_{12}=7-4i=\overline{7+4i}=\overline{a_{21}},\qquad
+a_{13}=-2+5i=\overline{-2-5i}=\overline{a_{31}},
+\]
+\[
+a_{23}=3+i=\overline{3-i}=\overline{a_{32}}.
+\]
+<p style="margin-bottom:0;">Hence \(A^{\theta}=A\), so \(A\) is Hermitian.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 5.2 — Verifying that a matrix is unitary</div>
+<div class="exbody">
+<p>Show that \(U=\dfrac{1}{\sqrt3}\begin{bmatrix}1&1+i\\1-i&-1\end{bmatrix}\) is unitary.</p>
+<p class="sol-label">Solution</p>
+<p>Since \(U\) is Hermitian (\(U^{\theta}=U\)), we can compute \(U^2\) directly:</p>
+\[
+U^2=\frac13
+\begin{bmatrix}1&1+i\\1-i&-1\end{bmatrix}^2
+=\frac13
+\begin{bmatrix}
+1+(1+i)(1-i)&(1+i)-(1+i)\\
+(1-i)-(1-i)&(1-i)(1+i)+1
+\end{bmatrix}
+=\frac13\begin{bmatrix}3&0\\0&3\end{bmatrix}=I.
+\]
+<p style="margin-bottom:0;">Therefore \(U^{\theta}U=U^2=I\), so \(U\) is unitary (and also Hermitian). Its eigenvalues are \(\pm1\), consistent with \(|\lambda|=1\).</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 5.3 — Splitting a complex matrix into real and imaginary parts</div>
+<div class="exbody">
+<p>Express \(A=\begin{bmatrix}2i&2+i&1-i\\-2+i&-i&3i\\-1-i&3i&0\end{bmatrix}\) as \(P+iQ\), where \(P\) is real skew-symmetric and \(Q\) is real symmetric.</p>
+<p class="sol-label">Solution</p>
+<p>Take the real and imaginary parts entry by entry:</p>
+\[
+P=\operatorname{Re}A=\begin{bmatrix}0&2&1\\-2&0&0\\-1&0&0\end{bmatrix},
+\qquad
+Q=\operatorname{Im}A=\begin{bmatrix}2&1&-1\\1&-1&3\\-1&3&0\end{bmatrix}.
+\]
+<p>Then \(P^{T}=-P\) and \(Q^{T}=Q\), and clearly \(A=P+iQ\). As a check, \(A^{\theta}=P^{T}-iQ^{T}=-P-iQ=-A\), so \(A\) is skew-Hermitian — which is exactly why its real part is skew-symmetric and its imaginary part is symmetric.</p>
+<p style="margin-bottom:0;"><b>General rule.</b> For a skew-Hermitian matrix, \(\operatorname{Re}A\) is real skew-symmetric and \(\operatorname{Im}A\) is real symmetric. For a Hermitian matrix, \(\operatorname{Re}A\) is real symmetric and \(\operatorname{Im}A\) is real skew-symmetric.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 5.4 — The Fourier matrix is unitary up to a factor</div>
+<div class="exbody">
+<p>Let \(\omega=e^{2\pi i/3}\) and \(S=\begin{bmatrix}1&1&1\\1&\omega^2&\omega\\1&\omega&\omega^2\end{bmatrix}\). Prove that \(S^{-1}=\frac13\overline{S}\).</p>
+<p class="sol-label">Solution</p>
+<p>Use \(\omega^3=1\) and \(1+\omega+\omega^2=0\), and note \(\overline{\omega}=\omega^2\). Compute \(S\overline{S}\). Its \((1,1)\) entry is \(1+1+1=3\). Its \((1,2)\) entry is \(1\cdot1+1\cdot\omega+1\cdot\omega^2=0\). Its \((2,2)\) entry is \(1+\omega^3+\omega^3=3\). Its \((2,3)\) entry is \(1+\omega^4+\omega^2=1+\omega+\omega^2=0\). Continuing,</p>
+\[
+S\overline{S}=3I_3.
+\]
+<p style="margin-bottom:0;">Hence \(S\left(\frac13\overline{S}\right)=I\), so \(S^{-1}=\frac13\overline{S}\). Equivalently, \(\frac{1}{\sqrt3}S\) is unitary.</p>
+</div>
+</div>
+
+<div class="box exam">
+<div class="boxtitle">Complex matrices — exam traps</div>
+<ul style="margin-bottom:0;">
+<li>Hermitian means \(A^{\theta}=A\), <b>not</b> \(A^{T}=A\). A complex symmetric matrix need not be Hermitian.</li>
+<li>For a Hermitian matrix, the diagonal must be real; if you see a complex number on the diagonal, it cannot be Hermitian.</li>
+<li>For a skew-Hermitian matrix, the diagonal must be pure imaginary; a non-zero real diagonal entry is an immediate contradiction.</li>
+<li>Unitary means \(U^{\theta}U=I\), <b>not</b> \(U^{T}U=I\).</li>
+<li>When asked to “verify”, write both the matrix \(A^{\theta}\) (or \(U^{\theta}U\)) and the comparison. A statement alone rarely earns full marks.</li>
+<li>\(\det(U^{\theta})=\overline{\det U}\), not \(\det U\).</li>
+</ul>
+</div>
+
+<div class="qbank">
+<div class="qhead">Practice Questions — Set 5 (complex matrices)</div>
+<div class="q"><span class="qn">Q16.</span> Show that \(\begin{bmatrix}3&7-4i&-2+5i\\7+4i&-2&3+i\\-2-5i&3-i&4\end{bmatrix}\) is a Hermitian matrix. <span class="src">Grewal, 42e, p. 71, Problems 2.11, Q5</span></div>
+<div class="q"><span class="qn">Q17.</span> If \(A=\begin{bmatrix}-1&2+i&5-3i\\2-i&7&5i\\5+3i&-5i&2\end{bmatrix}\), show that \(A\) is Hermitian and \(iA\) is skew-Hermitian. <span class="src">Grewal, p. 71, Problems 2.11, Q6</span></div>
+<div class="q"><span class="qn">Q18.</span> Show that \(\dfrac{1}{\sqrt3}\begin{bmatrix}1&1+i\\1-i&-1\end{bmatrix}\) is unitary. <span class="src">Grewal, p. 71, Problems 2.11, Q7(i)</span></div>
+<div class="q"><span class="qn">Q19.</span> Show that \(\dfrac13\begin{bmatrix}2+i&2i\\2i&2-i\end{bmatrix}\) is unitary. <span class="src">Grewal, p. 71, Problems 2.11, Q7(ii)</span></div>
+<div class="q"><span class="qn">Q20.</span> Show that \(\begin{bmatrix}\alpha+i\gamma&-\beta+i\delta\\\beta+i\delta&\alpha-i\gamma\end{bmatrix}\) is unitary if \(\alpha^2+\beta^2+\gamma^2+\delta^2=1\). <span class="src">Grewal, p. 71, Problems 2.11, Q4</span></div>
+<div class="q"><span class="qn">Q21.</span> Express \(A=\begin{bmatrix}2i&2+i&1-i\\-2+i&-i&3i\\-1-i&3i&0\end{bmatrix}\) as \(P+iQ\), where \(P\) is real skew-symmetric and \(Q\) is real symmetric. <span class="src">Grewal, p. 71, Problems 2.11, Q8</span></div>
+<div class="q"><span class="qn">Q22.</span> If \(S=\begin{bmatrix}1&1&1\\1&\omega^2&\omega\\1&\omega&\omega^2\end{bmatrix}\), where \(\omega=e^{2\pi i/3}\), prove that \(S^{-1}=\frac13\overline{S}\). <span class="src">Grewal, p. 71, Problems 2.11, Q9</span></div>
+<div class="q"><span class="qn">Q23.</span> Show that every square matrix can be uniquely expressed as \(P+iQ\), where \(P\) and \(Q\) are Hermitian. <span class="src">Grewal, p. 71, Problems 2.11, Q2</span></div>
+</div>
+
+<h2 id="s6">6. Vector Spaces, Basis, Dimension and Linear Dependence</h2>
+
+<p>This is the conceptual heart of Unit 1. The previous sections dealt with matrices as arrays of numbers; here we ask what makes a collection of objects a “space”, what it means for vectors to carry independent information, and how few vectors are enough to describe everything. The definitions are abstract, but every computational test reduces to the rank of a matrix — which is why this section follows the rank section.</p>
+
+<div class="box warn">
+<div class="boxtitle">Source note</div>
+<p style="margin-bottom:0;">Grewal's Chapter 2 does <b>not</b> develop the formal theory of vector spaces, subspaces, span, basis, dimension or extension of a basis. These are genuine syllabus items, so this section is written from the standard definitions used in every engineering mathematics course. The four practice questions Q27–Q30 at the end are therefore marked <span class="tag">Concept Check</span> and are <b>not</b> from Grewal. All book-sourced questions in this unit are cited with page and problem number.</p>
+</div>
+
+<h3>6.1 Vector spaces</h3>
+
+<div class="box def">
+<div class="boxtitle">Definition — vector space over \(\mathbb{R}\)</div>
+<p>A <b>vector space</b> over \(\mathbb{R}\) is a non-empty set \(V\), whose elements are called vectors, together with two operations</p>
+<ul style="margin-bottom:0;">
+<li><b>addition</b>: \(u+v\in V\) for all \(u,v\in V\);</li>
+<li><b>scalar multiplication</b>: \(cu\in V\) for all \(c\in\mathbb{R}\), \(u\in V\);</li>
+</ul>
+<p style="margin-bottom:0;">satisfying, for all \(u,v,w\in V\) and \(a,b\in\mathbb{R}\):</p>
+<ol style="margin-bottom:0;">
+<li>\(u+v=v+u\) (commutativity);</li>
+<li>\((u+v)+w=u+(v+w)\) (associativity);</li>
+<li>there is a zero vector \(0\in V\) with \(u+0=u\);</li>
+<li>for each \(u\) there is \(-u\in V\) with \(u+(-u)=0\);</li>
+<li>\(a(u+v)=au+av\) (distributivity over vector addition);</li>
+<li>\((a+b)u=au+bu\) (distributivity over scalar addition);</li>
+<li>\(a(bu)=(ab)u\) (associativity of scalars);</li>
+<li>\(1u=u\).</li>
+</ol>
+</div>
+
+<p>The eight axioms are not arbitrary: they are exactly the rules that make linear combinations behave the way they do in \(\mathbb{R}^n\). In this course you rarely verify them one by one; you recognise standard spaces and verify only the closure properties for subsets.</p>
+
+<table class="tight">
+<tr><th style="width:30%;">Vector space</th><th>Elements and operations</th><th style="width:18%;">Dimension</th></tr>
+<tr><td>\(\mathbb{R}^n\)</td><td>\(n\)-tuples with componentwise addition and scalar multiplication</td><td>\(n\)</td></tr>
+<tr><td>\(M_{m\times n}(\mathbb{R})\)</td><td>all \(m\times n\) real matrices with matrix addition and scalar multiplication</td><td>\(mn\)</td></tr>
+<tr><td>\(P_n\)</td><td>all polynomials of degree \(\le n\), including \(0\), with the usual addition</td><td>\(n+1\)</td></tr>
+<tr><td>\(C[a,b]\)</td><td>all continuous real functions on \([a,b]\), with pointwise operations</td><td>infinite-dimensional</td></tr>
+<tr><td>\(\{0\}\)</td><td>the zero space, containing only the zero vector</td><td>\(0\)</td></tr>
+</table>
+
+<div class="box note">
+<div class="boxtitle">A non-example worth remembering</div>
+<p style="margin-bottom:0;">The set \(W=\{(x,y)\in\mathbb{R}^2: x+y=1\}\) is <b>not</b> a vector space under the usual operations. It does not contain \((0,0)\), and the sum of two of its elements, \((1,0)+(0,1)=(1,1)\), is not in \(W\). Geometrically, a line that does not pass through the origin is an <i>affine</i> set, not a subspace. Every subspace must contain the origin.</p>
+</div>
+
+<h3>6.2 Subspaces</h3>
+
+<div class="box def">
+<div class="boxtitle">Definition — subspace</div>
+<p style="margin-bottom:0;">A non-empty subset \(W\subseteq V\) is a <b>subspace</b> of \(V\) if \(W\) is itself a vector space under the operations inherited from \(V\).</p>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">Subspace test (the only test you need)</div>
+<p style="margin-bottom:0;">A non-empty subset \(W\subseteq V\) is a subspace if and only if</p>
+<ol style="margin-bottom:0;">
+<li>\(0\in W\) (or, equivalently, \(W\) is non-empty and closed under scalar multiplication);</li>
+<li>\(u,v\in W\Rightarrow u+v\in W\) (closure under addition);</li>
+<li>\(u\in W,\ c\in\mathbb{R}\Rightarrow cu\in W\) (closure under scalar multiplication).</li>
+</ol>
+</div>
+
+<p><b>Why this is enough.</b> Conditions 2 and 3 say that a linear combination of elements of \(W\) stays in \(W\). The eight vector-space axioms are inherited from \(V\) because they are identities that hold for all vectors of \(V\), hence for all vectors of \(W\). The only axioms that could fail are the existence of \(0\) and of negatives; condition 1 gives \(0\), and \((-1)u=-u\) is in \(W\) by condition 3.</p>
+
+<div class="box thm">
+<div class="boxtitle">The standard sources of subspaces</div>
+<ol style="margin-bottom:0;">
+<li>The <b>null space</b> of an \(m\times n\) matrix \(A\): \(\{x\in\mathbb{R}^n: Ax=0\}\).</li>
+<li>The <b>row space</b> and <b>column space</b> of \(A\).</li>
+<li>The <b>span</b> of any set of vectors.</li>
+<li>The set of all symmetric (or all skew-symmetric) \(n\times n\) matrices.</li>
+<li>The set of all solutions of a <b>homogeneous</b> linear system.</li>
+<li>The intersection \(U\cap W\) of two subspaces.</li>
+</ol>
+</div>
+
+<p><b>The solution set of a non-homogeneous system is not a subspace.</b> If \(Ax=b\) with \(b\ne0\), then \(x=0\) is not a solution, so the solution set does not contain the origin. It is a translate of the null space, not a subspace.</p>
+
+<h3>6.3 Linear dependence and independence</h3>
+
+<div class="box def">
+<div class="boxtitle">Linear combination, dependence, independence</div>
+<p>A vector \(v\) is a <b>linear combination</b> of \(v_1,\dots,v_k\) if there exist scalars \(c_1,\dots,c_k\) with</p>
+\[
+v=c_1v_1+c_2v_2+\cdots+c_kv_k.
+\]
+<p>The vectors \(v_1,\dots,v_k\) are <b>linearly independent</b> if</p>
+\[
+c_1v_1+c_2v_2+\cdots+c_kv_k=0
+\quad\Longrightarrow\quad
+c_1=c_2=\cdots=c_k=0.
+\]
+<p style="margin-bottom:0;">They are <b>linearly dependent</b> if there is a non-trivial choice of the scalars, not all zero, for which the combination is \(0\).</p>
+</div>
+
+<p>Dependence means that at least one of the vectors is redundant: it can be written as a linear combination of the others. Independence means that no vector is redundant — every vector contributes a genuinely new direction.</p>
+
+<div class="box thm">
+<div class="boxtitle">The matrix criterion (used in every numerical question)</div>
+<p>Let \(v_1,\dots,v_k\in\mathbb{R}^n\) and let \(A\) be the \(n\times k\) matrix whose <b>columns</b> are these vectors. Then</p>
+\[
+v_1,\dots,v_k\text{ are independent}
+\iff \operatorname{rank}(A)=k
+\iff \text{the only solution of }Ac=0\text{ is }c=0.
+\]
+<p style="margin-bottom:0;">Equivalently, the dimension of \(\operatorname{span}\{v_1,\dots,v_k\}\) equals the rank of \(A\). In particular, any \(k>n\) vectors in \(\mathbb{R}^n\) are dependent, and any set containing the zero vector is dependent.</p>
+</div>
+
+<div class="box method">
+<div class="boxtitle">How to test dependence and find the relation</div>
+<ol style="margin-bottom:0;">
+<li>Put the vectors as the <b>columns</b> of a matrix \(A\) (rows also work for the independence test, but columns match the definition of \(Ac=0\)).</li>
+<li>Row-reduce \(A\). If the number of pivots equals the number of vectors, they are independent. If it is smaller, they are dependent.</li>
+<li>To find the relation, solve \(Ac=0\). A non-zero solution \(c\) gives \(c_1v_1+\cdots+c_kv_k=0\).</li>
+<li>If one vector is visibly a combination of the others, state that combination directly; the rank computation then confirms it.</li>
+</ol>
+</div>
+
+<h3>6.4 Linear span</h3>
+
+<div class="box def">
+<div class="boxtitle">Span</div>
+<p style="margin-bottom:0;">The <b>span</b> of a set \(S=\{v_1,\dots,v_k\}\subseteq V\) is the set of all linear combinations:</p>
+\[
+\operatorname{span}(S)=\{c_1v_1+\cdots+c_kv_k: c_i\in\mathbb{R}\}.
+\]
+<p style="margin-bottom:0;">By convention, \(\operatorname{span}(\varnothing)=\{0\}\).</p>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">Span is the smallest subspace containing the set</div>
+<p style="margin-bottom:0;">\(\operatorname{span}(S)\) is a subspace of \(V\); it is contained in every subspace that contains \(S\). Hence it is the intersection of all subspaces containing \(S\).</p>
+</div>
+
+<p><b>Proof.</b> The zero vector is the combination with all coefficients zero. If \(u=\sum a_iv_i\) and \(w=\sum b_iv_i\), then \(u+w=\sum(a_i+b_i)v_i\) and \(cu=\sum(ca_i)v_i\), so the span is closed under addition and scalar multiplication. If \(W\) is any subspace containing \(S\), then it contains every linear combination of elements of \(S\), so \(\operatorname{span}(S)\subseteq W\).</p>
+
+<div class="box method">
+<div class="boxtitle">Testing whether \(b\in\operatorname{span}\{v_1,\dots,v_k\}\)</div>
+<p style="margin-bottom:0;">Solve the linear system \(Ac=b\), where the columns of \(A\) are \(v_1,\dots,v_k\). The vector \(b\) is in the span exactly when the system is consistent, i.e. \(\operatorname{rank}(A)=\operatorname{rank}([A\mid b])\). This is the bridge between this section and §7.</p>
+</div>
+
+<h3>6.5 Basis and dimension</h3>
+
+<div class="box def">
+<div class="boxtitle">Basis and dimension</div>
+<p style="margin-bottom:0;">A set \(B=\{v_1,\dots,v_n\}\) is a <b>basis</b> of a vector space \(V\) if</p>
+<ol style="margin-bottom:0;">
+<li>\(B\) is linearly independent, and</li>
+<li>\(B\) spans \(V\), i.e. \(V=\operatorname{span}(B)\).</li>
+</ol>
+<p style="margin-bottom:0;">The <b>dimension</b> \(\dim V\) is the number of vectors in any basis. The zero space has dimension \(0\).</p>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">Uniqueness of coordinates</div>
+<p style="margin-bottom:0;">If \(B=\{v_1,\dots,v_n\}\) is a basis of \(V\), then every \(v\in V\) has a <b>unique</b> representation</p>
+\[
+v=c_1v_1+\cdots+c_nv_n.
+\]
+<p style="margin-bottom:0;">The scalars \(c_1,\dots,c_n\) are the <b>coordinates</b> of \(v\) relative to \(B\), written \([v]_B=(c_1,\dots,c_n)^{T}\).</p>
+</div>
+
+<p><b>Proof.</b> Existence is the spanning property. For uniqueness, suppose \(v=\sum a_iv_i=\sum b_iv_i\). Subtracting gives \(\sum(a_i-b_i)v_i=0\). Independence forces \(a_i-b_i=0\) for every \(i\).</p>
+
+<div class="box thm">
+<div class="boxtitle">Dimension is well defined</div>
+<p style="margin-bottom:0;">Any two bases of a finite-dimensional vector space contain the same number of vectors. Moreover, if \(\dim V=n\):</p>
+<ul style="margin-bottom:0;">
+<li>any independent set has at most \(n\) vectors;</li>
+<li>any spanning set has at least \(n\) vectors;</li>
+<li>any independent set of exactly \(n\) vectors is a basis;</li>
+<li>any spanning set of exactly \(n\) vectors is a basis.</li>
+</ul>
+</div>
+
+<p><b>Proof idea (exchange argument).</b> Suppose \(u_1,\dots,u_r\) are independent and \(w_1,\dots,w_s\) span \(V\). Express \(u_1\) in the spanning set; some \(w_j\) has a non-zero coefficient, so it can be replaced by \(u_1\) while still spanning. Repeat with \(u_2,\dots,u_r\). At each step a new \(w\) must be available, otherwise the remaining \(u\)'s would lie in the span of the already chosen vectors and could not be independent. Hence \(r\le s\). Taking both sets to be bases gives equality of any two bases.</p>
+
+<div class="box method">
+<div class="boxtitle">Practical recipes</div>
+<ul style="margin-bottom:0;">
+<li><b>Basis from a spanning set:</b> put the vectors as rows, row-reduce, and keep the non-zero rows. Equivalently, delete vectors one at a time whenever the rank does not drop.</li>
+<li><b>Basis from an independent set:</b> use the extension theorem below.</li>
+<li><b>Basis of a null space:</b> solve \(Ax=0\) and write the general solution as a linear combination of free parameters; the coefficient vectors form a basis.</li>
+<li><b>Basis of a column space:</b> pivot columns of the original matrix (§3).</li>
+<li><b>Basis of a row space:</b> non-zero rows of any echelon form (§3).</li>
+</ul>
+</div>
+
+<h3>6.6 Extension of a basis</h3>
+
+<div class="box thm">
+<div class="boxtitle">Extension theorem</div>
+<p style="margin-bottom:0;">Let \(V\) be a vector space of dimension \(n\). Every linearly independent set \(\{v_1,\dots,v_r\}\subseteq V\) with \(r\lt n\) can be extended to a basis of \(V\) by adding \(n-r\) suitable vectors.</p>
+</div>
+
+<p><b>Proof.</b> If the set already spans \(V\), it is a basis and there is nothing to prove. Otherwise choose \(v_{r+1}\in V\) outside \(\operatorname{span}\{v_1,\dots,v_r\}\). We claim the enlarged set is still independent: if</p>
+\[
+c_1v_1+\cdots+c_rv_r+c_{r+1}v_{r+1}=0,
+\]
+<p>then \(c_{r+1}\ne0\) would give \(v_{r+1}\in\operatorname{span}\{v_1,\dots,v_r\}\), a contradiction; hence \(c_{r+1}=0\), and then all remaining \(c_i=0\) by the independence of the original set. Repeat. Each step increases the size by one and preserves independence. The process must stop before or at \(n\) vectors, because an independent set in an \(n\)-dimensional space has at most \(n\) elements. When it stops, the set spans \(V\), so it is a basis.</p>
+
+<div class="box method">
+<div class="boxtitle">Extension algorithm that always works</div>
+<ol style="margin-bottom:0;">
+<li>Start with the given independent vectors and the standard basis \(e_1,\dots,e_n\) of \(\mathbb{R}^n\).</li>
+<li>Try \(e_1\): append it if the rank of the matrix of current vectors increases; otherwise discard it.</li>
+<li>Repeat with \(e_2,\dots,e_n\) until you have \(n\) vectors.</li>
+<li>The resulting set is independent and has \(n\) vectors, hence a basis.</li>
+</ol>
+</div>
+
+<h3>6.7 Rank, span and dependence — the unified view</h3>
+
+<p>For vectors \(v_1,\dots,v_k\in\mathbb{R}^n\), form the \(n\times k\) matrix \(A=[v_1\ \cdots\ v_k]\). Then:</p>
+\[
+\dim\operatorname{span}\{v_1,\dots,v_k\}=\operatorname{rank}(A),
+\qquad
+\text{nullity}(A)=k-\operatorname{rank}(A).
+\]
+<p>The null space of \(A\) records all linear relations among the vectors. A basis of the null space gives a set of independent relations; each free variable corresponds to one redundant vector. This is exactly the statement that the number of independent vectors plus the number of independent relations equals the number of vectors.</p>
+
+<div class="example">
+<div class="exhead">Example 6.1 — A subspace, a basis and its dimension</div>
+<div class="exbody">
+<p>Show that \(W=\{(x,y,z)\in\mathbb{R}^3: 2x-y+3z=0\}\) is a subspace of \(\mathbb{R}^3\), and find a basis and the dimension of \(W\).</p>
+<p class="sol-label">Solution</p>
+<p>\(W\) is the null space of the \(1\times3\) matrix \(A=[2\ -1\ 3]\), so it is a subspace. Directly: \((0,0,0)\in W\); if \(u=(x_1,y_1,z_1)\) and \(v=(x_2,y_2,z_2)\) satisfy the equation, then</p>
+\[
+2(x_1+x_2)-(y_1+y_2)+3(z_1+z_2)=0+0=0,
+\]
+<p>and similarly for \(cu\). Now solve \(2x-y+3z=0\) for \(y\):</p>
+\[
+y=2x+3z,
+\qquad
+(x,y,z)=(x,\,2x+3z,\,z)=x(1,2,0)+z(0,3,1).
+\]
+<p style="margin-bottom:0;">Hence \(W=\operatorname{span}\{(1,2,0),(0,3,1)\}\). The two vectors are not multiples of each other, so they are independent. Therefore</p>
+\[
+\boxed{B_W=\{(1,2,0),(0,3,1)\},\qquad \dim W=2.}
+\]
+<p style="margin-bottom:0;">Geometrically, \(W\) is a plane through the origin in \(\mathbb{R}^3\), which has dimension \(2\).</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 6.2 — Dependence and the explicit relation</div>
+<div class="exbody">
+<p>Are \(v_1=(1,2,3)\), \(v_2=(0,1,4)\), \(v_3=(1,3,7)\) linearly independent? If not, find the relation.</p>
+<p class="sol-label">Solution</p>
+<p>Notice \(v_1+v_2=(1,3,7)=v_3\). Hence</p>
+\[
+v_1+v_2-v_3=0,
+\]
+<p>a non-trivial relation, so the vectors are <b>dependent</b>. As a check, form the matrix with these vectors as columns:</p>
+\[
+A=\begin{bmatrix}1&0&1\\2&1&3\\3&4&7\end{bmatrix}
+\sim
+\begin{bmatrix}1&0&1\\0&1&1\\0&0&0\end{bmatrix},
+\]
+<p style="margin-bottom:0;">which has rank \(2\lt3\). The null space is spanned by \((1,1,-1)^{T}\), reproducing the relation \(v_1+v_2-v_3=0\). The dimension of the span is \(2\).</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 6.3 — Extending an independent set to a basis</div>
+<div class="exbody">
+<p>Extend \(\{(1,2,0),(0,1,1)\}\) to a basis of \(\mathbb{R}^3\).</p>
+<p class="sol-label">Solution</p>
+<p>Try the standard vector \(e_3=(0,0,1)\). Form the matrix with the three vectors as columns:</p>
+\[
+\begin{bmatrix}1&0&0\\2&1&0\\0&1&1\end{bmatrix}.
+\]
+<p>Its determinant is \(1\ne0\), so the three vectors are independent. Three independent vectors in \(\mathbb{R}^3\) automatically form a basis. Hence</p>
+\[
+\boxed{\{(1,2,0),(0,1,1),(0,0,1)\}\text{ is a basis of }\mathbb{R}^3.}
+\]
+<p style="margin-bottom:0;">If \(e_3\) had failed (determinant zero), we would try \(e_1\), then \(e_2\), keeping the first vector that raises the rank.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 6.4 — Coordinates relative to a basis</div>
+<div class="exbody">
+<p>Find the coordinates of \(v=(3,5,4)\) relative to the basis \(B=\{(1,1,0),(0,1,1),(0,0,1)\}\) of \(\mathbb{R}^3\).</p>
+<p class="sol-label">Solution</p>
+<p>Solve \(v=a(1,1,0)+b(0,1,1)+c(0,0,1)\). Comparing components:</p>
+\[
+a=3,\qquad a+b=5,\qquad b+c=4.
+\]
+<p>Thus \(a=3\), \(b=2\), \(c=2\). Check: \(3(1,1,0)+2(0,1,1)+2(0,0,1)=(3,5,4)\). Hence</p>
+\[
+\boxed{[v]_B=(3,2,2)^{T}.}
+\]
+</div>
+</div>
+
+<div class="box exam">
+<div class="boxtitle">Vector spaces — exam traps</div>
+<ul style="margin-bottom:0;">
+<li>To prove a subset is a subspace, verify <b>closure</b> and the <b>zero vector</b>. “It looks like a plane” is not a proof.</li>
+<li>A line or plane must pass through the origin to be a subspace.</li>
+<li>Independence is about the <b>only</b> solution of \(Ac=0\) being \(c=0\). A non-zero determinant is a sufficient test only for a square matrix.</li>
+<li>In \(\mathbb{R}^n\), any \(n+1\) vectors are dependent; any \(n\) independent vectors form a basis.</li>
+<li>Spanning and independence are separate properties. A spanning set may be dependent; an independent set may fail to span.</li>
+<li>When extending a basis, add vectors one at a time and check that the rank increases. Adding two vectors at once can hide a dependence.</li>
+</ul>
+</div>
+
+<div class="qbank">
+<div class="qhead">Practice Questions — Set 6 (vector spaces, dependence, basis)</div>
+<div class="q"><span class="qn">Q24.</span> Are the vectors \((2,1,1),(2,0,-1),(4,2,1)\) linearly dependent? If so, find the relation between them. <span class="src">Grewal, 42e, p. 54, Problems 2.8, Q9(i)</span></div>
+<div class="q"><span class="qn">Q25.</span> Are the vectors \((1,1,1,3),(1,2,3,4),(2,3,4,9)\) linearly dependent? If so, find the relation between them. <span class="src">Grewal, p. 54, Problems 2.8, Q9(ii)</span></div>
+<div class="q"><span class="qn">Q26.</span> Are the vectors \(x_1=(1,2,4)\), \(x_2=(2,-1,3)\), \(x_3=(0,1,2)\), \(x_4=(-3,7,2)\) linearly dependent? If so, find the relation between them. <span class="src">Grewal, p. 54, Problems 2.8, Q9(iii)</span></div>
+<div class="q"><span class="qn">Q27.</span> Show that \(W=\{(x,y,z)\in\mathbb{R}^3: x+2y-z=0\}\) is a subspace of \(\mathbb{R}^3\), and find a basis and the dimension of \(W\). <span class="tag">Concept Check — not from Grewal</span></div>
+<div class="q"><span class="qn">Q28.</span> Is \(b=(1,2,3)\) in the span of \(v_1=(1,0,1)\), \(v_2=(0,1,1)\), \(v_3=(1,1,2)\)? If so, find all representations of \(b\) as a linear combination of \(v_1,v_2,v_3\). <span class="tag">Concept Check — not from Grewal</span></div>
+<div class="q"><span class="qn">Q29.</span> Extend the linearly independent set \(\{(1,1,0),(0,1,1)\}\) to a basis of \(\mathbb{R}^3\). <span class="tag">Concept Check — not from Grewal</span></div>
+<div class="q"><span class="qn">Q30.</span> Find a basis and the dimension of \(W=\operatorname{span}\{(1,1,0),(0,1,1),(1,0,-1)\}\). <span class="tag">Concept Check — not from Grewal</span></div>
+</div>
+
+<h2 id="s7">7. Solvability of Systems of Linear Equations</h2>
+
+<p>A system of linear equations is the most common place where rank is used in engineering. The whole theory fits into one comparison of two ranks, and the whole computation fits into one row reduction of the augmented matrix.</p>
+
+<h3>7.1 Matrix form and the augmented matrix</h3>
+
+<p>The system</p>
+\[
+\begin{aligned}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n&=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n&=b_2,\\
+&\ \vdots\\
+a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n&=b_m
+\end{aligned}
+\]
+<p>is written compactly as \(AX=b\), where \(A=(a_{ij})\) is the \(m\times n\) coefficient matrix, \(X=(x_1,\dots,x_n)^{T}\) and \(b=(b_1,\dots,b_m)^{T}\). The <b>augmented matrix</b> is</p>
+\[
+[A\mid b]=\left[\begin{array}{cccc|c}
+a_{11}&a_{12}&\cdots&a_{1n}&b_1\\
+\vdots&\vdots&&\vdots&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}&b_m
+\end{array}\right].
+\]
+<p>Row operations on \([A\mid b]\) are exactly the operations that preserve the solution set, because they amount to multiplying both sides of \(AX=b\) by an invertible matrix.</p>
+
+<h3>7.2 The consistency theorem</h3>
+
+<div class="box thm">
+<div class="boxtitle">Rouché–Capelli theorem (the only consistency test)</div>
+<p>The system \(AX=b\) is <b>consistent</b> (has at least one solution) if and only if</p>
+\[
+\operatorname{rank}(A)=\operatorname{rank}([A\mid b]).
+\]
+<p style="margin-bottom:0;">If it is consistent and \(n\) is the number of unknowns, then:</p>
+<ul style="margin-bottom:0;">
+<li>the solution is <b>unique</b> if \(\operatorname{rank}(A)=n\);</li>
+<li>there are <b>infinitely many</b> solutions if \(\operatorname{rank}(A)\lt n\), with exactly \(n-\operatorname{rank}(A)\) free parameters.</li>
+</ul>
+</div>
+
+<p><b>Why.</b> The system \(AX=b\) asks whether \(b\) is a linear combination of the columns of \(A\), i.e. whether \(b\in\operatorname{Col}(A)\). Appending \(b\) to \(A\) does not change the column space if \(b\) is already in it, so \(\operatorname{rank}([A\mid b])=\operatorname{rank}(A)\). Conversely, if the two ranks are equal, the extra column adds no new dimension, so it lies in the column space of \(A\), which means a solution exists.</p>
+
+<p>For uniqueness, suppose \(x_0\) is one solution. Every other solution has the form \(x=x_0+h\), where \(Ah=0\): indeed \(A(x_0+h)=b+0=b\). Thus the solution set is the translate</p>
+\[
+x_0+\operatorname{Null}(A).
+\]
+<p>It is a single point exactly when \(\operatorname{Null}(A)=\{0\}\), i.e. when the columns of \(A\) are independent, i.e. \(\operatorname{rank}(A)=n\). Otherwise the null space has dimension \(n-\operatorname{rank}(A)\), giving that many free parameters.</p>
+
+<div class="box thm">
+<div class="boxtitle">Homogeneous systems</div>
+<p style="margin-bottom:0;">For \(AX=0\):</p>
+<ul style="margin-bottom:0;">
+<li>it is always consistent (the trivial solution \(x=0\) always works);</li>
+<li>it has a <b>non-trivial</b> solution if and only if \(\operatorname{rank}(A)\lt n\);</li>
+<li>the solution set \(\operatorname{Null}(A)\) is a subspace of dimension \(n-\operatorname{rank}(A)\);</li>
+<li>if \(m\lt n\) (fewer equations than unknowns), non-trivial solutions always exist.</li>
+</ul>
+</div>
+
+<h3>7.3 Gauss–Jordan solution method</h3>
+
+<div class="box method">
+<div class="boxtitle">Solving a system completely</div>
+<ol style="margin-bottom:0;">
+<li>Write the augmented matrix \([A\mid b]\).</li>
+<li>Reduce it to <b>reduced row echelon form</b> (RREF).</li>
+<li>If a row of the form \([0\ 0\ \cdots\ 0\mid c]\) with \(c\ne0\) appears, the system is inconsistent. Stop.</li>
+<li>The pivot columns correspond to <b>basic variables</b>; the remaining columns correspond to <b>free variables</b>.</li>
+<li>Solve each pivot row for its basic variable in terms of the free variables.</li>
+<li>Write the general solution as a particular solution plus a linear combination of the null-space basis vectors.</li>
+</ol>
+</div>
+
+<div class="box method">
+<div class="boxtitle">Cramer's rule (only for a square non-singular system)</div>
+<p>If \(A\) is \(n\times n\) and \(|A|\ne0\), the unique solution is</p>
+\[
+x_i=\frac{|A_i|}{|A|},\qquad i=1,\dots,n,
+\]
+<p style="margin-bottom:0;">where \(A_i\) is obtained from \(A\) by replacing the \(i\)-th column with \(b\). Cramer's rule is elegant for \(2\times2\) and \(3\times3\) systems with nice numbers, but it is inefficient for larger systems and useless when \(|A|=0\).</p>
+</div>
+
+<div class="example">
+<div class="exhead">Example 7.1 — A unique solution</div>
+<div class="exbody">
+<p>Solve \(x+y+z=6,\quad 2x-y+z=3,\quad x+2y-z=2\).</p>
+<p class="sol-label">Solution</p>
+\[
+\left[\begin{array}{ccc|c}1&1&1&6\\2&-1&1&3\\1&2&-1&2\end{array}\right]
+\sim
+\left[\begin{array}{ccc|c}1&1&1&6\\0&-3&-1&-9\\0&1&-2&-4\end{array}\right]
+\sim
+\left[\begin{array}{ccc|c}1&1&1&6\\0&1&-2&-4\\0&0&-7&-21\end{array}\right].
+\]
+<p>Back-substitute: \(z=3\), \(y-6=-4\Rightarrow y=2\), \(x+2+3=6\Rightarrow x=1\). The ranks are both \(3\), equal to the number of unknowns, so the solution is unique:</p>
+\[
+\boxed{(x,y,z)=(1,2,3).}
+\]
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 7.2 — Infinitely many solutions</div>
+<div class="exbody">
+<p>Solve \(x+y+2z=4,\quad 2x+2y+4z=8,\quad x-y=0\).</p>
+<p class="sol-label">Solution</p>
+\[
+\left[\begin{array}{ccc|c}1&1&2&4\\2&2&4&8\\1&-1&0&0\end{array}\right]
+\sim
+\left[\begin{array}{ccc|c}1&1&2&4\\0&-2&-2&-4\\0&0&0&0\end{array}\right]
+\sim
+\left[\begin{array}{ccc|c}1&0&1&2\\0&1&1&2\\0&0&0&0\end{array}\right].
+\]
+<p>\(\operatorname{rank}(A)=\operatorname{rank}([A\mid b])=2\lt3\), so there are infinitely many solutions with \(3-2=1\) free parameter. Taking \(z=t\):</p>
+\[
+\boxed{x=2-t,\qquad y=2-t,\qquad z=t,\qquad t\in\mathbb{R}.}
+\]
+<p style="margin-bottom:0;">In vector form, \((x,y,z)=(2,2,0)+t(-1,-1,1)\). The first vector is a particular solution; the second spans the null space.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 7.3 — An inconsistent system</div>
+<div class="exbody">
+<p>Solve \(x+y=2,\quad 2x+2y=5\).</p>
+<p class="sol-label">Solution</p>
+\[
+\left[\begin{array}{cc|c}1&1&2\\2&2&5\end{array}\right]
+\sim
+\left[\begin{array}{cc|c}1&1&2\\0&0&1\end{array}\right].
+\]
+<p style="margin-bottom:0;">The second row reads \(0=1\), which is impossible. Hence \(\operatorname{rank}(A)=1\) but \(\operatorname{rank}([A\mid b])=2\), and the system has <b>no solution</b>.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 7.4 — A parameter in the right-hand side</div>
+<div class="exbody">
+<p>Discuss the system \(x+y+z=3,\quad x+2y+3z=6,\quad x+3y+5z=k\) for all values of \(k\).</p>
+<p class="sol-label">Solution</p>
+\[
+\left[\begin{array}{ccc|c}1&1&1&3\\1&2&3&6\\1&3&5&k\end{array}\right]
+\sim
+\left[\begin{array}{ccc|c}1&1&1&3\\0&1&2&3\\0&2&4&k-3\end{array}\right]
+\sim
+\left[\begin{array}{ccc|c}1&1&1&3\\0&1&2&3\\0&0&0&k-9\end{array}\right].
+\]
+<p>The coefficient matrix has rank \(2\). If \(k\ne9\), the last row is \(0=k-9\ne0\), so the augmented rank is \(3\) and the system is inconsistent. If \(k=9\), the last row vanishes and the ranks are both \(2\lt3\):</p>
+\[
+\boxed{x=t,\qquad y=3-2t,\qquad z=t,\qquad t\in\mathbb{R}\quad(k=9).}
+\]
+<p style="margin-bottom:0;">This example shows the general pattern: a single parameter in the constant column either creates a contradiction (inconsistent) or a free variable (infinitely many solutions).</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 7.5 — A homogeneous system with non-trivial solutions</div>
+<div class="exbody">
+<p>Solve \(x+2y+3z=0,\quad 2x+4y+6z=0,\quad x-y+z=0\).</p>
+<p class="sol-label">Solution</p>
+<p>The second equation is twice the first, so it adds nothing. The remaining coefficient matrix \(\begin{bmatrix}1&2&3\\1&-1&1\end{bmatrix}\) has rank \(2\lt3\), so there is a one-parameter family of non-trivial solutions. From \(x-y+z=0\), \(x=y-z\). Substituting into \(x+2y+3z=0\):</p>
+\[
+(y-z)+2y+3z=3y+2z=0\ \Rightarrow\ y=-\frac{2z}{3},\qquad x=-\frac{5z}{3}.
+\]
+<p style="margin-bottom:0;">Taking \(z=3t\) to clear fractions,</p>
+\[
+\boxed{(x,y,z)=t(-5,-2,3),\qquad t\in\mathbb{R}.}
+\]
+<p style="margin-bottom:0;">The null space is spanned by \((-5,-2,3)^{T}\), and its dimension is \(3-2=1\).</p>
+</div>
+</div>
+
+<div class="box exam">
+<div class="boxtitle">Systems — exam traps</div>
+<ul style="margin-bottom:0;">
+<li>Compare the ranks <b>before</b> solving. If they differ, write “inconsistent” and stop; do not manufacture a solution.</li>
+<li>\(\operatorname{rank}(A)=\operatorname{rank}([A\mid b])=n\) gives a unique solution; equal but less than \(n\) gives infinitely many; unequal gives none.</li>
+<li>For a homogeneous system, never say “inconsistent” — the zero solution always exists. The question is whether there are <i>non-trivial</i> solutions.</li>
+<li>When a parameter multiplies a variable, do not divide by it without discussing the case where it is zero.</li>
+<li>In an augmented matrix, the constant column participates in every row operation. A common error is to leave it unchanged.</li>
+<li>If the question asks “solve completely”, give the general solution with explicit free parameters, not just one particular solution.</li>
+</ul>
+</div>
+
+<div class="qbank">
+<div class="qhead">Practice Questions — Set 7 (solvability of linear systems)</div>
+<div class="q"><span class="qn">Q31.</span> Investigate for consistency and, if possible, solve: \(4x-2y+6z=8,\quad x+y-3z=-1,\quad 15x-3y+9z=21\). <span class="src">Grewal, 42e, p. 50, Problems 2.7, Q1</span></div>
+<div class="q"><span class="qn">Q32.</span> For what values of \(k\) do the equations \(x+y+z=1,\quad 2x+y+4z=k,\quad 4x+y+10z=k^2\) have a solution? Solve them completely in each case. <span class="src">Grewal, p. 50, Problems 2.7, Q2</span></div>
+<div class="q"><span class="qn">Q33.</span> Test for consistency and solve: \(2x-3y+7z=5,\quad 3x+y-3z=13,\quad 2x+19y-47z=32\). <span class="src">Grewal, p. 50, Problems 2.7, Q4(i)</span></div>
+<div class="q"><span class="qn">Q34.</span> Test for consistency and solve: \(x+2y+z=3,\quad 2x+3y+2z=5,\quad 3x-5y+5z=2,\quad 3x+9y-z=4\). <span class="src">Grewal, p. 50, Problems 2.7, Q4(ii)</span></div>
+<div class="q"><span class="qn">Q35.</span> Test for consistency and solve: \(2x+6y=-11,\quad 6x+20y-6z=-3,\quad 6y-18z=-1\). <span class="src">Grewal, p. 50, Problems 2.7, Q4(iii)</span></div>
+<div class="q"><span class="qn">Q36.</span> Test for consistency and solve: \(3x+3y+2z=1,\quad x+2y=4,\quad 10y+3z=-2,\quad 2x-3y-z=5\). <span class="src">Grewal, p. 50, Problems 2.7, Q4(iv)</span></div>
+<div class="q"><span class="qn">Q37.</span> Find the values of \(a\) and \(b\) for which the equations \(x+ay+z=3,\quad x+2y+2z=b,\quad x+5y+3z=9\) are consistent. When will these equations have a unique solution? <span class="src">Grewal, p. 51, Problems 2.7, Q5</span></div>
+<div class="q"><span class="qn">Q38.</span> Show that if \(\lambda\ne-5\), the system \(3x-y+4z=3,\quad x+2y-3z=-2,\quad 6x+5y+\lambda z=-3\) has a unique solution. If \(\lambda=-5\), show that the equations are consistent and determine the solutions in each case. <span class="src">Grewal, p. 51, Problems 2.7, Q6</span></div>
+<div class="q"><span class="qn">Q39.</span> Show that the equations \(3x+4y+5z=a,\quad 4x+5y+6z=b,\quad 5x+6y+7z=c\) do not have a solution unless \(a+c=2b\). <span class="src">Grewal, p. 51, Problems 2.7, Q7</span></div>
+<div class="q"><span class="qn">Q40.</span> Determine the values of \(k\) for which the system \((k-1)x+(4k-2)y+(k+3)z=0,\quad (k-1)x+(3k+1)y+2kz=0,\quad 2x+(3k+1)y+3(k-1)z=0\) has non-trivial solutions, and find them. <span class="src">Grewal, p. 51, Problems 2.7, Q11</span></div>
+<div class="q"><span class="qn">Q41.</span> Show that the system \(2x_1-2x_2+x_3=\lambda x_1,\quad 2x_1-3x_2+2x_3=\lambda x_2,\quad -x_1+2x_2=\lambda x_3\) can possess a non-trivial solution only if \(\lambda=1\) or \(\lambda=-3\). Obtain the general solution in each case. <span class="src">Grewal, p. 51, Problems 2.7, Q12</span></div>
+<div class="q"><span class="qn">Q42.</span> Determine the values of \(\lambda\) for which the system \(3x_1+x_2-\lambda x_3=0,\quad 4x_1-2x_2-3x_3=0,\quad 2\lambda x_1+4x_2+\lambda x_3=0\) has a non-trivial solution. For each such value, determine the general solution. <span class="src">Grewal, p. 51, Problems 2.7, Q13</span></div>
+<div class="q"><span class="qn">Q43.</span> Solve completely: \(x+y-2z+3w=0,\quad x-2y+z-w=0,\quad 4x+y-5z+8w=0,\quad 5x-7y+2z-w=0\). <span class="src">Grewal, p. 51, Problems 2.7, Q14(i)</span></div>
+</div>
+
+<h2 id="s8">8. Formula Sheet, Traps and Last-Minute Revision</h2>
+
+<p>This section is designed to be read in the last hour before the examination. Every formula here has been used somewhere in the unit; the page reference tells you where to find the derivation.</p>
+
+<h3>8.1 Matrices and determinants</h3>
+
+<div class="formula">
+\[
+(A+B)^{T}=A^{T}+B^{T},\quad (AB)^{T}=B^{T}A^{T},\quad (AB)^{-1}=B^{-1}A^{-1},\quad (A^{T})^{-1}=(A^{-1})^{T}.
+\]
+\[
+A(\operatorname{adj}A)=(\operatorname{adj}A)A=|A|I,\qquad
+A^{-1}=\frac{1}{|A|}\operatorname{adj}A\quad(|A|\ne0).
+\]
+\[
+|\operatorname{adj}A|=|A|^{n-1},\qquad |AB|=|A||B|,\qquad |kA|=k^{n}|A|,\qquad |A^{-1}|=\frac{1}{|A|}.
+\]
+\[
+\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}.
+\]
+</div>
+
+<h3>8.2 Rank and normal form</h3>
+
+<div class="formula">
+\[
+\operatorname{rank}(A)=\text{order of the largest non-zero minor}
+=\text{number of pivots in any echelon form}.
+\]
+\[
+\operatorname{rank}(A)=\operatorname{rank}(A^{T}),\qquad
+\operatorname{rank}(AB)\le\min\{\operatorname{rank}A,\operatorname{rank}B\},\qquad
+\operatorname{rank}(A+B)\le\operatorname{rank}A+\operatorname{rank}B.
+\]
+\[
+PAQ=\begin{bmatrix}I_r&0\\0&0\end{bmatrix},\qquad r=\operatorname{rank}(A).
+\]
+<p style="margin-bottom:0;">Row space basis: non-zero rows of an echelon form. Column space basis: pivot columns of the <b>original</b> matrix. Nullity: \(n-\operatorname{rank}(A)\).</p>
+</div>
+
+<h3>8.3 Complex matrices</h3>
+
+<div class="formula">
+\[
+A^{\theta}=(\overline{A})^{T},\qquad (AB)^{\theta}=B^{\theta}A^{\theta},\qquad (A^{\theta})^{\theta}=A.
+\]
+\[
+\text{Hermitian: }A^{\theta}=A;\qquad
+\text{skew-Hermitian: }A^{\theta}=-A;\qquad
+\text{unitary: }U^{\theta}U=I.
+\]
+\[
+A=P+iQ,\qquad P=\frac{A+A^{\theta}}{2},\quad Q=\frac{A-A^{\theta}}{2i}.
+\]
+<p style="margin-bottom:0;">Hermitian: real diagonal, real eigenvalues. Skew-Hermitian: pure imaginary diagonal, pure imaginary eigenvalues. Unitary: orthonormal columns, \(|\det U|=1\), eigenvalues of modulus \(1\).</p>
+</div>
+
+<h3>8.4 Vector spaces</h3>
+
+<div class="formula">
+<p><b>Subspace test:</b> \(0\in W\), \(u,v\in W\Rightarrow u+v\in W\), \(u\in W\Rightarrow cu\in W\).</p>
+<p><b>Independence:</b> \(c_1v_1+\cdots+c_kv_k=0\Rightarrow c_i=0\). Matrix test: rank of \([v_1\ \cdots\ v_k]\) equals \(k\).</p>
+<p><b>Basis:</b> independent and spanning. Every vector has unique coordinates.</p>
+<p style="margin-bottom:0;"><b>Dimension facts:</b> \(\dim\mathbb{R}^n=n\); any independent set has \(\le n\) vectors; any spanning set has \(\ge n\) vectors; \(n\) independent vectors in \(\mathbb{R}^n\) form a basis; any independent set extends to a basis.</p>
+</div>
+
+<h3>8.5 Systems of equations</h3>
+
+<div class="formula">
+\[
+AX=b\text{ is consistent}\iff \operatorname{rank}(A)=\operatorname{rank}([A\mid b]).
+\]
+\[
+\text{Consistent and }\operatorname{rank}(A)=n\iff\text{unique solution};\qquad
+\text{consistent and }\operatorname{rank}(A)\lt n\iff n-\operatorname{rank}(A)\text{ free parameters}.
+\]
+\[
+AX=0\text{ always consistent};\qquad
+\text{non-trivial solution}\iff \operatorname{rank}(A)\lt n.
+\]
+\[
+\text{Cramer: }x_i=\frac{|A_i|}{|A|}\quad(|A|\ne0).
+\]
+</div>
+
+<h3>8.6 The ten traps that cost the most marks</h3>
+
+<table class="tight">
+<tr><th style="width:44%;">Trap</th><th>Correct statement</th></tr>
+<tr><td>\((A+B)^{-1}=A^{-1}+B^{-1}\)</td><td>False. \((AB)^{-1}=B^{-1}A^{-1}\); there is no simple rule for a sum.</td></tr>
+<tr><td>\(|A+B|=|A|+|B|\)</td><td>False. Determinants are not linear in the matrix.</td></tr>
+<tr><td>\(\operatorname{adj}A\) is the cofactor matrix</td><td>It is the <b>transpose</b> of the cofactor matrix.</td></tr>
+<tr><td>Column space basis from the RREF</td><td>Use pivot columns of the <b>original</b> matrix.</td></tr>
+<tr><td>Hermitian means \(A^{T}=A\)</td><td>Hermitian means \(A^{\theta}=A\); complex symmetric is not enough.</td></tr>
+<tr><td>Unitary means \(U^{T}U=I\)</td><td>Unitary means \(U^{\theta}U=I\).</td></tr>
+<tr><td>Zero determinant means rank \(n-1\)</td><td>It only means rank \(\lt n\); the rank can be much smaller.</td></tr>
+<tr><td>Homogeneous system can be inconsistent</td><td>It always has \(x=0\). Ask only whether a non-trivial solution exists.</td></tr>
+<tr><td>\(\operatorname{rank}(A)=n\) for an \(m\times n\) matrix</td><td>Only if \(m\ge n\); in general \(\operatorname{rank}(A)\le\min(m,n)\).</td></tr>
+<tr><td>Dividing by a parameter without cases</td><td>State the exceptional values separately; they usually produce the interesting answer.</td></tr>
+</table>
+
+<h3>8.7 A 60-second checklist for any Unit 1 question</h3>
+
+<div class="box method">
+<ol style="margin-bottom:0;">
+<li><b>Rank question:</b> row-reduce; count pivots. If a parameter is present, find when the determinant vanishes, then examine each exceptional value.</li>
+<li><b>Inverse question:</b> try \([A\mid I]\to[I\mid A^{-1}]\); if a zero row appears, say “singular”. Check by multiplication.</li>
+<li><b>Complex matrix question:</b> compute \(A^{\theta}\) explicitly; compare entries. For unitary, compute \(U^{\theta}U\).</li>
+<li><b>Dependence question:</b> columns as vectors, solve \(Ac=0\); rank \(=k\) means independent.</li>
+<li><b>Basis question:</b> independent + spanning. For a span, row-reduce and keep non-zero rows.</li>
+<li><b>System question:</b> compare \(\operatorname{rank}(A)\) and \(\operatorname{rank}([A\mid b])\) first; then RREF and parameterize.</li>
+</ol>
+</div>
+
+<h2 id="s9">9. Question Map and Quick Answer Key</h2>
+
+<p>All 43 questions are listed here in the order in which they are solved in §10. The “source” column tells you exactly where the question comes from; the last column is a quick check, not a substitute for the full solution. Questions marked <span class="tag">Concept Check</span> were written for syllabus topics that Grewal does not cover and are <b>not</b> textbook questions.</p>
+
+<h3>9.1 Rank, inverse and complex matrices (Q1–Q23)</h3>
+
+<table class="tight">
+<tr><th style="width:7%;">Q</th><th style="width:30%;">Topic</th><th style="width:30%;">Source</th><th>Quick answer</th></tr>
+<tr><td>1</td><td>Rank by reduction</td><td>Grewal p. 40, P2.4 Q1</td><td>rank \(3\)</td></tr>
+<tr><td>2</td><td>Rank by reduction</td><td>Grewal p. 40, P2.4 Q2</td><td>rank \(2\)</td></tr>
+<tr><td>3</td><td>Rank by reduction</td><td>Grewal p. 40, P2.4 Q3</td><td>rank \(3\)</td></tr>
+<tr><td>4</td><td>Rank by reduction</td><td>Grewal p. 40, P2.4 Q4</td><td>rank \(2\)</td></tr>
+<tr><td>5</td><td>Rank of a patterned matrix</td><td>Grewal p. 40, P2.4 Q5</td><td>rank \(3\)</td></tr>
+<tr><td>6</td><td>Rank with a parameter</td><td>Grewal p. 40, P2.4 Q6</td><td>\(p=2\) or \(p=-6\)</td></tr>
+<tr><td>7</td><td>Normal form and rank</td><td>Grewal p. 40, P2.4 Q11(i)</td><td>rank \(3\)</td></tr>
+<tr><td>8</td><td>Normal form and rank</td><td>Grewal p. 40, P2.4 Q11(ii)</td><td>rank \(3\)</td></tr>
+<tr><td>9</td><td>Normal form and rank</td><td>Grewal p. 40, P2.4 Q11(iii)</td><td>rank \(2\)</td></tr>
+<tr><td>10</td><td>Normal form and rank</td><td>Grewal p. 40, P2.4 Q11(iv)</td><td>rank \(3\)</td></tr>
+<tr><td>11</td><td>Gauss–Jordan inverse</td><td>Grewal p. 40, P2.4 Q7(i)</td><td>\(|A|=-1\); inverse below</td></tr>
+<tr><td>12</td><td>Gauss–Jordan inverse</td><td>Grewal p. 40, P2.4 Q7(ii)</td><td>\(|A|=-3\); inverse below</td></tr>
+<tr><td>13</td><td>Gauss–Jordan inverse</td><td>Grewal p. 40, P2.4 Q7(iii)</td><td>\(|A|=27\); inverse below</td></tr>
+<tr><td>14</td><td>Gauss–Jordan inverse</td><td>Grewal p. 40, P2.4 Q7(iv)</td><td>\(|A|=-2\); inverse below</td></tr>
+<tr><td>15</td><td>Adjoint, inverse, \(AB=C\)</td><td>Grewal p. 35, P2.3 Q5</td><td>\(B=\operatorname{diag}(1,2,1)\)</td></tr>
+<tr><td>16</td><td>Hermitian verification</td><td>Grewal p. 71, P2.11 Q5</td><td>\(A^{\theta}=A\)</td></tr>
+<tr><td>17</td><td>Hermitian and skew-Hermitian</td><td>Grewal p. 71, P2.11 Q6</td><td>\(A^{\theta}=A,\ (iA)^{\theta}=-iA\)</td></tr>
+<tr><td>18</td><td>Unitary verification</td><td>Grewal p. 71, P2.11 Q7(i)</td><td>\(U^{\theta}U=I\)</td></tr>
+<tr><td>19</td><td>Unitary verification</td><td>Grewal p. 71, P2.11 Q7(ii)</td><td>\(U^{\theta}U=I\)</td></tr>
+<tr><td>20</td><td>Unitary with parameters</td><td>Grewal p. 71, P2.11 Q4</td><td>\(UU^{\theta}=(\alpha^2+\beta^2+\gamma^2+\delta^2)I\)</td></tr>
+<tr><td>21</td><td>\(P+iQ\) decomposition</td><td>Grewal p. 71, P2.11 Q8</td><td>\(P\) skew, \(Q\) symmetric</td></tr>
+<tr><td>22</td><td>Fourier matrix inverse</td><td>Grewal p. 71, P2.11 Q9</td><td>\(S^{-1}=\frac13\overline{S}\)</td></tr>
+<tr><td>23</td><td>Hermitian decomposition</td><td>Grewal p. 71, P2.11 Q2</td><td>\(P=\frac{A+A^{\theta}}2,\ Q=\frac{A-A^{\theta}}{2i}\)</td></tr>
+</table>
+
+<p><b>Inverses for Q11–Q14:</b></p>
+\[
+Q11:\ A^{-1}=\begin{bmatrix}8&-1&-3\\-5&1&2\\10&-1&-4\end{bmatrix},\qquad
+Q12:\ A^{-1}=\frac13\begin{bmatrix}1&-2&-1\\1&-5&2\\-3&12&0\end{bmatrix},
+\]
+\[
+Q13:\ A^{-1}=\frac19\begin{bmatrix}-1&2&2\\2&-1&2\\2&2&-1\end{bmatrix},\qquad
+Q14:\ A^{-1}=\frac12\begin{bmatrix}1&-1&1\\-8&6&-2\\5&-3&1\end{bmatrix}.
+\]
+
+<h3>9.2 Vector spaces and systems (Q24–Q43)</h3>
+
+<table class="tight">
+<tr><th style="width:7%;">Q</th><th style="width:30%;">Topic</th><th style="width:30%;">Source</th><th>Quick answer</th></tr>
+<tr><td>24</td><td>Linear dependence</td><td>Grewal p. 54, P2.8 Q9(i)</td><td>independent</td></tr>
+<tr><td>25</td><td>Linear dependence</td><td>Grewal p. 54, P2.8 Q9(ii)</td><td>independent</td></tr>
+<tr><td>26</td><td>Linear dependence</td><td>Grewal p. 54, P2.8 Q9(iii)</td><td>dependent; \(9x_1-12x_2+5x_3-5x_4=0\)</td></tr>
+<tr><td>27</td><td>Subspace, basis, dimension</td><td>Concept Check</td><td>basis \(\{(1,0,1),(0,1,2)\}\), dim \(2\)</td></tr>
+<tr><td>28</td><td>Span membership</td><td>Concept Check</td><td>yes; \(b=v_1+2v_2\)</td></tr>
+<tr><td>29</td><td>Extension of basis</td><td>Concept Check</td><td>add \((0,0,1)\)</td></tr>
+<tr><td>30</td><td>Basis of a span</td><td>Concept Check</td><td>basis \(\{(1,1,0),(0,1,1)\}\), dim \(2\)</td></tr>
+<tr><td>31</td><td>Consistency and solution</td><td>Grewal p. 50, P2.7 Q1</td><td>\(x=1,\ y=3t-2,\ z=t\)</td></tr>
+<tr><td>32</td><td>Parameter in RHS</td><td>Grewal p. 50, P2.7 Q2</td><td>\(k=1,2\); solutions in §10</td></tr>
+<tr><td>33</td><td>Consistency test</td><td>Grewal p. 50, P2.7 Q4(i)</td><td>inconsistent</td></tr>
+<tr><td>34</td><td>Consistency test</td><td>Grewal p. 50, P2.7 Q4(ii)</td><td>\((-1,1,2)\)</td></tr>
+<tr><td>35</td><td>Consistency test</td><td>Grewal p. 50, P2.7 Q4(iii)</td><td>inconsistent</td></tr>
+<tr><td>36</td><td>Consistency test</td><td>Grewal p. 50, P2.7 Q4(iv)</td><td>\((2,1,-4)\)</td></tr>
+<tr><td>37</td><td>Consistency with \(a,b\)</td><td>Grewal p. 51, P2.7 Q5</td><td>consistent iff \(a\ne-1\) or \(b=6\); unique iff \(a\ne-1\)</td></tr>
+<tr><td>38</td><td>Parameter in coefficient</td><td>Grewal p. 51, P2.7 Q6</td><td>unique for \(\lambda\ne-5\); infinite at \(\lambda=-5\)</td></tr>
+<tr><td>39</td><td>Condition for consistency</td><td>Grewal p. 51, P2.7 Q7</td><td>\(a+c=2b\)</td></tr>
+<tr><td>40</td><td>Non-trivial solutions</td><td>Grewal p. 51, P2.7 Q11</td><td>\(k=0\) or \(k=3\)</td></tr>
+<tr><td>41</td><td>Eigenvalue-type parameter</td><td>Grewal p. 51, P2.7 Q12</td><td>\(\lambda=1\) or \(\lambda=-3\)</td></tr>
+<tr><td>42</td><td>Non-trivial solutions</td><td>Grewal p. 51, P2.7 Q13</td><td>\(\lambda=1\) or \(\lambda=-9\)</td></tr>
+<tr><td>43</td><td>Homogeneous system</td><td>Grewal p. 51, P2.7 Q14(i)</td><td>\((s-\frac53t,\ s-\frac43t,\ s,\ t)\)</td></tr>
+</table>
+
+<div class="box note">
+<div class="boxtitle">How to revise from this table</div>
+<p style="margin-bottom:0;">Cover the last column and attempt the question from the source. If your answer differs, do not simply read the solution: find the <i>first</i> line where your work diverges. That line is the real gap. The questions are arranged so that each group of three or four uses the same technique; revising one group fixes the whole technique.</p>
+</div>
+
+<h2 id="s10">10. Complete Step-by-Step Solutions</h2>
+
+<p>Each solution below starts with the final answer, then gives the working in numbered steps. The answer box lets you check quickly; the steps are what earn the marks. Where a question has a “shortcut”, it is pointed out after the standard method.</p>
+
+<h3>Solutions — Rank and Normal Form (Q1–Q10)</h3>
+
+<div class="sol" id="q1">
+<div class="sn">Q1. Rank of a \(3\times3\) matrix</div>
+<div class="ans">\(\operatorname{rank}(A)=3\).</div>
+<p><b>Step 1 — Eliminate below the first pivot.</b></p>
+\[
+A=\begin{bmatrix}1&4&5\\2&6&8\\3&7&22\end{bmatrix}
+\xrightarrow[R_3\to R_3-3R_1]{R_2\to R_2-2R_1}
+\begin{bmatrix}1&4&5\\0&-2&-2\\0&-5&7\end{bmatrix}.
+\]
+<p><b>Step 2 — Make the second pivot \(1\) and eliminate below it.</b></p>
+\[
+\xrightarrow{R_2\to-\frac12R_2}
+\begin{bmatrix}1&4&5\\0&1&1\\0&-5&7\end{bmatrix}
+\xrightarrow{R_3\to R_3+5R_2}
+\begin{bmatrix}1&4&5\\0&1&1\\0&0&12\end{bmatrix}.
+\]
+<p><b>Step 3 — Count pivots.</b> The pivots are in columns \(1,2,3\), so there are three non-zero rows. Hence \(\operatorname{rank}(A)=3\).</p>
+<p><b>Check.</b> \(|A|=1(132-56)-4(44-24)+5(14-18)=76-80-20=-24\ne0\), so the matrix is non-singular and has full rank \(3\).</p>
+</div>
+
+<div class="sol" id="q2">
+<div class="sn">Q2. Rank of a \(3\times4\) matrix</div>
+<div class="ans">\(\operatorname{rank}(A)=2\).</div>
+<p><b>Step 1 — Eliminate using the first row.</b></p>
+\[
+A=\begin{bmatrix}1&3&4&3\\3&9&12&3\\1&3&4&1\end{bmatrix}
+\xrightarrow[R_3\to R_3-R_1]{R_2\to R_2-3R_1}
+\begin{bmatrix}1&3&4&3\\0&0&0&-6\\0&0&0&-2\end{bmatrix}.
+\]
+<p><b>Step 2 — Eliminate the last row.</b></p>
+\[
+\xrightarrow{R_3\to R_3-\frac13R_2}
+\begin{bmatrix}1&3&4&3\\0&0&0&-6\\0&0&0&0\end{bmatrix}
+\xrightarrow{R_2\to-\frac16R_2}
+\begin{bmatrix}1&3&4&3\\0&0&0&1\\0&0&0&0\end{bmatrix}.
+\]
+<p><b>Step 3 — Count pivots.</b> The pivots are in columns \(1\) and \(4\); columns \(2,3\) are non-pivot. Hence \(\operatorname{rank}(A)=2\).</p>
+<p><b>RREF check.</b> Clearing the entry \(3\) above the second pivot gives</p>
+\[
+\begin{bmatrix}1&3&4&0\\0&0&0&1\\0&0&0&0\end{bmatrix},
+\]
+<p>which confirms rank \(2\). The two independent rows are the first and second; the third row is a multiple of the second plus a multiple of the first.</p>
+</div>
+
+<div class="sol" id="q3">
+<div class="sn">Q3. Rank of a \(4\times4\) matrix</div>
+<div class="ans">\(\operatorname{rank}(A)=3\).</div>
+<p><b>Step 1 — Eliminate the first column.</b></p>
+\[
+A=\begin{bmatrix}1&2&3&0\\2&4&3&2\\3&2&1&3\\6&8&7&5\end{bmatrix}
+\xrightarrow[R_3\to R_3-3R_1,\ R_4\to R_4-6R_1]{R_2\to R_2-2R_1}
+\begin{bmatrix}1&2&3&0\\0&0&-3&2\\0&-4&-8&3\\0&-4&-11&5\end{bmatrix}.
+\]
+<p><b>Step 2 — Move a non-zero entry into the second pivot position.</b> Interchange \(R_2\) and \(R_3\):</p>
+\[
+\xrightarrow{R_2\leftrightarrow R_3}
+\begin{bmatrix}1&2&3&0\\0&-4&-8&3\\0&0&-3&2\\0&-4&-11&5\end{bmatrix}.
+\]
+<p><b>Step 3 — Eliminate below the second pivot.</b></p>
+\[
+\xrightarrow{R_4\to R_4-R_2}
+\begin{bmatrix}1&2&3&0\\0&-4&-8&3\\0&0&-3&2\\0&0&-3&2\end{bmatrix}
+\xrightarrow{R_4\to R_4-R_3}
+\begin{bmatrix}1&2&3&0\\0&-4&-8&3\\0&0&-3&2\\0&0&0&0\end{bmatrix}.
+\]
+<p><b>Step 4 — Count pivots.</b> There are three pivots (columns \(1,2,3\)), so \(\operatorname{rank}(A)=3\).</p>
+<p><b>Observation.</b> The original fourth row equals the sum of the second and third rows after elimination: \(R_4=R_2+R_3\) in the reduced matrix. Hence only three rows are independent.</p>
+</div>
+
+<div class="sol" id="q4">
+<div class="sn">Q4. Rank of an arithmetic-progression matrix</div>
+<div class="ans">\(\operatorname{rank}(A)=2\).</div>
+<p><b>Step 1 — Look at row differences.</b> Let \(R_i\) denote the \(i\)-th row. Then</p>
+\[
+R_2-R_1=(1,1,1,1),\qquad R_3-R_2=(5,5,5,5),\qquad R_4-R_3=(5,5,5,5).
+\]
+<p><b>Step 2 — Express later rows using the first two.</b> Since \(R_3-R_2=5(R_2-R_1)\),</p>
+\[
+R_3=R_2+5(R_2-R_1)=6R_2-5R_1,
+\]
+<p>and since \(R_4-R_3=5(R_2-R_1)\),</p>
+\[
+R_4=R_3+5(R_2-R_1)=7R_2-6R_1.
+\]
+<p>Thus every row is a combination of \(R_1\) and \(R_2\), so the row rank is at most \(2\).</p>
+<p><b>Step 3 — Show the first two rows are independent.</b> They are not proportional (their first two entries are \((5,6)\) and \((6,7)\)), so the rank is at least \(2\). Hence</p>
+\[
+\operatorname{rank}(A)=2.
+\]
+<p><b>RREF check.</b></p>
+\[
+A\sim\begin{bmatrix}1&0&-1&-2\\0&1&2&3\\0&0&0&0\\0&0&0&0\end{bmatrix}.
+\]
+</div>
+
+<div class="sol" id="q5">
+<div class="sn">Q5. Rank of the matrix of squares</div>
+<div class="ans">\(\operatorname{rank}(A)=3\).</div>
+<p>Write \(A=\begin{bmatrix}1^2&2^2&3^2&4^2\\2^2&3^2&4^2&5^2\\3^2&4^2&5^2&6^2\\4^2&5^2&6^2&7^2\end{bmatrix}\).</p>
+<p><b>Step 1 — Exhibit a non-zero \(3\times3\) minor.</b> The top-left \(3\times3\) block is</p>
+\[
+\begin{vmatrix}1&4&9\\4&9&16\\9&16&25\end{vmatrix}
+=1(225-256)-4(100-144)+9(64-81)
+=-31+176-153=-8\ne0.
+\]
+<p>Hence \(\operatorname{rank}(A)\ge3\).</p>
+<p><b>Step 2 — Show the fourth row is redundant.</b> The rows satisfy</p>
+\[
+R_4-3R_3+3R_2-R_1=0.
+\]
+<p>Indeed, for each column the entries are consecutive squares, whose third finite difference is zero. Hence \(\operatorname{rank}(A)\lt4\).</p>
+<p><b>Step 3 — Conclude.</b> Combining the two inequalities,</p>
+\[
+\boxed{\operatorname{rank}(A)=3.}
+\]
+<p><b>RREF check.</b></p>
+\[
+A\sim\begin{bmatrix}1&0&0&1\\0&1&0&-3\\0&0&1&3\\0&0&0&0\end{bmatrix}.
+\]
+</div>
+
+<div class="sol" id="q6">
+<div class="sn">Q6. Values of \(p\) for which the rank is \(3\)</div>
+<div class="ans">\(p=2\) or \(p=-6\).</div>
+<p>Let</p>
+\[
+A(p)=\begin{bmatrix}1&1&-1&0\\4&4&-3&1\\p&2&2&2\\9&9&p&3\end{bmatrix}.
+\]
+<p><b>Step 1 — Compute the determinant.</b> Use \(R_2\to R_2-4R_1\), \(R_3\to R_3-pR_1\), \(R_4\to R_4-9R_1\):</p>
+\[
+\det A(p)=
+\begin{vmatrix}
+1&1&-1&0\\
+0&0&1&1\\
+0&2-p&p+2&2\\
+0&0&p+9&3
+\end{vmatrix}.
+\]
+<p>Expand along the first column:</p>
+\[
+\det A(p)=
+\begin{vmatrix}
+0&1&1\\
+2-p&p+2&2\\
+0&p+9&3
+\end{vmatrix}
+=-1\cdot(2-p)\cdot3+1\cdot(2-p)(p+9)
+=(2-p)(p+6).
+\]
+<p>Thus \(\det A(p)=0\) exactly when \(p=2\) or \(p=-6\). For all other \(p\), the matrix is non-singular and has rank \(4\).</p>
+<p><b>Step 2 — Check that the rank is exactly \(3\) at the exceptional values.</b> At \(p=2\), the minor formed by rows \(1,2,3\) and columns \(1,3,4\) is</p>
+\[
+\begin{vmatrix}1&-1&0\\4&-3&1\\2&2&2\end{vmatrix}
+=1(-6-2)-(-1)(8-2)=-8+6=-2\ne0.
+\]
+<p>At \(p=-6\), the same minor is</p>
+\[
+\begin{vmatrix}1&-1&0\\4&-3&1\\-6&2&2\end{vmatrix}
+=1(-6-2)-(-1)(8+6)=-8+14=6\ne0.
+\]
+<p>So in both cases the rank is at least \(3\), and the vanishing determinant gives at most \(3\). Therefore</p>
+\[
+\boxed{p=2\ \text{or}\ p=-6.}
+\]
+<p><b>Why not rank \(2\)?</b> A zero determinant only forces rank \(\le3\). The non-zero \(3\times3\) minor is the certificate that the rank has not dropped further. Always provide this certificate in a parameter question.</p>
+</div>
+
+<div class="sol" id="q7">
+<div class="sn">Q7. Normal form and rank of a \(3\times4\) matrix</div>
+<div class="ans">\(\operatorname{rank}(A)=3\); normal form \(\begin{bmatrix}I_3&0\end{bmatrix}\).</div>
+<p>Let \(A=\begin{bmatrix}8&1&3&6\\0&3&2&2\\-8&-1&-3&4\end{bmatrix}\).</p>
+<p><b>Step 1 — Use the first column to eliminate.</b> Add \(R_1\) to \(R_3\):</p>
+\[
+A\xrightarrow{R_3\to R_3+R_1}
+\begin{bmatrix}8&1&3&6\\0&3&2&2\\0&0&0&10\end{bmatrix}.
+\]
+<p><b>Step 2 — Scale the pivots.</b></p>
+\[
+\xrightarrow[R_2\to\frac13R_2]{R_1\to\frac18R_1}
+\begin{bmatrix}1&\frac18&\frac38&\frac34\\0&1&\frac23&\frac23\\0&0&0&1\end{bmatrix}.
+\]
+<p><b>Step 3 — Clear above the pivots.</b> First clear column \(4\), then column \(2\):</p>
+\[
+\xrightarrow[R_2\to R_2-\frac23R_3]{R_1\to R_1-\frac34R_3}
+\begin{bmatrix}1&\frac18&\frac38&0\\0&1&\frac23&0\\0&0&0&1\end{bmatrix}
+\xrightarrow{R_1\to R_1-\frac18R_2}
+\begin{bmatrix}1&0&\frac{7}{24}&0\\0&1&\frac23&0\\0&0&0&1\end{bmatrix}.
+\]
+<p><b>Step 4 — Column operations to normal form.</b> Use \(C_3\to C_3-\frac{7}{24}C_1-\frac23C_2\), then interchange \(C_3\) and \(C_4\):</p>
+\[
+A\sim\begin{bmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\end{bmatrix}=\begin{bmatrix}I_3&0\end{bmatrix}.
+\]
+<p>There are three \(1\)'s, so \(\operatorname{rank}(A)=3\). The pivot columns of the original matrix are \(1,2,4\); the third column is a combination of the first two, which is why the rank is not \(4\).</p>
+</div>
+
+<div class="sol" id="q8">
+<div class="sn">Q8. Normal form and rank of a \(3\times4\) matrix</div>
+<div class="ans">\(\operatorname{rank}(A)=3\); normal form \(\begin{bmatrix}I_3&0\end{bmatrix}\).</div>
+<p>Let \(A=\begin{bmatrix}2&1&-3&-6\\3&-3&1&2\\1&1&1&2\end{bmatrix}\).</p>
+<p><b>Step 1 — Exhibit a non-zero \(3\times3\) minor.</b> The first three columns give</p>
+\[
+\begin{vmatrix}2&1&-3\\3&-3&1\\1&1&1\end{vmatrix}
+=2(-3-1)-1(3-1)+(-3)(3+3)
+=-8-2-18=-28\ne0.
+\]
+<p>Hence the three rows are independent and \(\operatorname{rank}(A)=3\).</p>
+<p><b>Step 2 — Reduce to normal form.</b> Row-reduce to RREF (the details are routine):</p>
+\[
+A\sim\begin{bmatrix}1&0&0&0\\0&1&0&0\\0&0&1&2\end{bmatrix}.
+\]
+<p>Then use \(C_4\to C_4-2C_3\) to clear the last entry of the third row:</p>
+\[
+\sim\begin{bmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\end{bmatrix}=\begin{bmatrix}I_3&0\end{bmatrix}.
+\]
+<p><b>Step 3 — Conclude.</b> The normal form contains \(I_3\), so \(\operatorname{rank}(A)=3\).</p>
+</div>
+
+<div class="sol" id="q9">
+<div class="sn">Q9. Normal form and rank of a \(3\times4\) matrix</div>
+<div class="ans">\(\operatorname{rank}(A)=2\); normal form \(\begin{bmatrix}I_2&0\\0&0\end{bmatrix}\).</div>
+<p>Let \(A=\begin{bmatrix}1&2&3&2\\2&3&5&1\\1&3&4&5\end{bmatrix}\).</p>
+<p><b>Step 1 — Look for a linear relation among the rows.</b> Compute \(R_2+R_3\):</p>
+\[
+(2,3,5,1)+(1,3,4,5)=(3,6,9,6)=3(1,2,3,2)=3R_1.
+\]
+<p>Hence \(3R_1-R_2-R_3=0\), so the three rows are dependent and the rank is at most \(2\).</p>
+<p><b>Step 2 — Show the rank is at least \(2\).</b> The first two rows are not proportional, so the rank is exactly \(2\).</p>
+<p><b>Step 3 — Reduce to normal form.</b> Row-reduce:</p>
+\[
+A\sim
+\begin{bmatrix}1&0&1&-4\\0&1&1&3\\0&0&0&0\end{bmatrix}.
+\]
+<p>Column operations \(C_3\to C_3-C_1-C_2\) and \(C_4\to C_4+4C_1-3C_2\) give</p>
+\[
+\sim\begin{bmatrix}1&0&0&0\\0&1&0&0\\0&0&0&0\end{bmatrix}=\begin{bmatrix}I_2&0\\0&0\end{bmatrix}.
+\]
+<p>Therefore \(\operatorname{rank}(A)=2\).</p>
+</div>
+
+<div class="sol" id="q10">
+<div class="sn">Q10. Normal form and rank of a \(4\times4\) matrix</div>
+<div class="ans">\(\operatorname{rank}(A)=3\); normal form \(\operatorname{diag}(1,1,1,0)\).</div>
+<p>Let \(A=\begin{bmatrix}1&2&-1&4\\2&4&3&4\\1&2&3&4\\-1&-2&6&-7\end{bmatrix}\).</p>
+<p><b>Step 1 — Spot a column dependence.</b> Column \(2\) is exactly twice column \(1\):</p>
+\[
+C_2=2C_1.
+\]
+<p>Hence the column rank is at most \(3\), so the rank is at most \(3\).</p>
+<p><b>Step 2 — Exhibit a non-zero \(3\times3\) minor.</b> Use rows \(1,2,3\) and columns \(1,3,4\):</p>
+\[
+\begin{vmatrix}1&-1&4\\2&3&4\\1&3&4\end{vmatrix}
+=1(12-12)-(-1)(8-4)+4(6-3)=0+4+12=16\ne0.
+\]
+<p>Hence the rank is at least \(3\). Therefore \(\operatorname{rank}(A)=3\).</p>
+<p><b>Step 3 — Normal form.</b> Row-reduce:</p>
+\[
+A\sim\begin{bmatrix}1&2&0&0\\0&0&1&0\\0&0&0&1\\0&0&0&0\end{bmatrix}.
+\]
+<p>Since \(C_2=2C_1\), use \(C_2\to C_2-2C_1\), then interchange columns to bring the pivots to the leading positions:</p>
+\[
+A\sim\begin{bmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&0\end{bmatrix}.
+\]
+<p>The normal form contains \(I_3\), confirming rank \(3\).</p>
+</div>
+
+<h3>Solutions — Inverses and Complex Matrices (Q11–Q23)</h3>
+
+<div class="sol" id="q11">
+<div class="sn">Q11. Gauss–Jordan inverse of a \(3\times3\) matrix</div>
+<div class="ans">\(|A|=-1\), \(\displaystyle A^{-1}=\begin{bmatrix}8&-1&-3\\-5&1&2\\10&-1&-4\end{bmatrix}\).</div>
+<p><b>Step 1 — Form the augmented matrix.</b></p>
+\[
+\left[\begin{array}{ccc|ccc}
+2&1&-1&1&0&0\\
+0&2&1&0&1&0\\
+5&2&-3&0&0&1
+\end{array}\right].
+\]
+<p><b>Step 2 — Reduce the left block to \(I\).</b> The operations are: \(R_1\to\frac12R_1\); \(R_3\to R_3-5R_1\); \(R_2\to\frac12R_2\); \(R_3\to R_3+\frac12R_2\); \(R_3\to-4R_3\); then clear upwards with \(R_2\to R_2-\frac12R_3\), \(R_1\to R_1+\frac12R_3\), \(R_1\to R_1-\frac12R_2\). The result is</p>
+\[
+\left[\begin{array}{ccc|ccc}
+1&0&0&8&-1&-3\\
+0&1&0&-5&1&2\\
+0&0&1&10&-1&-4
+\end{array}\right].
+\]
+<p><b>Step 3 — Read off the inverse.</b></p>
+\[
+\boxed{A^{-1}=\begin{bmatrix}8&-1&-3\\-5&1&2\\10&-1&-4\end{bmatrix}.}
+\]
+<p><b>Check.</b> \(AA^{-1}=I\): the first row gives \((16-5-10,\ -2+1+1,\ -6+2+4)=(1,0,0)\), and the other rows are similar. Also \(|A|=-1\), consistent with the product of the pivots \(2\cdot2\cdot(-\frac14)\cdot(-4)\) after accounting for the row scalings.</p>
+</div>
+
+<div class="sol" id="q12">
+<div class="sn">Q12. Gauss–Jordan inverse of a \(3\times3\) matrix</div>
+<div class="ans">\(|A|=-3\), \(\displaystyle A^{-1}=\frac13\begin{bmatrix}1&-2&-1\\1&-5&2\\-3&12&0\end{bmatrix}\).</div>
+<p><b>Step 1 — Form \([A\mid I]\).</b></p>
+\[
+\left[\begin{array}{ccc|ccc}
+8&4&3&1&0&0\\
+2&1&1&0&1&0\\
+1&2&1&0&0&1
+\end{array}\right].
+\]
+<p><b>Step 2 — Reduce.</b> Use \(R_1\leftrightarrow R_3\), then \(R_2\to R_2-2R_1\), \(R_3\to R_3-8R_1\), \(R_2\to-\frac13R_2\), \(R_3\to R_3+12R_2\), \(R_3\to-R_3\), and finally clear above the pivots. The reduced augmented matrix is</p>
+\[
+\left[\begin{array}{ccc|ccc}
+1&0&0&\frac13&-\frac23&-\frac13\\[2pt]
+0&1&0&\frac13&-\frac53&\frac23\\[2pt]
+0&0&1&-1&4&0
+\end{array}\right].
+\]
+<p><b>Step 3 — Conclude.</b></p>
+\[
+\boxed{A^{-1}=\begin{bmatrix}\frac13&-\frac23&-\frac13\\[2pt]\frac13&-\frac53&\frac23\\[2pt]-1&4&0\end{bmatrix}.}
+\]
+<p><b>Check.</b> Multiply the first row of \(A\) by the first column of \(A^{-1}\): \(8(\frac13)+4(\frac13)+3(-1)=\frac{12}{3}-3=1\). The off-diagonal entries similarly vanish.</p>
+</div>
+
+<div class="sol" id="q13">
+<div class="sn">Q13. Gauss–Jordan inverse of a symmetric matrix</div>
+<div class="ans">\(|A|=27\), \(\displaystyle A^{-1}=\frac19\begin{bmatrix}-1&2&2\\2&-1&2\\2&2&-1\end{bmatrix}\).</div>
+<p><b>Step 1 — Observe the structure.</b> \(A=\begin{bmatrix}-1&2&2\\2&-1&2\\2&2&-1\end{bmatrix}=2J-3I\), where \(J\) is the \(3\times3\) matrix of all ones. Since \(J^2=3J\),</p>
+\[
+A^2=(2J-3I)^2=4J^2-12J+9I=12J-12J+9I=9I.
+\]
+<p>Therefore \(A^{-1}=\frac19A\). This is a legitimate shortcut, but we also record the Gauss–Jordan reduction as the question requests.</p>
+<p><b>Step 2 — Gauss–Jordan reduction.</b> Starting from \([A\mid I]\) and performing \(R_1\to-R_1\), \(R_2\to R_2-2R_1\), \(R_3\to R_3-2R_1\), \(R_2\to\frac13R_2\), \(R_3\to R_3-6R_2\), \(R_3\to-\frac19R_3\), then clearing above, gives</p>
+\[
+\left[\begin{array}{ccc|ccc}
+1&0&0&-\frac19&\frac29&\frac29\\[2pt]
+0&1&0&\frac29&-\frac19&\frac29\\[2pt]
+0&0&1&\frac29&\frac29&-\frac19
+\end{array}\right].
+\]
+<p><b>Step 3 — Conclude.</b></p>
+\[
+\boxed{A^{-1}=\frac19\begin{bmatrix}-1&2&2\\2&-1&2\\2&2&-1\end{bmatrix}.}
+\]
+<p><b>Check.</b> \(A^2=9I\) gives \(A\cdot\frac19A=I\) immediately.</p>
+</div>
+
+<div class="sol" id="q14">
+<div class="sn">Q14. Gauss–Jordan inverse of a \(3\times3\) matrix</div>
+<div class="ans">\(|A|=-2\), \(\displaystyle A^{-1}=\frac12\begin{bmatrix}1&-1&1\\-8&6&-2\\5&-3&1\end{bmatrix}\).</div>
+<p><b>Step 1 — Form \([A\mid I]\).</b></p>
+\[
+\left[\begin{array}{ccc|ccc}
+0&1&2&1&0&0\\
+1&2&3&0&1&0\\
+3&1&1&0&0&1
+\end{array}\right].
+\]
+<p><b>Step 2 — Reduce.</b> Interchange \(R_1\leftrightarrow R_2\); then \(R_3\to R_3-3R_1\), \(R_3\to R_3+5R_2\), \(R_3\to\frac12R_3\), and clear above. The result is</p>
+\[
+\left[\begin{array}{ccc|ccc}
+1&0&0&\frac12&-\frac12&\frac12\\[2pt]
+0&1&0&-4&3&-1\\[2pt]
+0&0&1&\frac52&-\frac32&\frac12
+\end{array}\right].
+\]
+<p><b>Step 3 — Conclude.</b></p>
+\[
+\boxed{A^{-1}=\begin{bmatrix}\frac12&-\frac12&\frac12\\[2pt]-4&3&-1\\[2pt]\frac52&-\frac32&\frac12\end{bmatrix}.}
+\]
+<p><b>Check.</b> The determinant is \(-2\); the product of the pivots after the row scalings is consistent. Direct multiplication gives \(I\).</p>
+</div>
+
+<div class="sol" id="q15">
+<div class="sn">Q15. Adjoint, inverse and the matrix \(B\)</div>
+<div class="ans">\(\operatorname{adj}A=\begin{bmatrix}9&-2&-4\\1&2&-1\\-12&1&7\end{bmatrix}\), \(A^{-1}=\frac15\operatorname{adj}A\), \(B=\operatorname{diag}(1,2,1)\).</div>
+<p><b>Step 1 — Compute the determinant.</b> Expanding along the first row,</p>
+\[
+|A|=3(12-3)-2(4-5)+2(3-15)=27+2-24=5.
+\]
+<p><b>Step 2 — Compute the cofactors.</b></p>
+\[
+\begin{aligned}
+A_{11}&=9,&A_{12}&=1,&A_{13}&=-12,\\
+A_{21}&=-2,&A_{22}&=2,&A_{23}&=1,\\
+A_{31}&=-4,&A_{32}&=-1,&A_{33}&=7.
+\end{aligned}
+\]
+<p>The adjoint is the transpose of the cofactor matrix:</p>
+\[
+\operatorname{adj}A=\begin{bmatrix}9&-2&-4\\1&2&-1\\-12&1&7\end{bmatrix}.
+\]
+<p><b>Step 3 — Inverse.</b></p>
+\[
+A^{-1}=\frac{1}{|A|}\operatorname{adj}A
+=\frac15\begin{bmatrix}9&-2&-4\\1&2&-1\\-12&1&7\end{bmatrix}.
+\]
+<p><b>Step 4 — Find \(B\).</b> The equation \(AB=C\) gives \(B=A^{-1}C\). Instead of multiplying, compare columns. With</p>
+\[
+C=\begin{bmatrix}3&4&2\\1&6&1\\5&6&4\end{bmatrix},
+\]
+<p>the first column of \(C\) is \((3,1,5)^T\), which is exactly the first column of \(A\); the second column is \((4,6,6)^T=2(2,3,3)^T\), twice the second column of \(A\); the third column is \((2,1,4)^T\), the third column of \(A\). Therefore</p>
+\[
+C=A\begin{bmatrix}1&0&0\\0&2&0\\0&0&1\end{bmatrix},
+\qquad
+\boxed{B=\operatorname{diag}(1,2,1).}
+\]
+<p><b>Check.</b> \(A\operatorname{diag}(1,2,1)\) multiplies the second column of \(A\) by \(2\), leaving the other columns unchanged, which is exactly \(C\).</p>
+</div>
+
+<div class="sol" id="q16">
+<div class="sn">Q16. Verifying that a matrix is Hermitian</div>
+<div class="ans">\(A^{\theta}=A\).</div>
+<p>Let</p>
+\[
+A=\begin{bmatrix}3&7-4i&-2+5i\\7+4i&-2&3+i\\-2-5i&3-i&4\end{bmatrix}.
+\]
+<p><b>Step 1 — Check the diagonal.</b> The diagonal entries \(3,-2,4\) are real, as required.</p>
+<p><b>Step 2 — Compare each off-diagonal pair.</b> The \((i,j)\) entry of \(A^{\theta}\) is \(\overline{a_{ji}}\):</p>
+\[
+(A^{\theta})_{12}=\overline{a_{21}}=\overline{7+4i}=7-4i=a_{12},
+\]
+\[
+(A^{\theta})_{13}=\overline{a_{31}}=\overline{-2-5i}=-2+5i=a_{13},
+\]
+\[
+(A^{\theta})_{23}=\overline{a_{32}}=\overline{3-i}=3+i=a_{23}.
+\]
+<p>For a Hermitian matrix it is enough to check the upper triangle, because the lower triangle is then forced. All entries agree, so \(A^{\theta}=A\) and \(A\) is Hermitian.</p>
+</div>
+
+<div class="sol" id="q17">
+<div class="sn">Q17. Hermitian matrix and its skew-Hermitian multiple</div>
+<div class="ans">\(A^{\theta}=A\) and \((iA)^{\theta}=-iA\).</div>
+<p>Let</p>
+\[
+A=\begin{bmatrix}-1&2+i&5-3i\\2-i&7&5i\\5+3i&-5i&2\end{bmatrix}.
+\]
+<p><b>Step 1 — Show \(A\) is Hermitian.</b> The diagonal entries \(-1,7,2\) are real, and</p>
+\[
+\overline{a_{21}}=\overline{2-i}=2+i=a_{12},\quad
+\overline{a_{31}}=\overline{5+3i}=5-3i=a_{13},\quad
+\overline{a_{32}}=\overline{-5i}=5i=a_{23}.
+\]
+<p>Hence \(A^{\theta}=A\).</p>
+<p><b>Step 2 — Compute \(iA\).</b></p>
+\[
+iA=\begin{bmatrix}-i&-1+2i&3+5i\\1+2i&7i&-5\\-3+5i&5&2i\end{bmatrix}.
+\]
+<p><b>Step 3 — Show \(iA\) is skew-Hermitian.</b> The diagonal entries \(-i,7i,2i\) are purely imaginary. Taking the conjugate transpose,</p>
+\[
+(iA)^{\theta}=
+\begin{bmatrix}i&1-2i&-3-5i\\-1-2i&-7i&5\\3-5i&-5&-2i\end{bmatrix}
+=-iA.
+\]
+<p>Therefore \(iA\) is skew-Hermitian. This is the general rule: multiplying a Hermitian matrix by \(i\) produces a skew-Hermitian matrix, and vice versa.</p>
+</div>
+
+<div class="sol" id="q18">
+<div class="sn">Q18. Verifying unitarity (a Hermitian unitary matrix)</div>
+<div class="ans">\(U^{\theta}U=I\).</div>
+<p>Let \(U=\dfrac{1}{\sqrt3}\begin{bmatrix}1&1+i\\1-i&-1\end{bmatrix}\).</p>
+<p><b>Step 1 — Compute \(U^{\theta}\).</b> Conjugating and transposing,</p>
+\[
+U^{\theta}=\frac{1}{\sqrt3}\begin{bmatrix}1&1+i\\1-i&-1\end{bmatrix}=U.
+\]
+<p>So \(U\) is Hermitian.</p>
+<p><b>Step 2 — Compute \(U^2\).</b></p>
+\[
+U^2=\frac13\begin{bmatrix}1&1+i\\1-i&-1\end{bmatrix}^2
+=\frac13\begin{bmatrix}1+(1+i)(1-i)&(1+i)-(1+i)\\(1-i)-(1-i)&(1-i)(1+i)+1\end{bmatrix}
+=\frac13\begin{bmatrix}3&0\\0&3\end{bmatrix}=I.
+\]
+<p><b>Step 3 — Conclude.</b> Since \(U^{\theta}=U\), \(U^{\theta}U=U^2=I\). Hence \(U\) is unitary (and also an involution). Its eigenvalues are \(\pm1\), both of modulus \(1\).</p>
+</div>
+
+<div class="sol" id="q19">
+<div class="sn">Q19. Verifying unitarity by direct multiplication</div>
+<div class="ans">\(U^{\theta}U=I\).</div>
+<p>Let \(U=\dfrac13\begin{bmatrix}2+i&2i\\2i&2-i\end{bmatrix}\).</p>
+<p><b>Step 1 — Compute \(U^{\theta}\).</b></p>
+\[
+U^{\theta}=\frac13\begin{bmatrix}2-i&-2i\\-2i&2+i\end{bmatrix}.
+\]
+<p><b>Step 2 — Multiply \(U^{\theta}U\).</b></p>
+\[
+U^{\theta}U=\frac19
+\begin{bmatrix}
+(2-i)(2+i)+(-2i)(2i)&(2-i)(2i)+(-2i)(2-i)\\
+(-2i)(2+i)+(2+i)(2i)&(-2i)(2i)+(2+i)(2-i)
+\end{bmatrix}.
+\]
+<p>Now \((2-i)(2+i)=5\), \((-2i)(2i)=4\), and the off-diagonal entries are \((4i+2)+(-4i-2)=0\). Hence</p>
+\[
+U^{\theta}U=\frac19\begin{bmatrix}9&0\\0&9\end{bmatrix}=I.
+\]
+<p><b>Step 3 — Conclude.</b> Therefore \(U\) is unitary. Equivalently, its two columns are orthonormal under the complex inner product.</p>
+</div>
+
+<div class="sol" id="q20">
+<div class="sn">Q20. A parametrised unitary matrix</div>
+<div class="ans">\(UU^{\theta}=(\alpha^2+\beta^2+\gamma^2+\delta^2)I\); hence \(U\) is unitary when the sum equals \(1\).</div>
+<p>Let</p>
+\[
+U=\begin{bmatrix}\alpha+i\gamma&-\beta+i\delta\\\beta+i\delta&\alpha-i\gamma\end{bmatrix}.
+\]
+<p><b>Step 1 — Compute \(U^{\theta}\).</b></p>
+\[
+U^{\theta}=\begin{bmatrix}\alpha-i\gamma&\beta-i\delta\\-\beta-i\delta&\alpha+i\gamma\end{bmatrix}.
+\]
+<p><b>Step 2 — Multiply.</b> The \((1,1)\) entry is</p>
+\[
+(\alpha+i\gamma)(\alpha-i\gamma)+(-\beta+i\delta)(-\beta-i\delta)
+=(\alpha^2+\gamma^2)+(\beta^2+\delta^2).
+\]
+<p>The \((2,2)\) entry is the same sum. The \((1,2)\) entry is</p>
+\[
+(\alpha+i\gamma)(\beta-i\delta)+(-\beta+i\delta)(\alpha+i\gamma)
+=(\alpha+i\gamma)\big[(\beta-i\delta)+(-\beta+i\delta)\big]=0.
+\]
+<p>The \((2,1)\) entry is also \(0\). Hence</p>
+\[
+UU^{\theta}=(\alpha^2+\beta^2+\gamma^2+\delta^2)I.
+\]
+<p><b>Step 3 — Conclude.</b> If \(\alpha^2+\beta^2+\gamma^2+\delta^2=1\), then \(UU^{\theta}=I\), so \(U\) is unitary. Conversely, unitarity forces the sum to be \(1\).</p>
+</div>
+
+<div class="sol" id="q21">
+<div class="sn">Q21. Expressing a matrix as \(P+iQ\)</div>
+<div class="ans">\(P=\begin{bmatrix}0&2&1\\-2&0&0\\-1&0&0\end{bmatrix}\) (real skew-symmetric), \(Q=\begin{bmatrix}2&1&-1\\1&-1&3\\-1&3&0\end{bmatrix}\) (real symmetric).</div>
+<p><b>Step 1 — Take real and imaginary parts entry by entry.</b> For</p>
+\[
+A=\begin{bmatrix}2i&2+i&1-i\\-2+i&-i&3i\\-1-i&3i&0\end{bmatrix},
+\]
+<p>the real part is</p>
+\[
+P=\operatorname{Re}A=\begin{bmatrix}0&2&1\\-2&0&0\\-1&0&0\end{bmatrix},
+\]
+<p>and the imaginary part is</p>
+\[
+Q=\operatorname{Im}A=\begin{bmatrix}2&1&-1\\1&-1&3\\-1&3&0\end{bmatrix}.
+\]
+<p><b>Step 2 — Verify the symmetries.</b> \(P^{T}=-P\), so \(P\) is real skew-symmetric. \(Q^{T}=Q\), so \(Q\) is real symmetric.</p>
+<p><b>Step 3 — Verify the decomposition.</b> \(P+iQ\) reproduces each entry: for example, the \((1,2)\) entry is \(2+i(1)=2+i\), and the \((2,1)\) entry is \(-2+i(1)=-2+i\). Hence \(A=P+iQ\).</p>
+<p><b>Observation.</b> \(A^{\theta}=-A\), so \(A\) is skew-Hermitian. For a skew-Hermitian matrix the real part is always skew-symmetric and the imaginary part is always symmetric.</p>
+</div>
+
+<div class="sol" id="q22">
+<div class="sn">Q22. Inverse of the Fourier matrix</div>
+<div class="ans">\(S^{-1}=\frac13\overline{S}\).</div>
+<p>Let \(\omega=e^{2\pi i/3}\), so \(\omega^3=1\), \(1+\omega+\omega^2=0\), and \(\overline{\omega}=\omega^2\). Let</p>
+\[
+S=\begin{bmatrix}1&1&1\\1&\omega^2&\omega\\1&\omega&\omega^2\end{bmatrix}.
+\]
+<p><b>Step 1 — Compute \(S\overline{S}\).</b> The \((i,j)\) entry is the dot product of row \(i\) of \(S\) with row \(j\) of \(S\) conjugated. For the diagonal entries, each row has entries of modulus \(1\), so the dot product is \(1+1+1=3\). For the off-diagonal entries, use \(1+\omega+\omega^2=0\). For example,</p>
+\[
+(S\overline{S})_{12}=1\cdot1+1\cdot\omega+1\cdot\omega^2=0,
+\]
+\[
+(S\overline{S})_{23}=1\cdot1+\omega^2\cdot\omega^2+\omega\cdot\omega=1+\omega^4+\omega^2=1+\omega+\omega^2=0.
+\]
+<p>All off-diagonal entries vanish by the same identity, so</p>
+\[
+S\overline{S}=3I_3.
+\]
+<p><b>Step 2 — Conclude.</b> Divide by \(3\):</p>
+\[
+S\left(\frac13\overline{S}\right)=I_3
+\quad\Longrightarrow\quad
+\boxed{S^{-1}=\frac13\overline{S}.}
+\]
+<p>Equivalently, \(\frac{1}{\sqrt3}S\) is unitary.</p>
+</div>
+
+<div class="sol" id="q23">
+<div class="sn">Q23. Unique Hermitian decomposition of a square matrix</div>
+<div class="ans">\(A=P+iQ\) with \(P=\frac{A+A^{\theta}}2\), \(Q=\frac{A-A^{\theta}}{2i}\), both Hermitian; the decomposition is unique.</div>
+<p><b>Step 1 — Define \(P\) and \(Q\).</b> For any square complex matrix \(A\), set</p>
+\[
+P=\frac{A+A^{\theta}}{2},\qquad Q=\frac{A-A^{\theta}}{2i}.
+\]
+<p><b>Step 2 — Show \(P\) and \(Q\) are Hermitian.</b></p>
+\[
+P^{\theta}=\frac{A^{\theta}+A}{2}=P,
+\]
+<p>and, since \(\overline{2i}=-2i\),</p>
+\[
+Q^{\theta}=\frac{A^{\theta}-A}{\overline{2i}}
+=\frac{A^{\theta}-A}{-2i}
+=\frac{A-A^{\theta}}{2i}=Q.
+\]
+<p>So both are Hermitian.</p>
+<p><b>Step 3 — Show \(A=P+iQ\).</b></p>
+\[
+P+iQ=\frac{A+A^{\theta}}2+i\cdot\frac{A-A^{\theta}}{2i}
+=\frac{A+A^{\theta}}2+\frac{A-A^{\theta}}2=A.
+\]
+<p><b>Step 4 — Prove uniqueness.</b> Suppose \(A=P+iQ\) with \(P,Q\) Hermitian. Then</p>
+\[
+A^{\theta}=P^{\theta}+\overline{i}Q^{\theta}=P-iQ.
+\]
+<p>Adding and subtracting the two equations,</p>
+\[
+P=\frac{A+A^{\theta}}2,\qquad Q=\frac{A-A^{\theta}}{2i}.
+\]
+<p>These are exactly the formulas above, so the decomposition is unique.</p>
+</div>
+
+<h3>Solutions — Vector Spaces and Dependence (Q24–Q30)</h3>
+
+<div class="sol" id="q24">
+<div class="sn">Q24. Linear dependence of three vectors in \(\mathbb{R}^3\)</div>
+<div class="ans">The vectors are linearly independent.</div>
+<p>Let \(v_1=(2,1,1)\), \(v_2=(2,0,-1)\), \(v_3=(4,2,1)\), and form the matrix with these vectors as columns:</p>
+\[
+A=\begin{bmatrix}2&2&4\\1&0&2\\1&-1&1\end{bmatrix}.
+\]
+<p><b>Step 1 — Compute the determinant.</b></p>
+\[
+|A|=2\begin{vmatrix}0&2\\-1&1\end{vmatrix}
+-2\begin{vmatrix}1&2\\1&1\end{vmatrix}
++4\begin{vmatrix}1&0\\1&-1\end{vmatrix}
+=2(0+2)-2(1-2)+4(-1-0)=4+2-4=2.
+\]
+<p><b>Step 2 — Interpret.</b> Since \(|A|=2\ne0\), the only solution of \(Ac=0\) is \(c=0\). Hence</p>
+\[
+c_1v_1+c_2v_2+c_3v_3=0\ \Longrightarrow\ c_1=c_2=c_3=0,
+\]
+<p>so the vectors are linearly independent. Equivalently, \(\operatorname{rank}(A)=3\), the dimension of \(\mathbb{R}^3\).</p>
+<p><b>Note.</b> The question says “if so, find the relation”. Here there is no non-trivial relation; the correct answer is “independent”, and no relation should be invented.</p>
+</div>
+
+<div class="sol" id="q25">
+<div class="sn">Q25. Linear dependence of three vectors in \(\mathbb{R}^4\)</div>
+<div class="ans">The vectors are linearly independent.</div>
+<p>Let \(v_1=(1,1,1,3)\), \(v_2=(1,2,3,4)\), \(v_3=(2,3,4,9)\), and form the \(4\times3\) matrix</p>
+\[
+A=\begin{bmatrix}1&1&2\\1&2&3\\1&3&4\\3&4&9\end{bmatrix}.
+\]
+<p><b>Step 1 — Find a non-zero \(3\times3\) minor.</b> Use rows \(1,2,4\):</p>
+\[
+\begin{vmatrix}1&1&2\\1&2&3\\3&4&9\end{vmatrix}
+=1(18-12)-1(9-9)+2(4-6)=6-0-4=2\ne0.
+\]
+<p><b>Step 2 — Interpret.</b> A non-zero \(3\times3\) minor means the three columns are independent, so \(\operatorname{rank}(A)=3\). Hence the only solution of \(Ac=0\) is \(c=0\), and the vectors are linearly independent.</p>
+<p><b>Check.</b> Three vectors in \(\mathbb{R}^4\) can certainly be independent; the “too many vectors” rule only forces dependence when the number of vectors exceeds the dimension.</p>
+</div>
+
+<div class="sol" id="q26">
+<div class="sn">Q26. Four vectors in \(\mathbb{R}^3\): dependence and relation</div>
+<div class="ans">The vectors are dependent, with relation \(9x_1-12x_2+5x_3-5x_4=0\).</div>
+<p>Let</p>
+\[
+x_1=\begin{bmatrix}1\\2\\4\end{bmatrix},\quad
+x_2=\begin{bmatrix}2\\-1\\3\end{bmatrix},\quad
+x_3=\begin{bmatrix}0\\1\\2\end{bmatrix},\quad
+x_4=\begin{bmatrix}-3\\7\\2\end{bmatrix}.
+\]
+<p><b>Step 1 — Four vectors in \(\mathbb{R}^3\) are automatically dependent.</b> The matrix \(A=[x_1\ x_2\ x_3\ x_4]\) has size \(3\times4\), so its rank is at most \(3\lt4\). Hence a non-trivial relation exists.</p>
+<p><b>Step 2 — Solve \(Ac=0\).</b></p>
+\[
+A=\begin{bmatrix}1&2&0&-3\\2&-1&1&7\\4&3&2&2\end{bmatrix}
+\sim
+\begin{bmatrix}1&0&0&\frac95\\[2pt]0&1&0&-\frac{12}{5}\\[2pt]0&0&1&1\end{bmatrix}.
+\]
+<p>With free variable \(c_4=t\), the solution is</p>
+\[
+c_1=-\frac95t,\qquad c_2=\frac{12}{5}t,\qquad c_3=-t,\qquad c_4=t.
+\]
+<p>Taking \(t=5\) to clear fractions, \((c_1,c_2,c_3,c_4)=(-9,12,-5,5)\). Therefore</p>
+\[
+\boxed{-9x_1+12x_2-5x_3+5x_4=0,}
+\]
+<p>or equivalently \(9x_1-12x_2+5x_3-5x_4=0\).</p>
+<p><b>Check.</b> \(9(1,2,4)-12(2,-1,3)+5(0,1,2)-5(-3,7,2)=(9-24+0+15,\ 18+12+5-35,\ 36-36+10-10)=(0,0,0)\). Good.</p>
+<p><b>Dimension.</b> The rank of \(A\) is \(3\), so the span is all of \(\mathbb{R}^3\); the null space has dimension \(4-3=1\), generated by \((-9,12,-5,5)\).</p>
+</div>
+
+<div class="sol" id="q27">
+<div class="sn">Q27. Subspace, basis and dimension (Concept Check)</div>
+<div class="ans">\(W\) is a subspace; a basis is \(\{(1,0,1),(0,1,2)\}\); \(\dim W=2\).</div>
+<p>Let \(W=\{(x,y,z)\in\mathbb{R}^3:x+2y-z=0\}\).</p>
+<p><b>Step 1 — Show \(W\) is a subspace.</b></p>
+<ul>
+<li><b>Zero vector:</b> \(0+2(0)-0=0\), so \((0,0,0)\in W\).</li>
+<li><b>Closure under addition:</b> if \(u=(x_1,y_1,z_1)\) and \(v=(x_2,y_2,z_2)\) are in \(W\), then \(x_1+2y_1-z_1=0\) and \(x_2+2y_2-z_2=0\). Adding,</li>
+</ul>
+\[
+(x_1+x_2)+2(y_1+y_2)-(z_1+z_2)=0,
+\]
+<p>so \(u+v\in W\).</p>
+<ul>
+<li><b>Closure under scalar multiplication:</b> for \(c\in\mathbb{R}\),</li>
+</ul>
+\[
+(cx)+2(cy)-(cz)=c(x+2y-z)=0,
+\]
+<p>so \(cu\in W\). Hence \(W\) is a subspace.</p>
+<p><b>Step 2 — Find a basis.</b> Solve \(x+2y-z=0\) for \(z\):</p>
+\[
+z=x+2y,\qquad (x,y,z)=(x,\,y,\,x+2y)=x(1,0,1)+y(0,1,2).
+\]
+<p>Thus \(W=\operatorname{span}\{(1,0,1),(0,1,2)\}\). The two vectors are not proportional, so they are independent.</p>
+<p><b>Step 3 — Dimension.</b> A basis has two vectors, so \(\dim W=2\). Geometrically, \(W\) is a plane through the origin.</p>
+</div>
+
+<div class="sol" id="q28">
+<div class="sn">Q28. Span membership and all representations (Concept Check)</div>
+<div class="ans">Yes, \(b\in\operatorname{span}\{v_1,v_2,v_3\}\). All representations: \(b=(1-t)v_1+(2-t)v_2+t\,v_3\), \(t\in\mathbb{R}\); in particular \(b=v_1+2v_2\).</div>
+<p>Let \(v_1=(1,0,1)\), \(v_2=(0,1,1)\), \(v_3=(1,1,2)\), and \(b=(1,2,3)\).</p>
+<p><b>Step 1 — Notice a dependence.</b> \(v_3=v_1+v_2\), so the three vectors span only a two-dimensional space. We need only check whether \(b\) lies in \(\operatorname{span}\{v_1,v_2\}\).</p>
+<p><b>Step 2 — Solve \(b=av_1+bv_2+cv_3\).</b> Comparing components:</p>
+\[
+a+c=1,\qquad b+c=2,\qquad a+b+2c=3.
+\]
+<p>The third equation is the sum of the first two, so the system is consistent with one free parameter. From the first two, \(a=1-c\), \(b=2-c\). Hence</p>
+\[
+\boxed{b=(1-t)v_1+(2-t)v_2+t\,v_3,\qquad t\in\mathbb{R}.}
+\]
+<p>Taking \(t=0\) gives the simple representation</p>
+\[
+b=v_1+2v_2=(1,0,1)+2(0,1,1)=(1,2,3).
+\]
+<p><b>Step 3 — Interpret.</b> Because \(v_3=v_1+v_2\), different choices of \(t\) give the same vector \(b\); the representation is not unique. The span is two-dimensional, and \(b\) lies in it.</p>
+</div>
+
+<div class="sol" id="q29">
+<div class="sn">Q29. Extending an independent set to a basis (Concept Check)</div>
+<div class="ans">Add \((0,0,1)\): \(\{(1,1,0),(0,1,1),(0,0,1)\}\) is a basis of \(\mathbb{R}^3\).</div>
+<p><b>Step 1 — Try a standard vector.</b> The given set has two vectors in \(\mathbb{R}^3\), so one more independent vector is needed. Try \(e_3=(0,0,1)\).</p>
+<p><b>Step 2 — Test independence.</b> Form the matrix with the three vectors as columns:</p>
+\[
+\begin{bmatrix}1&0&0\\1&1&0\\0&1&1\end{bmatrix}.
+\]
+<p>Expanding along the first row,</p>
+\[
+|M|=1\begin{vmatrix}1&0\\1&1\end{vmatrix}=1\ne0.
+\]
+<p>Hence the three vectors are linearly independent.</p>
+<p><b>Step 3 — Conclude.</b> Three independent vectors in \(\mathbb{R}^3\) form a basis. Therefore</p>
+\[
+\boxed{\{(1,1,0),(0,1,1),(0,0,1)\}\text{ is a basis of }\mathbb{R}^3.}
+\]
+<p><b>Why this works in general.</b> The extension theorem says an independent set can always be enlarged to a basis; the algorithm is to try standard basis vectors one at a time and keep those that increase the rank.</p>
+</div>
+
+<div class="sol" id="q30">
+<div class="sn">Q30. Basis and dimension of a span (Concept Check)</div>
+<div class="ans">A basis is \(\{(1,1,0),(0,1,1)\}\); \(\dim W=2\).</div>
+<p>Let \(W=\operatorname{span}\{(1,1,0),(0,1,1),(1,0,-1)\}\).</p>
+<p><b>Step 1 — Find a dependence.</b> Observe</p>
+\[
+(1,1,0)-(0,1,1)=(1,0,-1).
+\]
+<p>So the third vector is \(v_1-v_2\), and</p>
+\[
+W=\operatorname{span}\{(1,1,0),(0,1,1)\}.
+\]
+<p><b>Step 2 — Check independence of the remaining two.</b> \((1,1,0)\) and \((0,1,1)\) are not scalar multiples, so they are independent.</p>
+<p><b>Step 3 — Conclude.</b> A basis is \(\{(1,1,0),(0,1,1)\}\), and the dimension is \(2\). Equivalently, the matrix with the three vectors as rows has rank \(2\):</p>
+\[
+\begin{bmatrix}1&1&0\\0&1&1\\1&0&-1\end{bmatrix}
+\sim
+\begin{bmatrix}1&1&0\\0&1&1\\0&0&0\end{bmatrix}.
+\]
+</div>
+
+<h3>Solutions — Systems of Linear Equations (Q31–Q43)</h3>
+
+<div class="sol" id="q31">
+<div class="sn">Q31. Consistency and complete solution</div>
+<div class="ans">Consistent with infinitely many solutions: \(x=1,\ y=3t-2,\ z=t\).</div>
+<p><b>Step 1 — Form the augmented matrix and reduce.</b></p>
+\[
+\left[\begin{array}{ccc|c}4&-2&6&8\\1&1&-3&-1\\15&-3&9&21\end{array}\right]
+\xrightarrow{R_1\leftrightarrow R_2}
+\left[\begin{array}{ccc|c}1&1&-3&-1\\4&-2&6&8\\15&-3&9&21\end{array}\right]
+\]
+\[
+\xrightarrow[R_3\to R_3-15R_1]{R_2\to R_2-4R_1}
+\left[\begin{array}{ccc|c}1&1&-3&-1\\0&-6&18&12\\0&-18&54&36\end{array}\right]
+\xrightarrow[R_3\to R_3-3R_2]{R_2\to-\frac16R_2}
+\left[\begin{array}{ccc|c}1&1&-3&-1\\0&1&-3&-2\\0&0&0&0\end{array}\right].
+\]
+<p><b>Step 2 — Compare ranks.</b> \(\operatorname{rank}(A)=\operatorname{rank}([A\mid b])=2\lt3\), so the system is consistent with \(3-2=1\) free parameter.</p>
+<p><b>Step 3 — Solve.</b> The second row gives \(y-3z=-2\), so \(y=3z-2\). The first row gives \(x+y-3z=-1\); substituting \(y\) gives \(x+3z-2-3z=-1\), so \(x=1\). With \(z=t\),</p>
+\[
+\boxed{x=1,\qquad y=3t-2,\qquad z=t,\qquad t\in\mathbb{R}.}
+\]
+<p><b>Check.</b> First equation: \(4(1)-2(3t-2)+6t=4-6t+4+6t=8\). Second: \(1+(3t-2)-3t=-1\). Third: \(15-3(3t-2)+9t=15-9t+6+9t=21\). Good.</p>
+</div>
+
+<div class="sol" id="q32">
+<div class="sn">Q32. Values of \(k\) for which a solution exists</div>
+<div class="ans">A solution exists exactly for \(k=1\) or \(k=2\). For \(k=1\): \((-3t,1+2t,t)\). For \(k=2\): \((1-3t,2t,t)\).</div>
+<p><b>Step 1 — Reduce the augmented matrix.</b></p>
+\[
+\left[\begin{array}{ccc|c}1&1&1&1\\2&1&4&k\\4&1&10&k^2\end{array}\right]
+\xrightarrow[R_3\to R_3-4R_1]{R_2\to R_2-2R_1}
+\left[\begin{array}{ccc|c}1&1&1&1\\0&-1&2&k-2\\0&-3&6&k^2-4\end{array}\right].
+\]
+<p>Now \(R_3\to R_3-3R_2\):</p>
+\[
+\left[\begin{array}{ccc|c}1&1&1&1\\0&-1&2&k-2\\0&0&0&k^2-4-3(k-2)\end{array}\right]
+=
+\left[\begin{array}{ccc|c}1&1&1&1\\0&-1&2&k-2\\0&0&0&(k-1)(k-2)\end{array}\right].
+\]
+<p><b>Step 2 — Consistency condition.</b> The last row is \(0=(k-1)(k-2)\). Hence a solution exists exactly when</p>
+\[
+\boxed{k=1\ \text{or}\ k=2.}
+\]
+<p>For all other \(k\), the coefficient rank is \(2\) but the augmented rank is \(3\), so the system is inconsistent.</p>
+<p><b>Step 3 — Solve for \(k=1\).</b> The second row is \(-y+2z=1-2=-1\), so \(y=1+2z\). The first row is \(x+y+z=1\), so \(x=1-(1+2z)-z=-3z\). With \(z=t\),</p>
+\[
+(x,y,z)=(-3t,\ 1+2t,\ t).
+\]
+<p><b>Step 4 — Solve for \(k=2\).</b> The second row is \(-y+2z=0\), so \(y=2z\). The first row gives \(x+2z+z=1\), so \(x=1-3z\). With \(z=t\),</p>
+\[
+(x,y,z)=(1-3t,\ 2t,\ t).
+\]
+<p><b>Check for \(k=2\).</b> Second equation: \(2(1-3t)+2t+4t=2\). Third: \(4(1-3t)+2t+10t=4\). Good.</p>
+</div>
+
+<div class="sol" id="q33">
+<div class="sn">Q33. Consistency test</div>
+<div class="ans">The system is inconsistent.</div>
+<p><b>Step 1 — Find a linear combination of the equations that cancels the coefficients.</b> Let \(R_i\) denote the \(i\)-th equation. Compute \(5R_1-4R_2+R_3\):</p>
+\[
+5(2x-3y+7z)-4(3x+y-3z)+(2x+19y-47z)=0,
+\]
+\[
+5(5)-4(13)+32=25-52+32=5.
+\]
+<p>So the combination gives \(0=5\), which is impossible.</p>
+<p><b>Step 2 — Interpret via ranks.</b> The coefficient matrix has rank \(2\) (the first two rows are independent, and the third is \(5R_1-4R_2\) in its coefficient part). The augmented matrix has rank \(3\), because the same combination produces a non-zero constant. Since</p>
+\[
+\operatorname{rank}(A)=2\ne3=\operatorname{rank}([A\mid b]),
+\]
+<p>the system has no solution.</p>
+<p><b>Common mistake.</b> Do not solve the first two equations and present that solution as an answer. It does not satisfy the third equation; the correct conclusion is “inconsistent”.</p>
+</div>
+
+<div class="sol" id="q34">
+<div class="sn">Q34. Consistency test with four equations</div>
+<div class="ans">Consistent with the unique solution \((x,y,z)=(-1,1,2)\).</div>
+<p><b>Step 1 — Eliminate using the first equation.</b></p>
+\[
+\left[\begin{array}{ccc|c}1&2&1&3\\2&3&2&5\\3&-5&5&2\\3&9&-1&4\end{array}\right]
+\xrightarrow[R_3\to R_3-3R_1,\ R_4\to R_4-3R_1]{R_2\to R_2-2R_1}
+\left[\begin{array}{ccc|c}1&2&1&3\\0&-1&0&-1\\0&-11&2&-7\\0&3&-4&-5\end{array}\right].
+\]
+<p><b>Step 2 — Read the second row.</b> \(-y=-1\), so \(y=1\).</p>
+<p><b>Step 3 — Use the third and fourth rows.</b> The third row is \(-11y+2z=-7\), so \(-11+2z=-7\), giving \(z=2\). The fourth row is \(3y-4z=-5\), so \(3-8=-5\), which is consistent.</p>
+<p><b>Step 4 — Find \(x\).</b> From the first row, \(x+2(1)+2=3\), so \(x=-1\). Hence</p>
+\[
+\boxed{(x,y,z)=(-1,1,2).}
+\]
+<p><b>Check.</b> \(2(-1)+3(1)+2(2)=5\); \(3(-1)-5(1)+5(2)=2\); \(3(-1)+9(1)-2=4\). All four equations hold, and the coefficient rank is \(3\), so the solution is unique.</p>
+</div>
+
+<div class="sol" id="q35">
+<div class="sn">Q35. Consistency test</div>
+<div class="ans">The system is inconsistent.</div>
+<p><b>Step 1 — Eliminate \(x\) from the second equation.</b> From \(R_2-3R_1\):</p>
+\[
+(6x+20y-6z)-3(2x+6y)=-3-3(-11)
+\ \Longrightarrow\ 2y-6z=30.
+\]
+<p><b>Step 2 — Compare with the third equation.</b> The third equation is \(6y-18z=-1\), i.e. \(6(y-3z)=-1\). But the previous line gives \(2(y-3z)=30\), so \(6(y-3z)=90\). Hence the system requires</p>
+\[
+90=-1,
+\]
+<p>which is impossible.</p>
+<p><b>Step 3 — Rank interpretation.</b> The coefficient matrix has rank \(2\); the augmented matrix has rank \(3\). Therefore there is no solution.</p>
+</div>
+
+<div class="sol" id="q36">
+<div class="sn">Q36. Consistency test with four equations</div>
+<div class="ans">Consistent with the unique solution \((x,y,z)=(2,1,-4)\).</div>
+<p><b>Step 1 — Solve the first three equations.</b> From the second equation, \(x=4-2y\). Substitute into the first:</p>
+\[
+3(4-2y)+3y+2z=1\ \Longrightarrow\ 12-3y+2z=1\ \Longrightarrow\ 2z=3y-11.
+\]
+<p>The third equation is \(10y+3z=-2\). Substituting \(z=\frac{3y-11}{2}\):</p>
+\[
+10y+\frac{3(3y-11)}{2}=-2
+\ \Longrightarrow\ 20y+9y-33=-4
+\ \Longrightarrow\ 29y=29
+\ \Longrightarrow\ y=1.
+\]
+<p>Then \(x=4-2=2\) and \(2z=3-11=-8\), so \(z=-4\).</p>
+<p><b>Step 2 — Check the fourth equation.</b></p>
+\[
+2(2)-3(1)-(-4)=4-3+4=5,
+\]
+<p>which matches the right-hand side. Hence the system is consistent and the solution is unique:</p>
+\[
+\boxed{(x,y,z)=(2,1,-4).}
+\]
+</div>
+
+<div class="sol" id="q37">
+<div class="sn">Q37. Consistency with two parameters</div>
+<div class="ans">Consistent iff \(a\ne-1\) or \(b=6\). Unique iff \(a\ne-1\). At \(a=-1,b=6\): \((x,y,z)=(4t,t,3-3t)\).</div>
+<p><b>Step 1 — Compute the determinant of the coefficient matrix.</b></p>
+\[
+|A|=\begin{vmatrix}1&a&1\\1&2&2\\1&5&3\end{vmatrix}
+=1(6-10)-a(3-2)+1(5-2)=-4-a+3=-(a+1).
+\]
+<p><b>Step 2 — Case \(a\ne-1\).</b> Then \(|A|\ne0\), so the system has a unique solution for every value of \(b\). In particular it is consistent.</p>
+<p><b>Step 3 — Case \(a=-1\).</b> The equations become</p>
+\[
+x-y+z=3,\qquad x+2y+2z=b,\qquad x+5y+3z=9.
+\]
+<p>Subtract the first from the second and third:</p>
+\[
+3y+z=b-3,\qquad 6y+2z=6\ \Longrightarrow\ 3y+z=3.
+\]
+<p>These are compatible exactly when \(b-3=3\), i.e. \(b=6\). If \(b\ne6\), they contradict each other and the system is inconsistent.</p>
+<p><b>Step 4 — Solve the compatible exceptional case.</b> At \(a=-1,b=6\), \(3y+z=3\), so \(z=3-3y\). The first equation gives \(x-y+3-3y=3\), so \(x=4y\). With \(y=t\),</p>
+\[
+\boxed{(x,y,z)=(4t,\ t,\ 3-3t),\qquad t\in\mathbb{R}.}
+\]
+<p><b>Summary.</b> Consistent \(\iff a\ne-1\) or \(b=6\); unique \(\iff a\ne-1\); infinitely many only at \(a=-1,b=6\).</p>
+</div>
+
+<div class="sol" id="q38">
+<div class="sn">Q38. Unique solution versus a consistent infinite family</div>
+<div class="ans">Unique for \(\lambda\ne-5\). At \(\lambda=-5\): \(x=\frac{4-5t}{7},\ y=\frac{13t-9}{7},\ z=t\).</div>
+<p><b>Step 1 — Compute the determinant.</b></p>
+\[
+\begin{vmatrix}3&-1&4\\1&2&-3\\6&5&\lambda\end{vmatrix}
+=3(2\lambda+15)-(-1)(\lambda+18)+4(5-12)
+=6\lambda+45+\lambda+18-28=7(\lambda+5).
+\]
+<p>If \(\lambda\ne-5\), the determinant is non-zero, so the system has a unique solution.</p>
+<p><b>Step 2 — Case \(\lambda=-5\).</b> The augmented matrix is</p>
+\[
+\left[\begin{array}{ccc|c}3&-1&4&3\\1&2&-3&-2\\6&5&-5&-3\end{array}\right]
+\xrightarrow{R_1\leftrightarrow R_2}
+\left[\begin{array}{ccc|c}1&2&-3&-2\\3&-1&4&3\\6&5&-5&-3\end{array}\right].
+\]
+<p>Then \(R_2\to R_2-3R_1\) and \(R_3\to R_3-6R_1\) give the same row \((0,-7,13\mid9)\) twice, so the system reduces to</p>
+\[
+x+2y-3z=-2,\qquad -7y+13z=9.
+\]
+<p>With \(z=t\), \(y=\frac{13t-9}{7}\), and</p>
+\[
+x=-2-2y+3z=-2-\frac{2(13t-9)}{7}+3t=\frac{4-5t}{7}.
+\]
+<p>Hence</p>
+\[
+\boxed{x=\frac{4-5t}{7},\qquad y=\frac{13t-9}{7},\qquad z=t,\qquad t\in\mathbb{R}.}
+\]
+<p>The coefficient rank is \(2\lt3\), so there are infinitely many solutions, confirming consistency.</p>
+</div>
+
+<div class="sol" id="q39">
+<div class="sn">Q39. A necessary and sufficient condition for consistency</div>
+<div class="ans">The system is consistent iff \(a+c=2b\). In that case \((x,y,z)=(4b-5a+t,\ 4a-3b-2t,\ t)\).</div>
+<p><b>Step 1 — Find the dependency among the coefficient rows.</b> Compute \(R_1+R_3-2R_2\):</p>
+\[
+(3x+4y+5z)+(5x+6y+7z)-2(4x+5y+6z)=0.
+\]
+<p>The coefficients cancel identically. The constants give</p>
+\[
+a+c-2b.
+\]
+<p>Therefore the system is consistent only if \(a+c-2b=0\), i.e.</p>
+\[
+\boxed{a+c=2b.}
+\]
+<p><b>Step 2 — Show the condition is sufficient.</b> If \(a+c=2b\), the third equation is the sum of the first and third minus twice the second, so it carries no new information. The first two equations have rank \(2\) and are independent, so solutions exist.</p>
+<p><b>Step 3 — Solve under the condition.</b> From \(R_1\) and \(R_2\),</p>
+\[
+3x+4y+5z=a,\qquad 4x+5y+6z=b.
+\]
+<p>Subtracting the first from the second gives \(x+y+z=b-a\). Subtracting \(3(x+y+z)=3(b-a)\) from the first gives</p>
+\[
+y+2z=a-3(b-a)=4a-3b\ \Longrightarrow\ y=4a-3b-2z.
+\]
+<p>Then \(x=(b-a)-y-z=(b-a)-(4a-3b-2z)-z=4b-5a+z\). With \(z=t\),</p>
+\[
+\boxed{x=4b-5a+t,\qquad y=4a-3b-2t,\qquad z=t.}
+\]
+<p><b>Check.</b> Substituting into the third equation gives \(5x+6y+7z=2b-a\), which equals \(c\) precisely when \(a+c=2b\).</p>
+</div>
+
+<div class="sol" id="q40">
+<div class="sn">Q40. Values of \(k\) for non-trivial solutions</div>
+<div class="ans">\(k=0\) or \(k=3\). For \(k=0\): \((x,y,z)=(t,t,t)\). For \(k=3\): \((x,y,z)=(-5s-3t,\ s,\ t)\).</div>
+<p><b>Step 1 — Compute the determinant of the coefficient matrix.</b> Expanding (or using row operations) gives</p>
+\[
+\begin{vmatrix}
+k-1&4k-2&k+3\\
+k-1&3k+1&2k\\
+2&3k+1&3(k-1)
+\end{vmatrix}
+=-6k(k-3)^2.
+\]
+<p>A homogeneous system has a non-trivial solution exactly when the determinant vanishes. Hence</p>
+\[
+k=0\quad\text{or}\quad k=3.
+\]
+<p><b>Step 2 — Case \(k=0\).</b> The system becomes</p>
+\[
+-x-2y+3z=0,\qquad -x+y=0,\qquad 2x+y-3z=0.
+\]
+<p>From the second equation \(x=y\). The first then gives \(-x-2x+3z=0\), so \(z=x\). Hence</p>
+\[
+(x,y,z)=(t,t,t),\qquad t\in\mathbb{R}.
+\]
+<p><b>Step 3 — Case \(k=3\).</b> All three equations become</p>
+\[
+2x+10y+6z=0\ \Longrightarrow\ x+5y+3z=0.
+\]
+<p>Thus \(x=-5y-3z\). With \(y=s\), \(z=t\),</p>
+\[
+\boxed{(x,y,z)=(-5s-3t,\ s,\ t),\qquad s,t\in\mathbb{R}.}
+\]
+<p>At \(k=3\) the rank is \(1\), so the solution space has dimension \(2\), as the two parameters indicate.</p>
+</div>
+
+<div class="sol" id="q41">
+<div class="sn">Q41. A parameter in an eigenvalue-type system</div>
+<div class="ans">Non-trivial solutions exist only for \(\lambda=1\) and \(\lambda=-3\). For \(\lambda=1\): \((2s-t,s,t)\). For \(\lambda=-3\): \((-t,-2t,t)\).</div>
+<p><b>Step 1 — Rewrite the system in homogeneous form.</b></p>
+\[
+(2-\lambda)x_1-2x_2+x_3=0,\qquad
+2x_1+(-3-\lambda)x_2+2x_3=0,\qquad
+-x_1+2x_2-\lambda x_3=0.
+\]
+<p><b>Step 2 — Set the determinant to zero.</b></p>
+\[
+\begin{vmatrix}
+2-\lambda&-2&1\\
+2&-3-\lambda&2\\
+-1&2&-\lambda
+\end{vmatrix}
+=-(\lambda-1)^2(\lambda+3).
+\]
+<p>Hence non-trivial solutions occur exactly when</p>
+\[
+\boxed{\lambda=1\quad\text{or}\quad\lambda=-3.}
+\]
+<p><b>Step 3 — Case \(\lambda=1\).</b> All three equations reduce to</p>
+\[
+x_1-2x_2+x_3=0\ \Longrightarrow\ x_1=2x_2-x_3.
+\]
+<p>With \(x_2=s\), \(x_3=t\),</p>
+\[
+(x_1,x_2,x_3)=(2s-t,\ s,\ t).
+\]
+<p><b>Step 4 — Case \(\lambda=-3\).</b> The equations become</p>
+\[
+5x_1-2x_2+x_3=0,\qquad 2x_1+2x_3=0,\qquad -x_1+2x_2+3x_3=0.
+\]
+<p>The second gives \(x_1=-x_3\). The third then gives \(x_3+2x_2+3x_3=0\), so \(x_2=-2x_3\). With \(x_3=t\),</p>
+\[
+\boxed{(x_1,x_2,x_3)=(-t,\ -2t,\ t).}
+\]
+</div>
+
+<div class="sol" id="q42">
+<div class="sn">Q42. Values of \(\lambda\) for a non-trivial solution</div>
+<div class="ans">\(\lambda=1\) or \(\lambda=-9\). For \(\lambda=1\): \((x_1,x_2,x_3)=(\frac t2,-\frac t2,t)\). For \(\lambda=-9\): \((-\frac{3t}{2},-\frac{9t}{2},t)\).</div>
+<p><b>Step 1 — Compute the determinant.</b></p>
+\[
+\begin{vmatrix}
+3&1&-\lambda\\
+4&-2&-3\\
+2\lambda&4&\lambda
+\end{vmatrix}
+=-4(\lambda-1)(\lambda+9).
+\]
+<p>For a non-trivial solution, the determinant must vanish:</p>
+\[
+\boxed{\lambda=1\quad\text{or}\quad\lambda=-9.}
+\]
+<p><b>Step 2 — Case \(\lambda=1\).</b> The system is</p>
+\[
+3x_1+x_2-x_3=0,\qquad 4x_1-2x_2-3x_3=0,\qquad 2x_1+4x_2+x_3=0.
+\]
+<p>Row-reducing the coefficient matrix gives \(x_1=\frac12x_3\), \(x_2=-\frac12x_3\). With \(x_3=t\),</p>
+\[
+(x_1,x_2,x_3)=\left(\frac t2,\ -\frac t2,\ t\right).
+\]
+<p><b>Step 3 — Case \(\lambda=-9\).</b> The system is</p>
+\[
+3x_1+x_2+9x_3=0,\qquad 4x_1-2x_2-3x_3=0,\qquad -18x_1+4x_2-9x_3=0.
+\]
+<p>Row-reducing gives \(x_1=-\frac32x_3\), \(x_2=-\frac92x_3\). With \(x_3=t\),</p>
+\[
+\boxed{(x_1,x_2,x_3)=\left(-\frac{3t}{2},\ -\frac{9t}{2},\ t\right).}
+\]
+<p>Taking \(t=2\) gives the integer form \((-3,-9,2)\) for the second family.</p>
+</div>
+
+<div class="sol" id="q43">
+<div class="sn">Q43. A homogeneous system with four unknowns</div>
+<div class="ans">\((x,y,z,w)=(s-\frac53t,\ s-\frac43t,\ s,\ t)\), with \(s,t\in\mathbb{R}\).</div>
+<p><b>Step 1 — Form the coefficient matrix and eliminate.</b></p>
+\[
+A=\begin{bmatrix}1&1&-2&3\\1&-2&1&-1\\4&1&-5&8\\5&-7&2&-1\end{bmatrix}.
+\]
+<p>Compute \(R_2-R_1=(0,-3,3,-4)\), \(R_3-4R_1=(0,-3,3,-4)\), and \(R_4-5R_1=(0,-12,12,-16)=4(R_2-R_1)\). Thus rows \(2,3,4\) are all multiples of the same row, and the rank is \(2\).</p>
+<p><b>Step 2 — Reduce to RREF.</b></p>
+\[
+A\sim
+\begin{bmatrix}1&0&-1&\frac53\\[2pt]0&1&-1&\frac43\\[2pt]0&0&0&0\\0&0&0&0\end{bmatrix}.
+\]
+<p><b>Step 3 — Read the general solution.</b> The pivot variables are \(x,y\); the free variables are \(z=s\) and \(w=t\). From the RREF,</p>
+\[
+x-z+\frac53w=0\ \Longrightarrow\ x=z-\frac53w=s-\frac53t,
+\]
+\[
+y-z+\frac43w=0\ \Longrightarrow\ y=z-\frac43w=s-\frac43t.
+\]
+<p>Hence</p>
+\[
+\boxed{(x,y,z,w)=\left(s-\frac53t,\ s-\frac43t,\ s,\ t\right),\qquad s,t\in\mathbb{R}.}
+\]
+<p><b>Check.</b> The solution has two free parameters, consistent with \(\operatorname{rank}(A)=2\) and \(n-\operatorname{rank}=4-2=2\). Substitution into the first equation gives \((s-\frac53t)+(s-\frac43t)-2s+3t=0\).</p>
+</div>
+
+<script>
+window.addEventListener('DOMContentLoaded', function(){
+  renderMathInElement(document.body,{
+    delimiters:[
+      {left:"\\[",right:"\\]",display:true},
+      {left:"\\(",right:"\\)",display:false}
+    ],
+    throwOnError:false,
+    strict:false
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function(){ window.__katexDone = true; });
+  } else { window.__katexDone = true; }
+});
+</script>
+</body>
+</html>

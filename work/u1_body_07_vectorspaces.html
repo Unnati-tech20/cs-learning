@@ -1,0 +1,320 @@
+<h2 id="s6">6. Vector Spaces, Basis, Dimension and Linear Dependence</h2>
+
+<p>This is the conceptual heart of Unit 1. The previous sections dealt with matrices as arrays of numbers; here we ask what makes a collection of objects a “space”, what it means for vectors to carry independent information, and how few vectors are enough to describe everything. The definitions are abstract, but every computational test reduces to the rank of a matrix — which is why this section follows the rank section.</p>
+
+<div class="box warn">
+<div class="boxtitle">Source note</div>
+<p style="margin-bottom:0;">Grewal's Chapter 2 does <b>not</b> develop the formal theory of vector spaces, subspaces, span, basis, dimension or extension of a basis. These are genuine syllabus items, so this section is written from the standard definitions used in every engineering mathematics course. The four practice questions Q27–Q30 at the end are therefore marked <span class="tag">Concept Check</span> and are <b>not</b> from Grewal. All book-sourced questions in this unit are cited with page and problem number.</p>
+</div>
+
+<h3>6.1 Vector spaces</h3>
+
+<div class="box def">
+<div class="boxtitle">Definition — vector space over \(\mathbb{R}\)</div>
+<p>A <b>vector space</b> over \(\mathbb{R}\) is a non-empty set \(V\), whose elements are called vectors, together with two operations</p>
+<ul style="margin-bottom:0;">
+<li><b>addition</b>: \(u+v\in V\) for all \(u,v\in V\);</li>
+<li><b>scalar multiplication</b>: \(cu\in V\) for all \(c\in\mathbb{R}\), \(u\in V\);</li>
+</ul>
+<p style="margin-bottom:0;">satisfying, for all \(u,v,w\in V\) and \(a,b\in\mathbb{R}\):</p>
+<ol style="margin-bottom:0;">
+<li>\(u+v=v+u\) (commutativity);</li>
+<li>\((u+v)+w=u+(v+w)\) (associativity);</li>
+<li>there is a zero vector \(0\in V\) with \(u+0=u\);</li>
+<li>for each \(u\) there is \(-u\in V\) with \(u+(-u)=0\);</li>
+<li>\(a(u+v)=au+av\) (distributivity over vector addition);</li>
+<li>\((a+b)u=au+bu\) (distributivity over scalar addition);</li>
+<li>\(a(bu)=(ab)u\) (associativity of scalars);</li>
+<li>\(1u=u\).</li>
+</ol>
+</div>
+
+<p>The eight axioms are not arbitrary: they are exactly the rules that make linear combinations behave the way they do in \(\mathbb{R}^n\). In this course you rarely verify them one by one; you recognise standard spaces and verify only the closure properties for subsets.</p>
+
+<table class="tight">
+<tr><th style="width:30%;">Vector space</th><th>Elements and operations</th><th style="width:18%;">Dimension</th></tr>
+<tr><td>\(\mathbb{R}^n\)</td><td>\(n\)-tuples with componentwise addition and scalar multiplication</td><td>\(n\)</td></tr>
+<tr><td>\(M_{m\times n}(\mathbb{R})\)</td><td>all \(m\times n\) real matrices with matrix addition and scalar multiplication</td><td>\(mn\)</td></tr>
+<tr><td>\(P_n\)</td><td>all polynomials of degree \(\le n\), including \(0\), with the usual addition</td><td>\(n+1\)</td></tr>
+<tr><td>\(C[a,b]\)</td><td>all continuous real functions on \([a,b]\), with pointwise operations</td><td>infinite-dimensional</td></tr>
+<tr><td>\(\{0\}\)</td><td>the zero space, containing only the zero vector</td><td>\(0\)</td></tr>
+</table>
+
+<div class="box note">
+<div class="boxtitle">A non-example worth remembering</div>
+<p style="margin-bottom:0;">The set \(W=\{(x,y)\in\mathbb{R}^2: x+y=1\}\) is <b>not</b> a vector space under the usual operations. It does not contain \((0,0)\), and the sum of two of its elements, \((1,0)+(0,1)=(1,1)\), is not in \(W\). Geometrically, a line that does not pass through the origin is an <i>affine</i> set, not a subspace. Every subspace must contain the origin.</p>
+</div>
+
+<h3>6.2 Subspaces</h3>
+
+<div class="box def">
+<div class="boxtitle">Definition — subspace</div>
+<p style="margin-bottom:0;">A non-empty subset \(W\subseteq V\) is a <b>subspace</b> of \(V\) if \(W\) is itself a vector space under the operations inherited from \(V\).</p>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">Subspace test (the only test you need)</div>
+<p style="margin-bottom:0;">A non-empty subset \(W\subseteq V\) is a subspace if and only if</p>
+<ol style="margin-bottom:0;">
+<li>\(0\in W\) (or, equivalently, \(W\) is non-empty and closed under scalar multiplication);</li>
+<li>\(u,v\in W\Rightarrow u+v\in W\) (closure under addition);</li>
+<li>\(u\in W,\ c\in\mathbb{R}\Rightarrow cu\in W\) (closure under scalar multiplication).</li>
+</ol>
+</div>
+
+<p><b>Why this is enough.</b> Conditions 2 and 3 say that a linear combination of elements of \(W\) stays in \(W\). The eight vector-space axioms are inherited from \(V\) because they are identities that hold for all vectors of \(V\), hence for all vectors of \(W\). The only axioms that could fail are the existence of \(0\) and of negatives; condition 1 gives \(0\), and \((-1)u=-u\) is in \(W\) by condition 3.</p>
+
+<div class="box thm">
+<div class="boxtitle">The standard sources of subspaces</div>
+<ol style="margin-bottom:0;">
+<li>The <b>null space</b> of an \(m\times n\) matrix \(A\): \(\{x\in\mathbb{R}^n: Ax=0\}\).</li>
+<li>The <b>row space</b> and <b>column space</b> of \(A\).</li>
+<li>The <b>span</b> of any set of vectors.</li>
+<li>The set of all symmetric (or all skew-symmetric) \(n\times n\) matrices.</li>
+<li>The set of all solutions of a <b>homogeneous</b> linear system.</li>
+<li>The intersection \(U\cap W\) of two subspaces.</li>
+</ol>
+</div>
+
+<p><b>The solution set of a non-homogeneous system is not a subspace.</b> If \(Ax=b\) with \(b\ne0\), then \(x=0\) is not a solution, so the solution set does not contain the origin. It is a translate of the null space, not a subspace.</p>
+
+<h3>6.3 Linear dependence and independence</h3>
+
+<div class="box def">
+<div class="boxtitle">Linear combination, dependence, independence</div>
+<p>A vector \(v\) is a <b>linear combination</b> of \(v_1,\dots,v_k\) if there exist scalars \(c_1,\dots,c_k\) with</p>
+\[
+v=c_1v_1+c_2v_2+\cdots+c_kv_k.
+\]
+<p>The vectors \(v_1,\dots,v_k\) are <b>linearly independent</b> if</p>
+\[
+c_1v_1+c_2v_2+\cdots+c_kv_k=0
+\quad\Longrightarrow\quad
+c_1=c_2=\cdots=c_k=0.
+\]
+<p style="margin-bottom:0;">They are <b>linearly dependent</b> if there is a non-trivial choice of the scalars, not all zero, for which the combination is \(0\).</p>
+</div>
+
+<p>Dependence means that at least one of the vectors is redundant: it can be written as a linear combination of the others. Independence means that no vector is redundant — every vector contributes a genuinely new direction.</p>
+
+<div class="box thm">
+<div class="boxtitle">The matrix criterion (used in every numerical question)</div>
+<p>Let \(v_1,\dots,v_k\in\mathbb{R}^n\) and let \(A\) be the \(n\times k\) matrix whose <b>columns</b> are these vectors. Then</p>
+\[
+v_1,\dots,v_k\text{ are independent}
+\iff \operatorname{rank}(A)=k
+\iff \text{the only solution of }Ac=0\text{ is }c=0.
+\]
+<p style="margin-bottom:0;">Equivalently, the dimension of \(\operatorname{span}\{v_1,\dots,v_k\}\) equals the rank of \(A\). In particular, any \(k>n\) vectors in \(\mathbb{R}^n\) are dependent, and any set containing the zero vector is dependent.</p>
+</div>
+
+<div class="box method">
+<div class="boxtitle">How to test dependence and find the relation</div>
+<ol style="margin-bottom:0;">
+<li>Put the vectors as the <b>columns</b> of a matrix \(A\) (rows also work for the independence test, but columns match the definition of \(Ac=0\)).</li>
+<li>Row-reduce \(A\). If the number of pivots equals the number of vectors, they are independent. If it is smaller, they are dependent.</li>
+<li>To find the relation, solve \(Ac=0\). A non-zero solution \(c\) gives \(c_1v_1+\cdots+c_kv_k=0\).</li>
+<li>If one vector is visibly a combination of the others, state that combination directly; the rank computation then confirms it.</li>
+</ol>
+</div>
+
+<h3>6.4 Linear span</h3>
+
+<div class="box def">
+<div class="boxtitle">Span</div>
+<p style="margin-bottom:0;">The <b>span</b> of a set \(S=\{v_1,\dots,v_k\}\subseteq V\) is the set of all linear combinations:</p>
+\[
+\operatorname{span}(S)=\{c_1v_1+\cdots+c_kv_k: c_i\in\mathbb{R}\}.
+\]
+<p style="margin-bottom:0;">By convention, \(\operatorname{span}(\varnothing)=\{0\}\).</p>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">Span is the smallest subspace containing the set</div>
+<p style="margin-bottom:0;">\(\operatorname{span}(S)\) is a subspace of \(V\); it is contained in every subspace that contains \(S\). Hence it is the intersection of all subspaces containing \(S\).</p>
+</div>
+
+<p><b>Proof.</b> The zero vector is the combination with all coefficients zero. If \(u=\sum a_iv_i\) and \(w=\sum b_iv_i\), then \(u+w=\sum(a_i+b_i)v_i\) and \(cu=\sum(ca_i)v_i\), so the span is closed under addition and scalar multiplication. If \(W\) is any subspace containing \(S\), then it contains every linear combination of elements of \(S\), so \(\operatorname{span}(S)\subseteq W\).</p>
+
+<div class="box method">
+<div class="boxtitle">Testing whether \(b\in\operatorname{span}\{v_1,\dots,v_k\}\)</div>
+<p style="margin-bottom:0;">Solve the linear system \(Ac=b\), where the columns of \(A\) are \(v_1,\dots,v_k\). The vector \(b\) is in the span exactly when the system is consistent, i.e. \(\operatorname{rank}(A)=\operatorname{rank}([A\mid b])\). This is the bridge between this section and §7.</p>
+</div>
+
+<h3>6.5 Basis and dimension</h3>
+
+<div class="box def">
+<div class="boxtitle">Basis and dimension</div>
+<p style="margin-bottom:0;">A set \(B=\{v_1,\dots,v_n\}\) is a <b>basis</b> of a vector space \(V\) if</p>
+<ol style="margin-bottom:0;">
+<li>\(B\) is linearly independent, and</li>
+<li>\(B\) spans \(V\), i.e. \(V=\operatorname{span}(B)\).</li>
+</ol>
+<p style="margin-bottom:0;">The <b>dimension</b> \(\dim V\) is the number of vectors in any basis. The zero space has dimension \(0\).</p>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">Uniqueness of coordinates</div>
+<p style="margin-bottom:0;">If \(B=\{v_1,\dots,v_n\}\) is a basis of \(V\), then every \(v\in V\) has a <b>unique</b> representation</p>
+\[
+v=c_1v_1+\cdots+c_nv_n.
+\]
+<p style="margin-bottom:0;">The scalars \(c_1,\dots,c_n\) are the <b>coordinates</b> of \(v\) relative to \(B\), written \([v]_B=(c_1,\dots,c_n)^{T}\).</p>
+</div>
+
+<p><b>Proof.</b> Existence is the spanning property. For uniqueness, suppose \(v=\sum a_iv_i=\sum b_iv_i\). Subtracting gives \(\sum(a_i-b_i)v_i=0\). Independence forces \(a_i-b_i=0\) for every \(i\).</p>
+
+<div class="box thm">
+<div class="boxtitle">Dimension is well defined</div>
+<p style="margin-bottom:0;">Any two bases of a finite-dimensional vector space contain the same number of vectors. Moreover, if \(\dim V=n\):</p>
+<ul style="margin-bottom:0;">
+<li>any independent set has at most \(n\) vectors;</li>
+<li>any spanning set has at least \(n\) vectors;</li>
+<li>any independent set of exactly \(n\) vectors is a basis;</li>
+<li>any spanning set of exactly \(n\) vectors is a basis.</li>
+</ul>
+</div>
+
+<p><b>Proof idea (exchange argument).</b> Suppose \(u_1,\dots,u_r\) are independent and \(w_1,\dots,w_s\) span \(V\). Express \(u_1\) in the spanning set; some \(w_j\) has a non-zero coefficient, so it can be replaced by \(u_1\) while still spanning. Repeat with \(u_2,\dots,u_r\). At each step a new \(w\) must be available, otherwise the remaining \(u\)'s would lie in the span of the already chosen vectors and could not be independent. Hence \(r\le s\). Taking both sets to be bases gives equality of any two bases.</p>
+
+<div class="box method">
+<div class="boxtitle">Practical recipes</div>
+<ul style="margin-bottom:0;">
+<li><b>Basis from a spanning set:</b> put the vectors as rows, row-reduce, and keep the non-zero rows. Equivalently, delete vectors one at a time whenever the rank does not drop.</li>
+<li><b>Basis from an independent set:</b> use the extension theorem below.</li>
+<li><b>Basis of a null space:</b> solve \(Ax=0\) and write the general solution as a linear combination of free parameters; the coefficient vectors form a basis.</li>
+<li><b>Basis of a column space:</b> pivot columns of the original matrix (§3).</li>
+<li><b>Basis of a row space:</b> non-zero rows of any echelon form (§3).</li>
+</ul>
+</div>
+
+<h3>6.6 Extension of a basis</h3>
+
+<div class="box thm">
+<div class="boxtitle">Extension theorem</div>
+<p style="margin-bottom:0;">Let \(V\) be a vector space of dimension \(n\). Every linearly independent set \(\{v_1,\dots,v_r\}\subseteq V\) with \(r\lt n\) can be extended to a basis of \(V\) by adding \(n-r\) suitable vectors.</p>
+</div>
+
+<p><b>Proof.</b> If the set already spans \(V\), it is a basis and there is nothing to prove. Otherwise choose \(v_{r+1}\in V\) outside \(\operatorname{span}\{v_1,\dots,v_r\}\). We claim the enlarged set is still independent: if</p>
+\[
+c_1v_1+\cdots+c_rv_r+c_{r+1}v_{r+1}=0,
+\]
+<p>then \(c_{r+1}\ne0\) would give \(v_{r+1}\in\operatorname{span}\{v_1,\dots,v_r\}\), a contradiction; hence \(c_{r+1}=0\), and then all remaining \(c_i=0\) by the independence of the original set. Repeat. Each step increases the size by one and preserves independence. The process must stop before or at \(n\) vectors, because an independent set in an \(n\)-dimensional space has at most \(n\) elements. When it stops, the set spans \(V\), so it is a basis.</p>
+
+<div class="box method">
+<div class="boxtitle">Extension algorithm that always works</div>
+<ol style="margin-bottom:0;">
+<li>Start with the given independent vectors and the standard basis \(e_1,\dots,e_n\) of \(\mathbb{R}^n\).</li>
+<li>Try \(e_1\): append it if the rank of the matrix of current vectors increases; otherwise discard it.</li>
+<li>Repeat with \(e_2,\dots,e_n\) until you have \(n\) vectors.</li>
+<li>The resulting set is independent and has \(n\) vectors, hence a basis.</li>
+</ol>
+</div>
+
+<h3>6.7 Rank, span and dependence — the unified view</h3>
+
+<p>For vectors \(v_1,\dots,v_k\in\mathbb{R}^n\), form the \(n\times k\) matrix \(A=[v_1\ \cdots\ v_k]\). Then:</p>
+\[
+\dim\operatorname{span}\{v_1,\dots,v_k\}=\operatorname{rank}(A),
+\qquad
+\text{nullity}(A)=k-\operatorname{rank}(A).
+\]
+<p>The null space of \(A\) records all linear relations among the vectors. A basis of the null space gives a set of independent relations; each free variable corresponds to one redundant vector. This is exactly the statement that the number of independent vectors plus the number of independent relations equals the number of vectors.</p>
+
+<div class="example">
+<div class="exhead">Example 6.1 — A subspace, a basis and its dimension</div>
+<div class="exbody">
+<p>Show that \(W=\{(x,y,z)\in\mathbb{R}^3: 2x-y+3z=0\}\) is a subspace of \(\mathbb{R}^3\), and find a basis and the dimension of \(W\).</p>
+<p class="sol-label">Solution</p>
+<p>\(W\) is the null space of the \(1\times3\) matrix \(A=[2\ -1\ 3]\), so it is a subspace. Directly: \((0,0,0)\in W\); if \(u=(x_1,y_1,z_1)\) and \(v=(x_2,y_2,z_2)\) satisfy the equation, then</p>
+\[
+2(x_1+x_2)-(y_1+y_2)+3(z_1+z_2)=0+0=0,
+\]
+<p>and similarly for \(cu\). Now solve \(2x-y+3z=0\) for \(y\):</p>
+\[
+y=2x+3z,
+\qquad
+(x,y,z)=(x,\,2x+3z,\,z)=x(1,2,0)+z(0,3,1).
+\]
+<p style="margin-bottom:0;">Hence \(W=\operatorname{span}\{(1,2,0),(0,3,1)\}\). The two vectors are not multiples of each other, so they are independent. Therefore</p>
+\[
+\boxed{B_W=\{(1,2,0),(0,3,1)\},\qquad \dim W=2.}
+\]
+<p style="margin-bottom:0;">Geometrically, \(W\) is a plane through the origin in \(\mathbb{R}^3\), which has dimension \(2\).</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 6.2 — Dependence and the explicit relation</div>
+<div class="exbody">
+<p>Are \(v_1=(1,2,3)\), \(v_2=(0,1,4)\), \(v_3=(1,3,7)\) linearly independent? If not, find the relation.</p>
+<p class="sol-label">Solution</p>
+<p>Notice \(v_1+v_2=(1,3,7)=v_3\). Hence</p>
+\[
+v_1+v_2-v_3=0,
+\]
+<p>a non-trivial relation, so the vectors are <b>dependent</b>. As a check, form the matrix with these vectors as columns:</p>
+\[
+A=\begin{bmatrix}1&0&1\\2&1&3\\3&4&7\end{bmatrix}
+\sim
+\begin{bmatrix}1&0&1\\0&1&1\\0&0&0\end{bmatrix},
+\]
+<p style="margin-bottom:0;">which has rank \(2\lt3\). The null space is spanned by \((1,1,-1)^{T}\), reproducing the relation \(v_1+v_2-v_3=0\). The dimension of the span is \(2\).</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 6.3 — Extending an independent set to a basis</div>
+<div class="exbody">
+<p>Extend \(\{(1,2,0),(0,1,1)\}\) to a basis of \(\mathbb{R}^3\).</p>
+<p class="sol-label">Solution</p>
+<p>Try the standard vector \(e_3=(0,0,1)\). Form the matrix with the three vectors as columns:</p>
+\[
+\begin{bmatrix}1&0&0\\2&1&0\\0&1&1\end{bmatrix}.
+\]
+<p>Its determinant is \(1\ne0\), so the three vectors are independent. Three independent vectors in \(\mathbb{R}^3\) automatically form a basis. Hence</p>
+\[
+\boxed{\{(1,2,0),(0,1,1),(0,0,1)\}\text{ is a basis of }\mathbb{R}^3.}
+\]
+<p style="margin-bottom:0;">If \(e_3\) had failed (determinant zero), we would try \(e_1\), then \(e_2\), keeping the first vector that raises the rank.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 6.4 — Coordinates relative to a basis</div>
+<div class="exbody">
+<p>Find the coordinates of \(v=(3,5,4)\) relative to the basis \(B=\{(1,1,0),(0,1,1),(0,0,1)\}\) of \(\mathbb{R}^3\).</p>
+<p class="sol-label">Solution</p>
+<p>Solve \(v=a(1,1,0)+b(0,1,1)+c(0,0,1)\). Comparing components:</p>
+\[
+a=3,\qquad a+b=5,\qquad b+c=4.
+\]
+<p>Thus \(a=3\), \(b=2\), \(c=2\). Check: \(3(1,1,0)+2(0,1,1)+2(0,0,1)=(3,5,4)\). Hence</p>
+\[
+\boxed{[v]_B=(3,2,2)^{T}.}
+\]
+</div>
+</div>
+
+<div class="box exam">
+<div class="boxtitle">Vector spaces — exam traps</div>
+<ul style="margin-bottom:0;">
+<li>To prove a subset is a subspace, verify <b>closure</b> and the <b>zero vector</b>. “It looks like a plane” is not a proof.</li>
+<li>A line or plane must pass through the origin to be a subspace.</li>
+<li>Independence is about the <b>only</b> solution of \(Ac=0\) being \(c=0\). A non-zero determinant is a sufficient test only for a square matrix.</li>
+<li>In \(\mathbb{R}^n\), any \(n+1\) vectors are dependent; any \(n\) independent vectors form a basis.</li>
+<li>Spanning and independence are separate properties. A spanning set may be dependent; an independent set may fail to span.</li>
+<li>When extending a basis, add vectors one at a time and check that the rank increases. Adding two vectors at once can hide a dependence.</li>
+</ul>
+</div>
+
+<div class="qbank">
+<div class="qhead">Practice Questions — Set 6 (vector spaces, dependence, basis)</div>
+<div class="q"><span class="qn">Q24.</span> Are the vectors \((2,1,1),(2,0,-1),(4,2,1)\) linearly dependent? If so, find the relation between them. <span class="src">Grewal, 42e, p. 54, Problems 2.8, Q9(i)</span></div>
+<div class="q"><span class="qn">Q25.</span> Are the vectors \((1,1,1,3),(1,2,3,4),(2,3,4,9)\) linearly dependent? If so, find the relation between them. <span class="src">Grewal, p. 54, Problems 2.8, Q9(ii)</span></div>
+<div class="q"><span class="qn">Q26.</span> Are the vectors \(x_1=(1,2,4)\), \(x_2=(2,-1,3)\), \(x_3=(0,1,2)\), \(x_4=(-3,7,2)\) linearly dependent? If so, find the relation between them. <span class="src">Grewal, p. 54, Problems 2.8, Q9(iii)</span></div>
+<div class="q"><span class="qn">Q27.</span> Show that \(W=\{(x,y,z)\in\mathbb{R}^3: x+2y-z=0\}\) is a subspace of \(\mathbb{R}^3\), and find a basis and the dimension of \(W\). <span class="tag">Concept Check — not from Grewal</span></div>
+<div class="q"><span class="qn">Q28.</span> Is \(b=(1,2,3)\) in the span of \(v_1=(1,0,1)\), \(v_2=(0,1,1)\), \(v_3=(1,1,2)\)? If so, find all representations of \(b\) as a linear combination of \(v_1,v_2,v_3\). <span class="tag">Concept Check — not from Grewal</span></div>
+<div class="q"><span class="qn">Q29.</span> Extend the linearly independent set \(\{(1,1,0),(0,1,1)\}\) to a basis of \(\mathbb{R}^3\). <span class="tag">Concept Check — not from Grewal</span></div>
+<div class="q"><span class="qn">Q30.</span> Find a basis and the dimension of \(W=\operatorname{span}\{(1,1,0),(0,1,1),(1,0,-1)\}\). <span class="tag">Concept Check — not from Grewal</span></div>
+</div>

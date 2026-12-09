@@ -1,0 +1,184 @@
+<h2 id="s3">3. Rank of a Matrix; Row Space and Column Space</h2>
+
+<p>The <b>rank</b> is the single number that measures how much independent information a matrix carries. It decides whether a system has a unique solution, how many free parameters a solution has, and how many vectors are needed in a basis. There are three equivalent ways to think of it, and each is useful in a different type of question.</p>
+
+<h3>3.1 Rank through minors (the textbook definition)</h3>
+
+<div class="box def">
+<div class="boxtitle">Definition — minor and rank</div>
+<p>A <b>minor of order \(r\)</b> of a matrix \(A\) is the determinant of any \(r\times r\) submatrix obtained by deleting rows and columns of \(A\). The matrix \(A\) has <b>rank \(r\)</b> if</p>
+<ol style="margin-bottom:0;">
+<li>at least one minor of order \(r\) is non-zero, and</li>
+<li>every minor of order \(r+1\) (and hence every higher-order minor) is zero.</li>
+</ol>
+</div>
+
+<p>In words: the rank is the order of the largest non-vanishing minor. This definition is the one used in B.S. Grewal (p. 35) and is the quickest way to justify a rank when the matrix is small or contains a parameter.</p>
+
+<div class="box method">
+<div class="boxtitle">How to use the minor definition</div>
+<ol style="margin-bottom:0;">
+<li>If the matrix is \(m\times n\), its rank cannot exceed \(\min(m,n)\).</li>
+<li>Find any non-zero minor of order \(r\). That proves \(\text{rank}\ge r\).</li>
+<li>Show that <i>all</i> minors of order \(r+1\) vanish (or that the whole matrix has only \(r\) independent rows). That proves \(\text{rank}\le r\).</li>
+<li>For a square matrix, a non-zero determinant immediately gives full rank. A zero determinant only says the rank is less than \(n\); you must then look at \((n-1)\times(n-1)\) minors.</li>
+</ol>
+</div>
+
+<h3>3.2 Rank through row reduction</h3>
+
+<div class="box thm">
+<div class="boxtitle">Theorem — elementary operations preserve rank</div>
+<p style="margin-bottom:0;">If \(B\) is obtained from \(A\) by elementary row or column operations, then \(\operatorname{rank}(B)=\operatorname{rank}(A)\). Consequently the rank equals the number of non-zero rows (equivalently, the number of pivots) in any row echelon form of \(A\).</p>
+</div>
+
+<p><b>Why.</b> Each elementary row operation is multiplication on the left by an invertible elementary matrix \(E\). The row space of \(EA\) equals the row space of \(A\), because the rows of \(EA\) are invertible linear combinations of the rows of \(A\), and the process can be reversed. The column space changes as a set, but the <i>number</i> of independent columns does not, because \(E\) is invertible: a relation \(\sum c_j\,\text{col}_j(A)=0\) holds exactly when \(\sum c_j\,\text{col}_j(EA)=0\). Column operations have the analogous effect with the roles of rows and columns exchanged. Hence both the row rank and the column rank are unchanged.</p>
+
+<div class="box thm">
+<div class="boxtitle">Row rank = column rank</div>
+<p>For every matrix \(A\), the dimension of its row space equals the dimension of its column space. This common number is the rank.</p>
+<p style="margin-bottom:0;"><b>Proof.</b> Reduce \(A\) to its reduced row echelon form \(R\). The non-zero rows of \(R\) are linearly independent and span the row space, so the row rank equals the number of pivots. In \(R\), every non-pivot column is a linear combination of the pivot columns, and the pivot columns are visibly independent. The same linear relations hold among the columns of \(A\), because row operations only apply the same invertible transformation to every column. Hence the column rank is also the number of pivots. Therefore the two dimensions are equal.</p>
+</div>
+
+<h3>3.3 Row space and column space</h3>
+
+<div class="box def">
+<div class="boxtitle">Definitions</div>
+<p>Let \(A\) be an \(m\times n\) matrix with rows \(r_1,\dots,r_m\in\mathbb{R}^n\) and columns \(c_1,\dots,c_n\in\mathbb{R}^m\).</p>
+<ul style="margin-bottom:0;">
+<li>The <b>row space</b> of \(A\) is \(\operatorname{Row}(A)=\operatorname{span}\{r_1,\dots,r_m\}\subseteq\mathbb{R}^n\).</li>
+<li>The <b>column space</b> (or image) of \(A\) is \(\operatorname{Col}(A)=\operatorname{span}\{c_1,\dots,c_n\}\subseteq\mathbb{R}^m\).</li>
+<li>The <b>null space</b> of \(A\) is \(\operatorname{Null}(A)=\{x\in\mathbb{R}^n: Ax=0\}\subseteq\mathbb{R}^n\).</li>
+</ul>
+</div>
+
+<div class="box method">
+<div class="boxtitle">How to write down bases (exam method)</div>
+<ol style="margin-bottom:0;">
+<li>Row-reduce \(A\) to a row echelon form. The <b>non-zero rows</b> of that echelon form are a basis of \(\operatorname{Row}(A)\).</li>
+<li>Mark the <b>pivot columns</b> in the echelon form. The corresponding columns of the <b>original</b> matrix \(A\) are a basis of \(\operatorname{Col}(A)\).</li>
+<li>The <b>null space</b> is found by solving \(Ax=0\): the number of free variables is \(n-\operatorname{rank}(A)\).</li>
+</ol>
+</div>
+
+<div class="box warn">
+<div class="boxtitle">The classic mistake</div>
+<p style="margin-bottom:0;">Do <b>not</b> take the pivot columns of the row-reduced matrix as a basis of the column space of \(A\). Row operations change the columns. The correct basis uses the pivot <i>positions</i> but the entries from the <i>original</i> matrix. For example, \(A=\begin{bmatrix}1&2\\2&4\end{bmatrix}\) has RREF \(\begin{bmatrix}1&2\\0&0\end{bmatrix}\); the column space of \(A\) is spanned by \((1,2)\), not by \((1,0)\).</p>
+</div>
+
+<h3>3.4 Normal form</h3>
+
+<div class="box def">
+<div class="boxtitle">Normal form of a matrix</div>
+<p style="margin-bottom:0;">Every \(m\times n\) matrix \(A\) of rank \(r\) is equivalent to the block matrix</p>
+\[
+\begin{bmatrix}I_r&0\\0&0\end{bmatrix}_{m\times n},
+\]
+<p style="margin-bottom:0;">called its <b>normal form</b>. Equivalently, there exist non-singular matrices \(P\) (product of row operations) and \(Q\) (product of column operations) such that \(PAQ=\begin{bmatrix}I_r&0\\0&0\end{bmatrix}\).</p>
+</div>
+
+<div class="box method">
+<div class="boxtitle">Reducing to normal form</div>
+<ol style="margin-bottom:0;">
+<li>Use elementary row operations to bring \(A\) to echelon form, then continue to reduced row echelon form.</li>
+<li>Use elementary column operations to clear every non-pivot entry and to move the pivot columns to the left. The result is \(\begin{bmatrix}I_r&0\\0&0\end{bmatrix}\).</li>
+<li>The number of 1's is the rank. Normal form is only a rank-revealing device; it is not unique as a sequence of operations, but the final block form is unique.</li>
+</ol>
+</div>
+
+<div class="example">
+<div class="exhead">Example 3.1 — Rank by minors, including a parameter-free justification</div>
+<div class="exbody">
+<p>Find the rank of \(A=\begin{bmatrix}1&2&3\\2&4&6\\1&1&1\end{bmatrix}\).</p>
+<p class="sol-label">Solution</p>
+<p>Expand the determinant along the first row:</p>
+\[
+|A|=1(4-6)-2(2-6)+3(2-4)=-2+8-6=0.
+\]
+<p>So the rank is less than \(3\). Now look at the \(2\times2\) minor formed by rows 1, 3 and columns 1, 2:</p>
+\[
+\begin{vmatrix}1&2\\1&1\end{vmatrix}=1-2=-1\ne0.
+\]
+<p style="margin-bottom:0;">Hence the rank is at least \(2\), and since it is less than \(3\),</p>
+\[
+\boxed{\operatorname{rank}(A)=2.}
+\]
+<p style="margin-bottom:0;">Notice the structure: row 2 is exactly twice row 1, so only two independent rows exist. The non-zero minor certifies that those two rows really are independent.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 3.2 — Bases for the row space and the column space</div>
+<div class="exbody">
+<p>For \(A=\begin{bmatrix}1&2&3&4\\2&5&7&9\\3&7&10&13\\1&1&1&1\end{bmatrix}\), find \(\operatorname{rank}(A)\) and bases for \(\operatorname{Row}(A)\) and \(\operatorname{Col}(A)\).</p>
+<p class="sol-label">Solution</p>
+<p>Row-reduce:</p>
+\[
+A\sim
+\begin{bmatrix}1&2&3&4\\0&1&1&1\\0&1&1&1\\0&-1&-2&-3\end{bmatrix}
+\sim
+\begin{bmatrix}1&2&3&4\\0&1&1&1\\0&0&0&0\\0&0&-1&-2\end{bmatrix}
+\sim
+\begin{bmatrix}1&2&3&4\\0&1&1&1\\0&0&1&2\\0&0&0&0\end{bmatrix}.
+\]
+<p>There are three pivots, so \(\operatorname{rank}(A)=3\). A basis of the row space is given by the three non-zero rows of the echelon form:</p>
+\[
+\{(1,2,3,4),\ (0,1,1,1),\ (0,0,1,2)\}.
+\]
+<p>The pivots occur in columns \(1,2,3\). Therefore a basis of the column space is formed by columns \(1,2,3\) of the <b>original</b> matrix:</p>
+\[
+\left\{\begin{bmatrix}1\\2\\3\\1\end{bmatrix},\ \begin{bmatrix}2\\5\\7\\1\end{bmatrix},\ \begin{bmatrix}3\\7\\10\\1\end{bmatrix}\right\}.
+\]
+<p style="margin-bottom:0;"><b>Check.</b> Column 4 of \(A\) is \((4,9,13,1)^T\). Is it a combination of the three basis columns? The RREF gives column 4 \(=0\cdot c_1-1\cdot c_2+2\cdot c_3\) (from the entries \(-1\) and \(2\) in the last column of the RREF). Indeed \(-c_2+2c_3=(-2+6,-5+14,-7+20,-1+2)=(4,9,13,1)\). Good.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 3.3 — Reducing a matrix to normal form</div>
+<div class="exbody">
+<p>Reduce \(A=\begin{bmatrix}1&2&3\\2&4&7\\3&6&10\end{bmatrix}\) to normal form and hence find its rank.</p>
+<p class="sol-label">Solution</p>
+<p>Row operations first:</p>
+\[
+A\xrightarrow[R_3\to R_3-3R_1]{R_2\to R_2-2R_1}
+\begin{bmatrix}1&2&3\\0&0&1\\0&0&1\end{bmatrix}
+\xrightarrow{R_3\to R_3-R_2}
+\begin{bmatrix}1&2&3\\0&0&1\\0&0&0\end{bmatrix}.
+\]
+<p>Now use column operations. Clear the entries to the right of the first pivot and to the left of the second:</p>
+\[
+\xrightarrow[C_3\to C_3-3C_1]{C_2\to C_2-2C_1}
+\begin{bmatrix}1&0&0\\0&0&1\\0&0&0\end{bmatrix}
+\xrightarrow{C_2\leftrightarrow C_3}
+\begin{bmatrix}1&0&0\\0&1&0\\0&0&0\end{bmatrix}.
+\]
+<p style="margin-bottom:0;">This is \(\begin{bmatrix}I_2&0\\0&0\end{bmatrix}\), so</p>
+\[
+\boxed{\operatorname{rank}(A)=2.}
+\]
+<p style="margin-bottom:0;">The two non-zero rows of the echelon form, \((1,2,3)\) and \((0,0,1)\), are independent; the original third row is the sum of the first two.</p>
+</div>
+</div>
+
+<div class="box exam">
+<div class="boxtitle">Rank — the facts that are actually examined</div>
+<ul style="margin-bottom:0;">
+<li>\(\operatorname{rank}(A)=0\) if and only if \(A\) is the zero matrix.</li>
+<li>For an \(n\times n\) matrix, \(\operatorname{rank}(A)=n\) if and only if \(|A|\ne0\).</li>
+<li>\(\operatorname{rank}(A)=\operatorname{rank}(A^{T})\).</li>
+<li>\(\operatorname{rank}(AB)\le\min\{\operatorname{rank}(A),\operatorname{rank}(B)\}\).</li>
+<li>\(\operatorname{rank}(A+B)\le\operatorname{rank}(A)+\operatorname{rank}(B)\).</li>
+<li>Appending a column to a matrix can increase the rank by at most \(1\). This is why the consistency test compares \(\operatorname{rank}(A)\) and \(\operatorname{rank}([A|b])\): the augmented rank is either the same or exactly one larger.</li>
+<li>For an \(m\times n\) matrix, \(\operatorname{rank}(A)\le\min(m,n)\), and the nullity is \(n-\operatorname{rank}(A)\).</li>
+</ul>
+</div>
+
+<div class="qbank">
+<div class="qhead">Practice Questions — Set 3 (rank, row/column space, normal form)</div>
+<div class="q"><span class="qn">Q5.</span> Determine the rank of \(\begin{bmatrix}1^2&2^2&3^2&4^2\\2^2&3^2&4^2&5^2\\3^2&4^2&5^2&6^2\\4^2&5^2&6^2&7^2\end{bmatrix}\). <span class="src">Grewal, 42e, p. 40, Problems 2.4, Q5</span></div>
+<div class="q"><span class="qn">Q6.</span> Determine the values of \(p\) such that the rank of \(A=\begin{bmatrix}1&1&-1&0\\4&4&-3&1\\p&2&2&2\\9&9&p&3\end{bmatrix}\) is \(3\). <span class="src">Grewal, p. 40, Problems 2.4, Q6</span></div>
+<div class="q"><span class="qn">Q7.</span> Reduce \(\begin{bmatrix}8&1&3&6\\0&3&2&2\\-8&-1&-3&4\end{bmatrix}\) to normal form and hence find its rank. <span class="src">Grewal, p. 40, Problems 2.4, Q11(i)</span></div>
+<div class="q"><span class="qn">Q8.</span> Reduce \(\begin{bmatrix}2&1&-3&-6\\3&-3&1&2\\1&1&1&2\end{bmatrix}\) to normal form and hence find its rank. <span class="src">Grewal, p. 40, Problems 2.4, Q11(ii)</span></div>
+<div class="q"><span class="qn">Q9.</span> Reduce \(\begin{bmatrix}1&2&3&2\\2&3&5&1\\1&3&4&5\end{bmatrix}\) to normal form and hence find its rank. <span class="src">Grewal, p. 40, Problems 2.4, Q11(iii)</span></div>
+<div class="q"><span class="qn">Q10.</span> Reduce \(\begin{bmatrix}1&2&-1&4\\2&4&3&4\\1&2&3&4\\-1&-2&6&-7\end{bmatrix}\) to normal form and hence find its rank. <span class="src">Grewal, p. 40, Problems 2.4, Q11(iv)</span></div>
+</div>

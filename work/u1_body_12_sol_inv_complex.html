@@ -1,0 +1,337 @@
+<h3>Solutions — Inverses and Complex Matrices (Q11–Q23)</h3>
+
+<div class="sol" id="q11">
+<div class="sn">Q11. Gauss–Jordan inverse of a \(3\times3\) matrix</div>
+<div class="ans">\(|A|=-1\), \(\displaystyle A^{-1}=\begin{bmatrix}8&-1&-3\\-5&1&2\\10&-1&-4\end{bmatrix}\).</div>
+<p><b>Step 1 — Form the augmented matrix.</b></p>
+\[
+\left[\begin{array}{ccc|ccc}
+2&1&-1&1&0&0\\
+0&2&1&0&1&0\\
+5&2&-3&0&0&1
+\end{array}\right].
+\]
+<p><b>Step 2 — Reduce the left block to \(I\).</b> The operations are: \(R_1\to\frac12R_1\); \(R_3\to R_3-5R_1\); \(R_2\to\frac12R_2\); \(R_3\to R_3+\frac12R_2\); \(R_3\to-4R_3\); then clear upwards with \(R_2\to R_2-\frac12R_3\), \(R_1\to R_1+\frac12R_3\), \(R_1\to R_1-\frac12R_2\). The result is</p>
+\[
+\left[\begin{array}{ccc|ccc}
+1&0&0&8&-1&-3\\
+0&1&0&-5&1&2\\
+0&0&1&10&-1&-4
+\end{array}\right].
+\]
+<p><b>Step 3 — Read off the inverse.</b></p>
+\[
+\boxed{A^{-1}=\begin{bmatrix}8&-1&-3\\-5&1&2\\10&-1&-4\end{bmatrix}.}
+\]
+<p><b>Check.</b> \(AA^{-1}=I\): the first row gives \((16-5-10,\ -2+1+1,\ -6+2+4)=(1,0,0)\), and the other rows are similar. Also \(|A|=-1\), consistent with the product of the pivots \(2\cdot2\cdot(-\frac14)\cdot(-4)\) after accounting for the row scalings.</p>
+</div>
+
+<div class="sol" id="q12">
+<div class="sn">Q12. Gauss–Jordan inverse of a \(3\times3\) matrix</div>
+<div class="ans">\(|A|=-3\), \(\displaystyle A^{-1}=\frac13\begin{bmatrix}1&-2&-1\\1&-5&2\\-3&12&0\end{bmatrix}\).</div>
+<p><b>Step 1 — Form \([A\mid I]\).</b></p>
+\[
+\left[\begin{array}{ccc|ccc}
+8&4&3&1&0&0\\
+2&1&1&0&1&0\\
+1&2&1&0&0&1
+\end{array}\right].
+\]
+<p><b>Step 2 — Reduce.</b> Use \(R_1\leftrightarrow R_3\), then \(R_2\to R_2-2R_1\), \(R_3\to R_3-8R_1\), \(R_2\to-\frac13R_2\), \(R_3\to R_3+12R_2\), \(R_3\to-R_3\), and finally clear above the pivots. The reduced augmented matrix is</p>
+\[
+\left[\begin{array}{ccc|ccc}
+1&0&0&\frac13&-\frac23&-\frac13\\[2pt]
+0&1&0&\frac13&-\frac53&\frac23\\[2pt]
+0&0&1&-1&4&0
+\end{array}\right].
+\]
+<p><b>Step 3 — Conclude.</b></p>
+\[
+\boxed{A^{-1}=\begin{bmatrix}\frac13&-\frac23&-\frac13\\[2pt]\frac13&-\frac53&\frac23\\[2pt]-1&4&0\end{bmatrix}.}
+\]
+<p><b>Check.</b> Multiply the first row of \(A\) by the first column of \(A^{-1}\): \(8(\frac13)+4(\frac13)+3(-1)=\frac{12}{3}-3=1\). The off-diagonal entries similarly vanish.</p>
+</div>
+
+<div class="sol" id="q13">
+<div class="sn">Q13. Gauss–Jordan inverse of a symmetric matrix</div>
+<div class="ans">\(|A|=27\), \(\displaystyle A^{-1}=\frac19\begin{bmatrix}-1&2&2\\2&-1&2\\2&2&-1\end{bmatrix}\).</div>
+<p><b>Step 1 — Observe the structure.</b> \(A=\begin{bmatrix}-1&2&2\\2&-1&2\\2&2&-1\end{bmatrix}=2J-3I\), where \(J\) is the \(3\times3\) matrix of all ones. Since \(J^2=3J\),</p>
+\[
+A^2=(2J-3I)^2=4J^2-12J+9I=12J-12J+9I=9I.
+\]
+<p>Therefore \(A^{-1}=\frac19A\). This is a legitimate shortcut, but we also record the Gauss–Jordan reduction as the question requests.</p>
+<p><b>Step 2 — Gauss–Jordan reduction.</b> Starting from \([A\mid I]\) and performing \(R_1\to-R_1\), \(R_2\to R_2-2R_1\), \(R_3\to R_3-2R_1\), \(R_2\to\frac13R_2\), \(R_3\to R_3-6R_2\), \(R_3\to-\frac19R_3\), then clearing above, gives</p>
+\[
+\left[\begin{array}{ccc|ccc}
+1&0&0&-\frac19&\frac29&\frac29\\[2pt]
+0&1&0&\frac29&-\frac19&\frac29\\[2pt]
+0&0&1&\frac29&\frac29&-\frac19
+\end{array}\right].
+\]
+<p><b>Step 3 — Conclude.</b></p>
+\[
+\boxed{A^{-1}=\frac19\begin{bmatrix}-1&2&2\\2&-1&2\\2&2&-1\end{bmatrix}.}
+\]
+<p><b>Check.</b> \(A^2=9I\) gives \(A\cdot\frac19A=I\) immediately.</p>
+</div>
+
+<div class="sol" id="q14">
+<div class="sn">Q14. Gauss–Jordan inverse of a \(3\times3\) matrix</div>
+<div class="ans">\(|A|=-2\), \(\displaystyle A^{-1}=\frac12\begin{bmatrix}1&-1&1\\-8&6&-2\\5&-3&1\end{bmatrix}\).</div>
+<p><b>Step 1 — Form \([A\mid I]\).</b></p>
+\[
+\left[\begin{array}{ccc|ccc}
+0&1&2&1&0&0\\
+1&2&3&0&1&0\\
+3&1&1&0&0&1
+\end{array}\right].
+\]
+<p><b>Step 2 — Reduce.</b> Interchange \(R_1\leftrightarrow R_2\); then \(R_3\to R_3-3R_1\), \(R_3\to R_3+5R_2\), \(R_3\to\frac12R_3\), and clear above. The result is</p>
+\[
+\left[\begin{array}{ccc|ccc}
+1&0&0&\frac12&-\frac12&\frac12\\[2pt]
+0&1&0&-4&3&-1\\[2pt]
+0&0&1&\frac52&-\frac32&\frac12
+\end{array}\right].
+\]
+<p><b>Step 3 — Conclude.</b></p>
+\[
+\boxed{A^{-1}=\begin{bmatrix}\frac12&-\frac12&\frac12\\[2pt]-4&3&-1\\[2pt]\frac52&-\frac32&\frac12\end{bmatrix}.}
+\]
+<p><b>Check.</b> The determinant is \(-2\); the product of the pivots after the row scalings is consistent. Direct multiplication gives \(I\).</p>
+</div>
+
+<div class="sol" id="q15">
+<div class="sn">Q15. Adjoint, inverse and the matrix \(B\)</div>
+<div class="ans">\(\operatorname{adj}A=\begin{bmatrix}9&-2&-4\\1&2&-1\\-12&1&7\end{bmatrix}\), \(A^{-1}=\frac15\operatorname{adj}A\), \(B=\operatorname{diag}(1,2,1)\).</div>
+<p><b>Step 1 — Compute the determinant.</b> Expanding along the first row,</p>
+\[
+|A|=3(12-3)-2(4-5)+2(3-15)=27+2-24=5.
+\]
+<p><b>Step 2 — Compute the cofactors.</b></p>
+\[
+\begin{aligned}
+A_{11}&=9,&A_{12}&=1,&A_{13}&=-12,\\
+A_{21}&=-2,&A_{22}&=2,&A_{23}&=1,\\
+A_{31}&=-4,&A_{32}&=-1,&A_{33}&=7.
+\end{aligned}
+\]
+<p>The adjoint is the transpose of the cofactor matrix:</p>
+\[
+\operatorname{adj}A=\begin{bmatrix}9&-2&-4\\1&2&-1\\-12&1&7\end{bmatrix}.
+\]
+<p><b>Step 3 — Inverse.</b></p>
+\[
+A^{-1}=\frac{1}{|A|}\operatorname{adj}A
+=\frac15\begin{bmatrix}9&-2&-4\\1&2&-1\\-12&1&7\end{bmatrix}.
+\]
+<p><b>Step 4 — Find \(B\).</b> The equation \(AB=C\) gives \(B=A^{-1}C\). Instead of multiplying, compare columns. With</p>
+\[
+C=\begin{bmatrix}3&4&2\\1&6&1\\5&6&4\end{bmatrix},
+\]
+<p>the first column of \(C\) is \((3,1,5)^T\), which is exactly the first column of \(A\); the second column is \((4,6,6)^T=2(2,3,3)^T\), twice the second column of \(A\); the third column is \((2,1,4)^T\), the third column of \(A\). Therefore</p>
+\[
+C=A\begin{bmatrix}1&0&0\\0&2&0\\0&0&1\end{bmatrix},
+\qquad
+\boxed{B=\operatorname{diag}(1,2,1).}
+\]
+<p><b>Check.</b> \(A\operatorname{diag}(1,2,1)\) multiplies the second column of \(A\) by \(2\), leaving the other columns unchanged, which is exactly \(C\).</p>
+</div>
+
+<div class="sol" id="q16">
+<div class="sn">Q16. Verifying that a matrix is Hermitian</div>
+<div class="ans">\(A^{\theta}=A\).</div>
+<p>Let</p>
+\[
+A=\begin{bmatrix}3&7-4i&-2+5i\\7+4i&-2&3+i\\-2-5i&3-i&4\end{bmatrix}.
+\]
+<p><b>Step 1 — Check the diagonal.</b> The diagonal entries \(3,-2,4\) are real, as required.</p>
+<p><b>Step 2 — Compare each off-diagonal pair.</b> The \((i,j)\) entry of \(A^{\theta}\) is \(\overline{a_{ji}}\):</p>
+\[
+(A^{\theta})_{12}=\overline{a_{21}}=\overline{7+4i}=7-4i=a_{12},
+\]
+\[
+(A^{\theta})_{13}=\overline{a_{31}}=\overline{-2-5i}=-2+5i=a_{13},
+\]
+\[
+(A^{\theta})_{23}=\overline{a_{32}}=\overline{3-i}=3+i=a_{23}.
+\]
+<p>For a Hermitian matrix it is enough to check the upper triangle, because the lower triangle is then forced. All entries agree, so \(A^{\theta}=A\) and \(A\) is Hermitian.</p>
+</div>
+
+<div class="sol" id="q17">
+<div class="sn">Q17. Hermitian matrix and its skew-Hermitian multiple</div>
+<div class="ans">\(A^{\theta}=A\) and \((iA)^{\theta}=-iA\).</div>
+<p>Let</p>
+\[
+A=\begin{bmatrix}-1&2+i&5-3i\\2-i&7&5i\\5+3i&-5i&2\end{bmatrix}.
+\]
+<p><b>Step 1 — Show \(A\) is Hermitian.</b> The diagonal entries \(-1,7,2\) are real, and</p>
+\[
+\overline{a_{21}}=\overline{2-i}=2+i=a_{12},\quad
+\overline{a_{31}}=\overline{5+3i}=5-3i=a_{13},\quad
+\overline{a_{32}}=\overline{-5i}=5i=a_{23}.
+\]
+<p>Hence \(A^{\theta}=A\).</p>
+<p><b>Step 2 — Compute \(iA\).</b></p>
+\[
+iA=\begin{bmatrix}-i&-1+2i&3+5i\\1+2i&7i&-5\\-3+5i&5&2i\end{bmatrix}.
+\]
+<p><b>Step 3 — Show \(iA\) is skew-Hermitian.</b> The diagonal entries \(-i,7i,2i\) are purely imaginary. Taking the conjugate transpose,</p>
+\[
+(iA)^{\theta}=
+\begin{bmatrix}i&1-2i&-3-5i\\-1-2i&-7i&5\\3-5i&-5&-2i\end{bmatrix}
+=-iA.
+\]
+<p>Therefore \(iA\) is skew-Hermitian. This is the general rule: multiplying a Hermitian matrix by \(i\) produces a skew-Hermitian matrix, and vice versa.</p>
+</div>
+
+<div class="sol" id="q18">
+<div class="sn">Q18. Verifying unitarity (a Hermitian unitary matrix)</div>
+<div class="ans">\(U^{\theta}U=I\).</div>
+<p>Let \(U=\dfrac{1}{\sqrt3}\begin{bmatrix}1&1+i\\1-i&-1\end{bmatrix}\).</p>
+<p><b>Step 1 — Compute \(U^{\theta}\).</b> Conjugating and transposing,</p>
+\[
+U^{\theta}=\frac{1}{\sqrt3}\begin{bmatrix}1&1+i\\1-i&-1\end{bmatrix}=U.
+\]
+<p>So \(U\) is Hermitian.</p>
+<p><b>Step 2 — Compute \(U^2\).</b></p>
+\[
+U^2=\frac13\begin{bmatrix}1&1+i\\1-i&-1\end{bmatrix}^2
+=\frac13\begin{bmatrix}1+(1+i)(1-i)&(1+i)-(1+i)\\(1-i)-(1-i)&(1-i)(1+i)+1\end{bmatrix}
+=\frac13\begin{bmatrix}3&0\\0&3\end{bmatrix}=I.
+\]
+<p><b>Step 3 — Conclude.</b> Since \(U^{\theta}=U\), \(U^{\theta}U=U^2=I\). Hence \(U\) is unitary (and also an involution). Its eigenvalues are \(\pm1\), both of modulus \(1\).</p>
+</div>
+
+<div class="sol" id="q19">
+<div class="sn">Q19. Verifying unitarity by direct multiplication</div>
+<div class="ans">\(U^{\theta}U=I\).</div>
+<p>Let \(U=\dfrac13\begin{bmatrix}2+i&2i\\2i&2-i\end{bmatrix}\).</p>
+<p><b>Step 1 — Compute \(U^{\theta}\).</b></p>
+\[
+U^{\theta}=\frac13\begin{bmatrix}2-i&-2i\\-2i&2+i\end{bmatrix}.
+\]
+<p><b>Step 2 — Multiply \(U^{\theta}U\).</b></p>
+\[
+U^{\theta}U=\frac19
+\begin{bmatrix}
+(2-i)(2+i)+(-2i)(2i)&(2-i)(2i)+(-2i)(2-i)\\
+(-2i)(2+i)+(2+i)(2i)&(-2i)(2i)+(2+i)(2-i)
+\end{bmatrix}.
+\]
+<p>Now \((2-i)(2+i)=5\), \((-2i)(2i)=4\), and the off-diagonal entries are \((4i+2)+(-4i-2)=0\). Hence</p>
+\[
+U^{\theta}U=\frac19\begin{bmatrix}9&0\\0&9\end{bmatrix}=I.
+\]
+<p><b>Step 3 — Conclude.</b> Therefore \(U\) is unitary. Equivalently, its two columns are orthonormal under the complex inner product.</p>
+</div>
+
+<div class="sol" id="q20">
+<div class="sn">Q20. A parametrised unitary matrix</div>
+<div class="ans">\(UU^{\theta}=(\alpha^2+\beta^2+\gamma^2+\delta^2)I\); hence \(U\) is unitary when the sum equals \(1\).</div>
+<p>Let</p>
+\[
+U=\begin{bmatrix}\alpha+i\gamma&-\beta+i\delta\\\beta+i\delta&\alpha-i\gamma\end{bmatrix}.
+\]
+<p><b>Step 1 — Compute \(U^{\theta}\).</b></p>
+\[
+U^{\theta}=\begin{bmatrix}\alpha-i\gamma&\beta-i\delta\\-\beta-i\delta&\alpha+i\gamma\end{bmatrix}.
+\]
+<p><b>Step 2 — Multiply.</b> The \((1,1)\) entry is</p>
+\[
+(\alpha+i\gamma)(\alpha-i\gamma)+(-\beta+i\delta)(-\beta-i\delta)
+=(\alpha^2+\gamma^2)+(\beta^2+\delta^2).
+\]
+<p>The \((2,2)\) entry is the same sum. The \((1,2)\) entry is</p>
+\[
+(\alpha+i\gamma)(\beta-i\delta)+(-\beta+i\delta)(\alpha+i\gamma)
+=(\alpha+i\gamma)\big[(\beta-i\delta)+(-\beta+i\delta)\big]=0.
+\]
+<p>The \((2,1)\) entry is also \(0\). Hence</p>
+\[
+UU^{\theta}=(\alpha^2+\beta^2+\gamma^2+\delta^2)I.
+\]
+<p><b>Step 3 — Conclude.</b> If \(\alpha^2+\beta^2+\gamma^2+\delta^2=1\), then \(UU^{\theta}=I\), so \(U\) is unitary. Conversely, unitarity forces the sum to be \(1\).</p>
+</div>
+
+<div class="sol" id="q21">
+<div class="sn">Q21. Expressing a matrix as \(P+iQ\)</div>
+<div class="ans">\(P=\begin{bmatrix}0&2&1\\-2&0&0\\-1&0&0\end{bmatrix}\) (real skew-symmetric), \(Q=\begin{bmatrix}2&1&-1\\1&-1&3\\-1&3&0\end{bmatrix}\) (real symmetric).</div>
+<p><b>Step 1 — Take real and imaginary parts entry by entry.</b> For</p>
+\[
+A=\begin{bmatrix}2i&2+i&1-i\\-2+i&-i&3i\\-1-i&3i&0\end{bmatrix},
+\]
+<p>the real part is</p>
+\[
+P=\operatorname{Re}A=\begin{bmatrix}0&2&1\\-2&0&0\\-1&0&0\end{bmatrix},
+\]
+<p>and the imaginary part is</p>
+\[
+Q=\operatorname{Im}A=\begin{bmatrix}2&1&-1\\1&-1&3\\-1&3&0\end{bmatrix}.
+\]
+<p><b>Step 2 — Verify the symmetries.</b> \(P^{T}=-P\), so \(P\) is real skew-symmetric. \(Q^{T}=Q\), so \(Q\) is real symmetric.</p>
+<p><b>Step 3 — Verify the decomposition.</b> \(P+iQ\) reproduces each entry: for example, the \((1,2)\) entry is \(2+i(1)=2+i\), and the \((2,1)\) entry is \(-2+i(1)=-2+i\). Hence \(A=P+iQ\).</p>
+<p><b>Observation.</b> \(A^{\theta}=-A\), so \(A\) is skew-Hermitian. For a skew-Hermitian matrix the real part is always skew-symmetric and the imaginary part is always symmetric.</p>
+</div>
+
+<div class="sol" id="q22">
+<div class="sn">Q22. Inverse of the Fourier matrix</div>
+<div class="ans">\(S^{-1}=\frac13\overline{S}\).</div>
+<p>Let \(\omega=e^{2\pi i/3}\), so \(\omega^3=1\), \(1+\omega+\omega^2=0\), and \(\overline{\omega}=\omega^2\). Let</p>
+\[
+S=\begin{bmatrix}1&1&1\\1&\omega^2&\omega\\1&\omega&\omega^2\end{bmatrix}.
+\]
+<p><b>Step 1 — Compute \(S\overline{S}\).</b> The \((i,j)\) entry is the dot product of row \(i\) of \(S\) with row \(j\) of \(S\) conjugated. For the diagonal entries, each row has entries of modulus \(1\), so the dot product is \(1+1+1=3\). For the off-diagonal entries, use \(1+\omega+\omega^2=0\). For example,</p>
+\[
+(S\overline{S})_{12}=1\cdot1+1\cdot\omega+1\cdot\omega^2=0,
+\]
+\[
+(S\overline{S})_{23}=1\cdot1+\omega^2\cdot\omega^2+\omega\cdot\omega=1+\omega^4+\omega^2=1+\omega+\omega^2=0.
+\]
+<p>All off-diagonal entries vanish by the same identity, so</p>
+\[
+S\overline{S}=3I_3.
+\]
+<p><b>Step 2 — Conclude.</b> Divide by \(3\):</p>
+\[
+S\left(\frac13\overline{S}\right)=I_3
+\quad\Longrightarrow\quad
+\boxed{S^{-1}=\frac13\overline{S}.}
+\]
+<p>Equivalently, \(\frac{1}{\sqrt3}S\) is unitary.</p>
+</div>
+
+<div class="sol" id="q23">
+<div class="sn">Q23. Unique Hermitian decomposition of a square matrix</div>
+<div class="ans">\(A=P+iQ\) with \(P=\frac{A+A^{\theta}}2\), \(Q=\frac{A-A^{\theta}}{2i}\), both Hermitian; the decomposition is unique.</div>
+<p><b>Step 1 — Define \(P\) and \(Q\).</b> For any square complex matrix \(A\), set</p>
+\[
+P=\frac{A+A^{\theta}}{2},\qquad Q=\frac{A-A^{\theta}}{2i}.
+\]
+<p><b>Step 2 — Show \(P\) and \(Q\) are Hermitian.</b></p>
+\[
+P^{\theta}=\frac{A^{\theta}+A}{2}=P,
+\]
+<p>and, since \(\overline{2i}=-2i\),</p>
+\[
+Q^{\theta}=\frac{A^{\theta}-A}{\overline{2i}}
+=\frac{A^{\theta}-A}{-2i}
+=\frac{A-A^{\theta}}{2i}=Q.
+\]
+<p>So both are Hermitian.</p>
+<p><b>Step 3 — Show \(A=P+iQ\).</b></p>
+\[
+P+iQ=\frac{A+A^{\theta}}2+i\cdot\frac{A-A^{\theta}}{2i}
+=\frac{A+A^{\theta}}2+\frac{A-A^{\theta}}2=A.
+\]
+<p><b>Step 4 — Prove uniqueness.</b> Suppose \(A=P+iQ\) with \(P,Q\) Hermitian. Then</p>
+\[
+A^{\theta}=P^{\theta}+\overline{i}Q^{\theta}=P-iQ.
+\]
+<p>Adding and subtracting the two equations,</p>
+\[
+P=\frac{A+A^{\theta}}2,\qquad Q=\frac{A-A^{\theta}}{2i}.
+\]
+<p>These are exactly the formulas above, so the decomposition is unique.</p>
+</div>

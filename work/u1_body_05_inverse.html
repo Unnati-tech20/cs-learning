@@ -1,0 +1,185 @@
+<h2 id="s4">4. Gauss–Jordan Method for the Inverse</h2>
+
+<p>The adjoint formula \(A^{-1}=\frac{1}{|A|}\operatorname{adj}A\) is excellent for \(2\times2\) and \(3\times3\) matrices, but it becomes brutal for \(4\times4\) and useless when a parameter is present. The Gauss–Jordan method avoids determinants altogether and produces the inverse (or proves that none exists) in one systematic sweep.</p>
+
+<h3>4.1 The algorithm</h3>
+
+<div class="box method">
+<div class="boxtitle">Gauss–Jordan inverse algorithm</div>
+<ol style="margin-bottom:0;">
+<li>Write the augmented matrix \([A\mid I]\) of order \(n\times 2n\).</li>
+<li>Apply elementary <b>row</b> operations to the whole matrix, aiming to turn the left block into \(I\).</li>
+<li>If the left block becomes \(I\), the right block is \(A^{-1}\): \([A\mid I]\sim[I\mid A^{-1}]\).</li>
+<li>If a row of the left block becomes entirely zero before \(I\) is reached, then \(A\) is singular and \(A^{-1}\) does not exist.</li>
+</ol>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">Why the method works</div>
+<p>Every elementary row operation is left-multiplication by an invertible elementary matrix \(E_i\). A sequence of operations that reduces \(A\) to \(I\) therefore corresponds to a product \(E=E_k\cdots E_1\) with</p>
+\[
+EA=I.
+\]
+<p>Multiplying on the right by \(A^{-1}\) gives \(E=A^{-1}\). Applying the <i>same</i> sequence to the identity block produces</p>
+\[
+E\,I=E=A^{-1}.
+\]
+<p style="margin-bottom:0;">This is exactly why the right-hand block turns into the inverse. It also shows that the method fails precisely when no such \(E\) exists, i.e. when \(A\) is singular.</p>
+</div>
+
+<div class="box method">
+<div class="boxtitle">The \(2\times2\) shortcut (for comparison)</div>
+\[
+\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix},\qquad ad-bc\ne0.
+\]
+<p style="margin-bottom:0;">Use this when \(n=2\); use Gauss–Jordan for \(n\ge3\), especially when the entries are large or symbolic.</p>
+</div>
+
+<div class="example">
+<div class="exhead">Example 4.1 — A complete Gauss–Jordan inversion</div>
+<div class="exbody">
+<p>Find the inverse of \(A=\begin{bmatrix}2&1&-1\\0&2&1\\5&2&-3\end{bmatrix}\) by the Gauss–Jordan method.</p>
+<p class="sol-label">Solution</p>
+<p>Form \([A\mid I]\) and reduce:</p>
+\[
+\left[\begin{array}{ccc|ccc}
+2&1&-1&1&0&0\\
+0&2&1&0&1&0\\
+5&2&-3&0&0&1
+\end{array}\right]
+\xrightarrow{R_1\to\frac12R_1}
+\left[\begin{array}{ccc|ccc}
+1&\tfrac12&-\tfrac12&\tfrac12&0&0\\
+0&2&1&0&1&0\\
+5&2&-3&0&0&1
+\end{array}\right]
+\]
+\[
+\xrightarrow{R_3\to R_3-5R_1}
+\left[\begin{array}{ccc|ccc}
+1&\tfrac12&-\tfrac12&\tfrac12&0&0\\
+0&2&1&0&1&0\\
+0&-\tfrac12&-\tfrac12&-\tfrac52&0&1
+\end{array}\right]
+\xrightarrow{R_2\to\frac12R_2}
+\left[\begin{array}{ccc|ccc}
+1&\tfrac12&-\tfrac12&\tfrac12&0&0\\
+0&1&\tfrac12&0&\tfrac12&0\\
+0&-\tfrac12&-\tfrac12&-\tfrac52&0&1
+\end{array}\right]
+\]
+\[
+\xrightarrow{R_3\to R_3+\frac12R_2}
+\left[\begin{array}{ccc|ccc}
+1&\tfrac12&-\tfrac12&\tfrac12&0&0\\
+0&1&\tfrac12&0&\tfrac12&0\\
+0&0&-\tfrac14&-\tfrac52&\tfrac14&1
+\end{array}\right]
+\xrightarrow{R_3\to-4R_3}
+\left[\begin{array}{ccc|ccc}
+1&\tfrac12&-\tfrac12&\tfrac12&0&0\\
+0&1&\tfrac12&0&\tfrac12&0\\
+0&0&1&10&-1&-4
+\end{array}\right].
+\]
+<p>Now clear upwards:</p>
+\[
+\xrightarrow[R_1\to R_1+\frac12R_3]{R_2\to R_2-\frac12R_3}
+\left[\begin{array}{ccc|ccc}
+1&\tfrac12&0&\tfrac{11}{2}&-\tfrac12&-2\\[2pt]
+0&1&0&-5&1&2\\[2pt]
+0&0&1&10&-1&-4
+\end{array}\right]
+\xrightarrow{R_1\to R_1-\frac12R_2}
+\left[\begin{array}{ccc|ccc}
+1&0&0&8&-1&-3\\
+0&1&0&-5&1&2\\
+0&0&1&10&-1&-4
+\end{array}\right].
+\]
+<p style="margin-bottom:0;">Hence</p>
+\[
+\boxed{A^{-1}=\begin{bmatrix}8&-1&-3\\-5&1&2\\10&-1&-4\end{bmatrix}.}
+\]
+<p style="margin-bottom:0;"><b>Check.</b> The first row of \(AA^{-1}\) is \((16-5-10,\ -2+1+1,\ -6+2+4)=(1,0,0)\); the other rows similarly give \((0,1,0)\) and \((0,0,1)\).</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 4.2 — Recognising a singular matrix</div>
+<div class="exbody">
+<p>Try to invert \(A=\begin{bmatrix}1&2&3\\2&4&6\\1&1&1\end{bmatrix}\).</p>
+<p class="sol-label">Solution</p>
+\[
+\left[\begin{array}{ccc|ccc}
+1&2&3&1&0&0\\
+2&4&6&0&1&0\\
+1&1&1&0&0&1
+\end{array}\right]
+\xrightarrow[R_3\to R_3-R_1]{R_2\to R_2-2R_1}
+\left[\begin{array}{ccc|ccc}
+1&2&3&1&0&0\\
+0&0&0&-2&1&0\\
+0&-1&-2&-1&0&1
+\end{array}\right].
+\]
+<p style="margin-bottom:0;">The second row of the left block is entirely zero, and no row operation can restore a pivot there. The matrix is singular (\(|A|=0\)), so \(A^{-1}\) does not exist. In an exam, stop and state this explicitly — do not continue manipulating the augmented columns.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 4.3 — Inverse with a parameter</div>
+<div class="exbody">
+<p>For which \(k\) is \(A=\begin{bmatrix}1&1&1\\1&k&1\\1&1&k\end{bmatrix}\) invertible? Find \(A^{-1}\) when it exists.</p>
+<p class="sol-label">Solution</p>
+<p>Compute \(|A|=(k-1)^2\) (expand, or subtract row 1 from rows 2 and 3). Thus \(A\) is invertible exactly when \(k\ne1\). For \(k\ne1\), reduce \([A\mid I]\):</p>
+\[
+\left[\begin{array}{ccc|ccc}
+1&1&1&1&0&0\\
+1&k&1&0&1&0\\
+1&1&k&0&0&1
+\end{array}\right]
+\sim
+\left[\begin{array}{ccc|ccc}
+1&1&1&1&0&0\\
+0&k-1&0&-1&1&0\\
+0&0&k-1&-1&0&1
+\end{array}\right].
+\]
+<p>Divide row 2 by \(k-1\) and row 3 by \(k-1\), then subtract both from row 1:</p>
+\[
+\sim
+\left[\begin{array}{ccc|ccc}
+1&0&0&1+\frac{2}{k-1}&-\frac{1}{k-1}&-\frac{1}{k-1}\\[2pt]
+0&1&0&-\frac{1}{k-1}&\frac{1}{k-1}&0\\[2pt]
+0&0&1&-\frac{1}{k-1}&0&\frac{1}{k-1}
+\end{array}\right].
+\]
+<p style="margin-bottom:0;">Therefore, for \(k\ne1\),</p>
+\[
+A^{-1}=\frac{1}{k-1}
+\begin{bmatrix}k+1&-1&-1\\-1&1&0\\-1&0&1\end{bmatrix}.
+\]
+<p style="margin-bottom:0;">At \(k=1\), all three rows of \(A\) are \((1,1,1)\), so the rank is \(1\) and the matrix is singular. This example shows the practical rule for parameters: reduce first, and only divide by \(k-1\) after stating \(k\ne1\).</p>
+</div>
+</div>
+
+<div class="box exam">
+<div class="boxtitle">Inverse — exam traps</div>
+<ul style="margin-bottom:0;">
+<li>Row operations only. Column operations on \([A\mid I]\) do <b>not</b> produce the inverse.</li>
+<li>Do not stop at an upper-triangular left block; you must reach \(I\) (or use back-substitution deliberately, which is a different method).</li>
+<li>A zero row on the left means singular — but a zero <i>column</i> is not the same test; keep reducing.</li>
+<li>Always multiply \(AA^{-1}\) once at the end. One wrong sign in a row operation is invisible otherwise.</li>
+<li>If the question says “find the inverse, if it exists”, the phrase is a hint that the matrix may be singular. Check the determinant first when it is cheap.</li>
+</ul>
+</div>
+
+<div class="qbank">
+<div class="qhead">Practice Questions — Set 4 (Gauss–Jordan inverse)</div>
+<div class="q"><span class="qn">Q11.</span> Use the Gauss–Jordan method to find the inverse of \(\begin{bmatrix}2&1&-1\\0&2&1\\5&2&-3\end{bmatrix}\). <span class="src">Grewal, 42e, p. 40, Problems 2.4, Q7(i)</span></div>
+<div class="q"><span class="qn">Q12.</span> Use the Gauss–Jordan method to find the inverse of \(\begin{bmatrix}8&4&3\\2&1&1\\1&2&1\end{bmatrix}\). <span class="src">Grewal, p. 40, Problems 2.4, Q7(ii)</span></div>
+<div class="q"><span class="qn">Q13.</span> Use the Gauss–Jordan method to find the inverse of \(\begin{bmatrix}-1&2&2\\2&-1&2\\2&2&-1\end{bmatrix}\). <span class="src">Grewal, p. 40, Problems 2.4, Q7(iii)</span></div>
+<div class="q"><span class="qn">Q14.</span> Use the Gauss–Jordan method to find the inverse of \(\begin{bmatrix}0&1&2\\1&2&3\\3&1&1\end{bmatrix}\). <span class="src">Grewal, p. 40, Problems 2.4, Q7(iv)</span></div>
+<div class="q"><span class="qn">Q15.</span> If \(A=\begin{bmatrix}3&2&2\\1&3&1\\5&3&4\end{bmatrix}\), find \(\operatorname{adj}A\) and \(A^{-1}\). Hence find the matrix \(B\) such that \(AB=\begin{bmatrix}3&4&2\\1&6&1\\5&6&4\end{bmatrix}\). <span class="src">Grewal, p. 35, Problems 2.3, Q5</span></div>
+</div>

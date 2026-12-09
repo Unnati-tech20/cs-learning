@@ -1,0 +1,195 @@
+<h2 id="s1">1. Matrices and Determinants — Toolkit</h2>
+
+<p>Everything in this unit is built from a small set of definitions. Learn them once, precisely, and the rest of the unit becomes arithmetic.</p>
+
+<h3>1.1 Matrices and special types</h3>
+
+<div class="box def">
+<div class="boxtitle">Definition — matrix</div>
+<p>A matrix of order \(m\times n\) is a rectangular array of \(mn\) numbers arranged in \(m\) rows and \(n\) columns:</p>
+\[
+A=\begin{bmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&\ddots&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}
+\end{bmatrix}=(a_{ij})_{m\times n}.
+\]
+<p style="margin-bottom:0;">The entry \(a_{ij}\) lies in row \(i\), column \(j\). If \(m=n\), \(A\) is <b>square</b> of order \(n\).</p>
+</div>
+
+<table class="tight">
+<tr><th style="width:27%;">Type</th><th>Defining property</th><th style="width:30%;">Example</th></tr>
+<tr><td>Diagonal</td><td>\(a_{ij}=0\) for \(i\ne j\)</td><td>\(\operatorname{diag}(2,-1,5)\)</td></tr>
+<tr><td>Scalar</td><td>Diagonal with all diagonal entries equal</td><td>\(3I_3\)</td></tr>
+<tr><td>Identity \(I_n\)</td><td>\(a_{ii}=1,\ a_{ij}=0\ (i\ne j)\)</td><td>\(I_3\)</td></tr>
+<tr><td>Upper triangular</td><td>\(a_{ij}=0\) for \(i>j\)</td><td>\(\begin{bmatrix}1&2\\0&3\end{bmatrix}\)</td></tr>
+<tr><td>Lower triangular</td><td>\(a_{ij}=0\) for \(i<j\)</td><td>\(\begin{bmatrix}1&0\\4&3\end{bmatrix}\)</td></tr>
+<tr><td>Symmetric</td><td>\(A^{T}=A\)</td><td>\(\begin{bmatrix}1&2\\2&3\end{bmatrix}\)</td></tr>
+<tr><td>Skew-symmetric</td><td>\(A^{T}=-A\) (so \(a_{ii}=0\))</td><td>\(\begin{bmatrix}0&2\\-2&0\end{bmatrix}\)</td></tr>
+<tr><td>Orthogonal</td><td>\(AA^{T}=A^{T}A=I\)</td><td>\(\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}\)</td></tr>
+<tr><td>Idempotent</td><td>\(A^{2}=A\)</td><td>\(\begin{bmatrix}1&0\\0&0\end{bmatrix}\)</td></tr>
+<tr><td>Nilpotent</td><td>\(A^{k}=0\) for some \(k\ge1\)</td><td>\(\begin{bmatrix}0&1\\0&0\end{bmatrix}\)</td></tr>
+<tr><td>Involutory</td><td>\(A^{2}=I\)</td><td>\(\begin{bmatrix}0&1\\1&0\end{bmatrix}\)</td></tr>
+</table>
+
+<div class="box def">
+<div class="boxtitle">Transpose, conjugate, conjugate transpose</div>
+<p>For \(A=(a_{ij})\):</p>
+<ul style="margin-bottom:0;">
+<li><b>Transpose</b> \(A^{T}=(a_{ji})\): interchange rows and columns.</li>
+<li><b>Conjugate</b> \(\overline{A}=(\overline{a_{ij}})\): replace every entry by its complex conjugate.</li>
+<li><b>Conjugate transpose</b> \(A^{\theta}=(\overline{A})^{T}=\overline{A^{T}}\), also written \(A^{*}\) or \(A^{H}\).</li>
+</ul>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">Algebra of transposes</div>
+\[
+(A+B)^{T}=A^{T}+B^{T},\qquad (kA)^{T}=kA^{T},\qquad (AB)^{T}=B^{T}A^{T},\qquad (A^{T})^{T}=A.
+\]
+<p style="margin-bottom:0;">The reversal in \((AB)^{T}=B^{T}A^{T}\) is the single most common source of lost marks. The same reversal holds for the conjugate transpose: \((AB)^{\theta}=B^{\theta}A^{\theta}\), and for inverses: \((AB)^{-1}=B^{-1}A^{-1}\).</p>
+</div>
+
+<h3>1.2 Determinants</h3>
+
+<div class="box def">
+<div class="boxtitle">Determinant and cofactor</div>
+<p>For a square matrix \(A=(a_{ij})\), the determinant is written \(|A|\) or \(\det A\). For \(2\times2\),</p>
+\[
+\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc.
+\]
+<p>For \(n\ge3\), the <b>cofactor</b> of \(a_{ij}\) is</p>
+\[
+A_{ij}=(-1)^{i+j}M_{ij},
+\]
+<p style="margin-bottom:0;">where \(M_{ij}\) is the determinant of the \((n-1)\times(n-1)\) matrix obtained by deleting row \(i\) and column \(j\). Laplace expansion along row \(i\) gives \(|A|=\sum_{j=1}^{n}a_{ij}A_{ij}\).</p>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">Properties of determinants (used constantly)</div>
+<ol style="margin-bottom:0;">
+<li>\(|A^{T}|=|A|\); a determinant is unchanged if rows and columns are interchanged.</li>
+<li>Interchanging two rows (or columns) changes the sign: \(|A'|=-|A|\).</li>
+<li>If two rows (or columns) are identical or proportional, \(|A|=0\).</li>
+<li>Multiplying one row by \(k\) multiplies the determinant by \(k\); hence \(|kA|=k^{n}|A|\) for an \(n\times n\) matrix.</li>
+<li>Adding a multiple of one row to another does not change the determinant.</li>
+<li>\(|AB|=|A|\,|B|\). In particular \(|A^{m}|=|A|^{m}\) and \(|A^{-1}|=1/|A|\).</li>
+<li>If a row (or column) is entirely zero, \(|A|=0\).</li>
+<li>For a triangular or diagonal matrix, \(|A|=a_{11}a_{22}\cdots a_{nn}\).</li>
+</ol>
+</div>
+
+<h3>1.3 Adjoint and inverse</h3>
+
+<div class="box def">
+<div class="boxtitle">Adjoint</div>
+<p style="margin-bottom:0;">The adjoint of a square matrix \(A\) is the transpose of the matrix of cofactors:</p>
+\[
+\operatorname{adj}A=
+\begin{bmatrix}
+A_{11}&A_{21}&\cdots&A_{n1}\\
+A_{12}&A_{22}&\cdots&A_{n2}\\
+\vdots&\vdots&\ddots&\vdots\\
+A_{1n}&A_{2n}&\cdots&A_{nn}
+\end{bmatrix}.
+\]
+</div>
+
+<div class="box thm">
+<div class="boxtitle">The fundamental identity and the inverse formula</div>
+\[
+A\,(\operatorname{adj}A)=(\operatorname{adj}A)\,A=|A|\,I_n.
+\]
+<p>Therefore, if \(|A|\ne0\),</p>
+\[
+\boxed{\,A^{-1}=\frac{1}{|A|}\operatorname{adj}A\,}
+\]
+<p style="margin-bottom:0;">and \(A\) is called <b>non-singular</b>. If \(|A|=0\), \(A\) is <b>singular</b> and has no inverse. Also useful: \(|\operatorname{adj}A|=|A|^{\,n-1}\) and \(\operatorname{adj}(AB)=(\operatorname{adj}B)(\operatorname{adj}A)\).</p>
+</div>
+
+<div class="box method">
+<div class="boxtitle">The \(2\times2\) shortcut (memorise)</div>
+\[
+\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix},\qquad ad-bc\ne0.
+\]
+<p style="margin-bottom:0;">Swap the diagonal entries, change the signs of the off-diagonal entries, divide by the determinant.</p>
+</div>
+
+<div class="example">
+<div class="exhead">Example 1.1 — Determinant, adjoint and inverse of a \(3\times3\) matrix</div>
+<div class="exbody">
+<p>For \(A=\begin{bmatrix}1&2&3\\2&3&1\\3&1&2\end{bmatrix}\), find \(|A|\), \(\operatorname{adj}A\) and \(A^{-1}\). Verify \(A(\operatorname{adj}A)=|A|I\).</p>
+<p class="sol-label">Solution</p>
+<p>Expand along the first row:</p>
+\[
+|A|=1\begin{vmatrix}3&1\\1&2\end{vmatrix}-2\begin{vmatrix}2&1\\3&2\end{vmatrix}+3\begin{vmatrix}2&3\\3&1\end{vmatrix}
+=1(6-1)-2(4-3)+3(2-9)=5-2-21=-18.
+\]
+<p>The nine cofactors are</p>
+\[
+\begin{aligned}
+A_{11}&=5,& A_{12}&=-1,& A_{13}&=-7,\\
+A_{21}&=-1,& A_{22}&=-7,& A_{23}&=5,\\
+A_{31}&=-7,& A_{32}&=5,& A_{33}&=-1.
+\end{aligned}
+\]
+<p>Transposing the cofactor matrix,</p>
+\[
+\operatorname{adj}A=\begin{bmatrix}5&-1&-7\\-1&-7&5\\-7&5&-1\end{bmatrix},
+\qquad
+A^{-1}=-\frac{1}{18}\begin{bmatrix}5&-1&-7\\-1&-7&5\\-7&5&-1\end{bmatrix}.
+\]
+<p><b>Check.</b> The first row of \(A(\operatorname{adj}A)\) is</p>
+\[
+\big(1(5)+2(-1)+3(-7),\ \ 1(-1)+2(-7)+3(5),\ \ 1(-7)+2(5)+3(-1)\big)=(-18,0,0).
+\]
+<p>Similarly the second row is \((0,-18,0)\) and the third is \((0,0,-18)\). Hence</p>
+\[
+A(\operatorname{adj}A)=-18I=|A|I,
+\]
+<p style="margin-bottom:0;">which confirms both the adjoint and the determinant.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 1.2 — Using determinant properties without expanding</div>
+<div class="exbody">
+<p>Evaluate \(\Delta=\begin{vmatrix}1&a&b+c\\1&b&c+a\\1&c&a+b\end{vmatrix}\).</p>
+<p class="sol-label">Solution</p>
+<p>Add column 2 to column 3. The new third column is \(a+b+c\) in every row:</p>
+\[
+\Delta=\begin{vmatrix}1&a&a+b+c\\1&b&a+b+c\\1&c&a+b+c\end{vmatrix}
+=(a+b+c)\begin{vmatrix}1&a&1\\1&b&1\\1&c&1\end{vmatrix}=0,
+\]
+<p style="margin-bottom:0;">because the first and third columns are identical. This is the standard “column-sum” trick: when every row has the same sum, add all columns into one and factor it out.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 1.3 — Symmetric + skew-symmetric decomposition</div>
+<div class="exbody">
+<p>Write \(A=\begin{bmatrix}3&-2&6\\2&7&-1\\5&4&0\end{bmatrix}\) as the sum of a symmetric and a skew-symmetric matrix.</p>
+<p class="sol-label">Solution</p>
+<p>Every square matrix splits uniquely as</p>
+\[
+A=\underbrace{\tfrac12(A+A^{T})}_{\text{symmetric}}+\underbrace{\tfrac12(A-A^{T})}_{\text{skew-symmetric}}.
+\]
+<p>Here</p>
+\[
+A+A^{T}=\begin{bmatrix}6&0&11\\0&14&3\\11&3&0\end{bmatrix},\qquad
+A-A^{T}=\begin{bmatrix}0&-4&1\\4&0&-5\\-1&5&0\end{bmatrix}.
+\]
+<p style="margin-bottom:0;">Hence \(A=\begin{bmatrix}3&0&11/2\\0&7&3/2\\11/2&3/2&0\end{bmatrix}+\begin{bmatrix}0&-2&1/2\\2&0&-5/2\\-1/2&5/2&0\end{bmatrix}\). Check: the first is symmetric, the second is skew-symmetric, and their sum is \(A\).</p>
+</div>
+</div>
+
+<div class="box exam">
+<div class="boxtitle">Exam traps in this section</div>
+<ul style="margin-bottom:0;">
+<li>\(|A+B|\ne|A|+|B|\). Never split a determinant across a sum of matrices.</li>
+<li>\((A+B)^{-1}\ne A^{-1}+B^{-1}\), and \((AB)^{-1}=B^{-1}A^{-1}\), not \(A^{-1}B^{-1}\).</li>
+<li>\(\operatorname{adj}A\) is the <b>transpose</b> of the cofactor matrix. Forgetting the transpose is the most common error in inverse questions.</li>
+<li>For \(n\times n\), \(|\operatorname{adj}A|=|A|^{n-1}\), not \(|A|^{n}\). For \(3\times3\): \(|\operatorname{adj}A|=|A|^{2}\).</li>
+</ul>
+</div>

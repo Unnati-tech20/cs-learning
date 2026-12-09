@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="package/dist/katex.min.css">
+<link rel="stylesheet" href="notes.css">
+<script src="package/dist/katex.min.js"></script>
+<script src="package/dist/contrib/auto-render.min.js"></script>
+</head><body>
+<div class="cover">
+  <div class="kicker">Engineering Mathematics · I</div>
+  <div class="rule"></div>
+  <div class="unit">UNIT 1</div>
+  <div class="title">Linear Algebra — I</div>
+  <div class="sub">Test page with definitions, theorems, examples, matrices and page breaks.</div>
+  <div class="meta">Subject code 100102 · B.Tech IT · Semester I</div>
+</div>
+
+<h2>1. Test section</h2>
+<p>Inline math \(A^{-1}=\frac{1}{|A|}\operatorname{adj}A\) and a display:</p>
+\[
+A=\begin{bmatrix}1&2&3\\4&5&6\\7&8&10\end{bmatrix},\qquad |A|=-3.
+\]
+<div class="box def"><div class="boxtitle">Definition</div>A matrix \(A\) is Hermitian if \(A^{\theta}=A\).</div>
+<div class="example"><div class="exhead">Example 1.1 — Rank by row reduction</div><div class="exbody">
+<p>Reduce and find rank.</p>
+\[
+\begin{bmatrix}1&2&3\\2&4&6\\1&1&1\end{bmatrix}\xrightarrow{R_2-2R_1}\begin{bmatrix}1&2&3\\0&0&0\\1&1&1\end{bmatrix}
+\]
+<p class="sol-label">Solution</p>
+<p>Hence rank is 2.</p>
+</div></div>
+<div class="qbank"><div class="qhead">Practice Questions</div>
+<div class="q"><span class="qn">Q1.</span> Find the rank of \(\begin{bmatrix}1&4&5\\2&6&8\\3&7&22\end{bmatrix}\).</div>
+</div>
+<div class="pagebreak"></div>
+<h2>2. Next section</h2>
+<p>Page two content.</p>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+document.fonts.ready.then(()=>{window.__katexDone=true;});
+</script>
+</body></html>

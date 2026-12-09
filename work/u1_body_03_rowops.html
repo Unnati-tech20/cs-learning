@@ -1,0 +1,154 @@
+<h2 id="s2">2. Elementary Row Operations and Echelon Form</h2>
+
+<p>This is the engine room of the unit. Almost every numerical question — rank, inverse, consistency, basis — is solved by the same three moves.</p>
+
+<h3>2.1 The three elementary operations</h3>
+
+<div class="box def">
+<div class="boxtitle">Definition — elementary row operations</div>
+<p>On a matrix \(A\) we may perform any of the following:</p>
+<ol style="margin-bottom:0;">
+<li><b>Interchange</b> two rows: \(R_i\leftrightarrow R_j\).</li>
+<li><b>Scale</b> a row by a non-zero number: \(R_i\to kR_i\), \(k\ne0\).</li>
+<li><b>Replace</b> a row by itself plus a multiple of another row: \(R_i\to R_i+kR_j\).</li>
+</ol>
+</div>
+
+<p>The same operations performed on columns are called elementary column operations. A matrix obtained from \(A\) by a sequence of elementary operations is said to be <b>equivalent</b> to \(A\), written \(A\sim B\).</p>
+
+<div class="box thm">
+<div class="boxtitle">Why the operations are legitimate</div>
+<p>Each operation is reversible, and its inverse is an operation of the same type:</p>
+\[
+(R_i\leftrightarrow R_j)^{-1}=(R_i\leftrightarrow R_j),\qquad
+(kR_i)^{-1}=\tfrac1k R_i,\qquad
+(R_i+kR_j)^{-1}=R_i-kR_j.
+\]
+<p style="margin-bottom:0;">Hence the set of solutions of \(AX=b\) is unchanged. Equivalently, every elementary row operation is left-multiplication by an invertible <b>elementary matrix</b> \(E\); since \(E\) is invertible, \(AX=b\) and \(EAX=Eb\) have exactly the same solutions.</p>
+</div>
+
+<div class="box def">
+<div class="boxtitle">Row echelon form (REF)</div>
+<p>A matrix is in row echelon form if:</p>
+<ol style="margin-bottom:0;">
+<li>all zero rows (if any) are at the bottom;</li>
+<li>the first non-zero entry of each non-zero row (its <b>pivot</b> or leading entry) lies strictly to the right of the pivot of the row above it;</li>
+<li>all entries below a pivot are zero.</li>
+</ol>
+</div>
+
+<div class="box def">
+<div class="boxtitle">Reduced row echelon form (RREF)</div>
+<p style="margin-bottom:0;">A REF is in <b>reduced</b> row echelon form if, in addition, every pivot equals \(1\) and every pivot column has zeros everywhere else (above as well as below the pivot). The RREF of a matrix is unique.</p>
+</div>
+
+<div class="box method">
+<div class="boxtitle">Gaussian elimination vs Gauss–Jordan</div>
+<ul style="margin-bottom:0;">
+<li><b>Gaussian elimination</b> stops at REF; then use back-substitution.</li>
+<li><b>Gauss–Jordan elimination</b> continues to RREF; the solution is then read off directly.</li>
+<li>Both are valid exam methods. Gauss–Jordan is safer for systems with parameters and is the method behind the inverse algorithm of §4.</li>
+</ul>
+</div>
+
+<div class="box thm">
+<div class="boxtitle">Rank from echelon form</div>
+<p style="margin-bottom:0;">The <b>rank</b> of a matrix is the number of non-zero rows in any row echelon form, equivalently the number of pivots. Elementary operations do not change the rank. (The full definition and proof are in §3.)</p>
+</div>
+
+<div class="example">
+<div class="exhead">Example 2.1 — Gaussian elimination with back-substitution</div>
+<div class="exbody">
+<p>Solve</p>
+\[
+x+y+z=6,\qquad 2x-y+z=3,\qquad x+2y-z=2.
+\]
+<p class="sol-label">Solution</p>
+<p>Form the augmented matrix and eliminate downwards:</p>
+\[
+\left[\begin{array}{ccc|c}1&1&1&6\\2&-1&1&3\\1&2&-1&2\end{array}\right]
+\xrightarrow[\;R_3\to R_3-R_1\;]{R_2\to R_2-2R_1}
+\left[\begin{array}{ccc|c}1&1&1&6\\0&-3&-1&-9\\0&1&-2&-4\end{array}\right]
+\]
+\[
+\xrightarrow{R_2\leftrightarrow R_3}
+\left[\begin{array}{ccc|c}1&1&1&6\\0&1&-2&-4\\0&-3&-1&-9\end{array}\right]
+\xrightarrow{R_3\to R_3+3R_2}
+\left[\begin{array}{ccc|c}1&1&1&6\\0&1&-2&-4\\0&0&-7&-21\end{array}\right].
+\]
+<p>Back-substitute:</p>
+\[
+-7z=-21\Rightarrow z=3;\qquad y-2(3)=-4\Rightarrow y=2;\qquad x+2+3=6\Rightarrow x=1.
+\]
+<p style="margin-bottom:0;">The unique solution is \((x,y,z)=(1,2,3)\). Substitution into the original equations confirms all three.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 2.2 — Reducing a \(4\times4\) matrix to RREF</div>
+<div class="exbody">
+<p>Reduce \(A=\begin{bmatrix}1&2&3&4\\2&5&7&9\\3&7&10&13\\1&1&1&1\end{bmatrix}\) to reduced row echelon form and state its rank.</p>
+<p class="sol-label">Solution</p>
+\[
+A\xrightarrow[R_3\to R_3-3R_1]{R_2\to R_2-2R_1,\ R_4\to R_4-R_1}
+\begin{bmatrix}1&2&3&4\\0&1&1&1\\0&1&1&1\\0&-1&-2&-3\end{bmatrix}
+\xrightarrow[R_3\to R_3-R_2]{R_4\to R_4+R_2}
+\begin{bmatrix}1&2&3&4\\0&1&1&1\\0&0&0&0\\0&0&-1&-2\end{bmatrix}.
+\]
+<p>Interchange \(R_3\leftrightarrow R_4\), multiply the new \(R_3\) by \(-1\), then clear above the pivots:</p>
+\[
+\sim\begin{bmatrix}1&2&3&4\\0&1&1&1\\0&0&1&2\\0&0&0&0\end{bmatrix}
+\xrightarrow[R_2\to R_2-R_3]{R_1\to R_1-3R_3}
+\begin{bmatrix}1&2&0&-2\\0&1&0&-1\\0&0&1&2\\0&0&0&0\end{bmatrix}
+\xrightarrow{R_1\to R_1-2R_2}
+\begin{bmatrix}1&0&0&0\\0&1&0&-1\\0&0&1&2\\0&0&0&0\end{bmatrix}.
+\]
+<p style="margin-bottom:0;">There are three pivots (columns 1, 2, 3), so \(\operatorname{rank}(A)=3\). The fourth column is non-pivot, which means the fourth variable is free; the RREF also tells us that column 4 equals \(-1\) times column 2 plus \(2\) times column 3.</p>
+</div>
+</div>
+
+<div class="example">
+<div class="exhead">Example 2.3 — The three possible outcomes in one glance</div>
+<div class="exbody">
+<p>(a) Solve \(x+y+2z=4,\ 2x+2y+4z=8,\ x-y=0\). &nbsp;(b) Solve \(x+y=2,\ 2x+2y=5\).</p>
+<p class="sol-label">Solution</p>
+<p><b>(a)</b> The augmented matrix is</p>
+\[
+\left[\begin{array}{ccc|c}1&1&2&4\\2&2&4&8\\1&-1&0&0\end{array}\right]
+\sim
+\left[\begin{array}{ccc|c}1&1&2&4\\0&-2&-2&-4\\0&0&0&0\end{array}\right]
+\sim
+\left[\begin{array}{ccc|c}1&0&1&2\\0&1&1&2\\0&0&0&0\end{array}\right].
+\]
+<p>Rank \(=2<3\), so there are infinitely many solutions. With \(z=t\),</p>
+\[
+x=2-t,\qquad y=2-t,\qquad z=t\quad(t\in\mathbb{R}).
+\]
+<p><b>(b)</b></p>
+\[
+\left[\begin{array}{cc|c}1&1&2\\2&2&5\end{array}\right]
+\xrightarrow{R_2\to R_2-2R_1}
+\left[\begin{array}{cc|c}1&1&2\\0&0&1\end{array}\right].
+\]
+<p style="margin-bottom:0;">The second row says \(0=1\), which is impossible. Hence there is <b>no solution</b>. In (a) the last row was \(0=0\) (a free variable); in (b) it is \(0=1\) (a contradiction). This single contrast is the whole consistency test of §7.</p>
+</div>
+</div>
+
+<div class="box exam">
+<div class="boxtitle">Practical rules that save time</div>
+<ul style="margin-bottom:0;">
+<li>Choose a pivot of \(1\) if one is available; otherwise scale the row.</li>
+<li>Work column by column. Do not try to “see” the final answer before eliminating.</li>
+<li>In an augmented matrix, the vertical bar is only a separator; row operations act on the whole row, including the constant column.</li>
+<li>Never multiply a row by \(0\); never divide by a symbol unless you state the case where it is zero.</li>
+<li>With a parameter (say \(k\)), eliminate numerically first and postpone the division by expressions containing \(k\); then treat the exceptional values separately.</li>
+</ul>
+</div>
+
+<div class="qbank">
+<div class="qhead">Practice Questions — Set 2 (elementary operations and rank by reduction)</div>
+<div class="q"><span class="qn">Q1.</span> Determine the rank of \(\begin{bmatrix}1&4&5\\2&6&8\\3&7&22\end{bmatrix}\). <span class="src">Grewal, 42e, p. 40, Problems 2.4, Q1</span></div>
+<div class="q"><span class="qn">Q2.</span> Determine the rank of \(\begin{bmatrix}1&3&4&3\\3&9&12&3\\1&3&4&1\end{bmatrix}\). <span class="src">Grewal, p. 40, Problems 2.4, Q2</span></div>
+<div class="q"><span class="qn">Q3.</span> Determine the rank of \(\begin{bmatrix}1&2&3&0\\2&4&3&2\\3&2&1&3\\6&8&7&5\end{bmatrix}\). <span class="src">Grewal, p. 40, Problems 2.4, Q3</span></div>
+<div class="q"><span class="qn">Q4.</span> Determine the rank of \(\begin{bmatrix}5&6&7&8\\6&7&8&9\\11&12&13&14\\16&17&18&19\end{bmatrix}\). <span class="src">Grewal, p. 40, Problems 2.4, Q4</span></div>
+</div>
